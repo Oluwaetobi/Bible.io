@@ -505,30 +505,30 @@ function store_data_for_games_history () {
 
 function put_game_history_data_into_table (index) {
     const tableBody = document.querySelector("#table-history-design tbody")
-    // 2. Create and append a new row (-1 adds it to the end, and 0 adds it to the top)
+    // Create and append a new row (-1 adds it to the end, and 0 adds it to the top)
     const tr = tableBody.insertRow(0);
-    // 3. Create and append new cells to that row
+    // Create and append new cells to that row
     const cell1 = tr.insertCell(0);
     const cell2 = tr.insertCell(1);
     const cell3 = tr.insertCell(2);
-    // 4. Add content to the cells
+    const cell4 = tr.insertCell(3);
+    // Add text to the cells
     cell1.textContent = (index + 1);
     cell2.textContent = my_history.games_history[index][0];
     cell3.textContent = my_history.games_history[index][1];
+    cell4.textContent = my_history.games_history[index][2];
 }
 
 function format_colors_properly_for_history_game_logs() {
     // format colors properly
-    const tableBody = document.querySelectorAll("#table-history-design tbody td")
+    const tableBody = document.querySelectorAll("#table-history-design tbody td");
+    const cells_in_each_row = 4;
     tableBody.forEach((td, index)=> {
-        const regular_color = 'rgb(227, 227, 227)';
-        if (index % 3 == 0) {
+        if (index % cells_in_each_row == 0) {
             // num
-            td.style.backgroundColor = regular_color;
         }
-        if (index % 3 == 1) {
+        if (index % cells_in_each_row == 1) {
             // result
-            td.style.backgroundColor = regular_color;
             if (td.textContent == "Defeat") {
                 // red for defeat
                 td.style.backgroundColor = 'rgb(209, 0, 0)';
@@ -537,9 +537,30 @@ function format_colors_properly_for_history_game_logs() {
                 td.style.backgroundColor = 'rgb(3, 197, 0)';
             }
         }
-        if (index % 3 == 2) {
+        if (index % cells_in_each_row == 2) {
             // names & scores
-            td.style.backgroundColor = regular_color;
+        }
+        if (index % cells_in_each_row == 3) {
+            // level played
+            if (td.textContent == 1) {
+                td.style.backgroundColor = 'rgb(0, 141, 9)';
+            } else if (td.textContent == 2) {
+                td.style.backgroundColor = 'rgb(246, 229, 0)';
+            } else if (td.textContent == 3) {
+                td.style.backgroundColor = 'rgb(232, 8, 0)';
+            }
+        }
+    })
+
+    const tableBody_again = document.querySelectorAll("#table-history-design tbody tr");
+    const odd_row_color = 'rgb(244, 244, 244)';
+    const even_row_color = 'rgb(203, 203, 203)';
+    tableBody_again.forEach((tr, index)=> {
+        if (index % 2 == 0) {
+            // num
+            tr.style.backgroundColor = even_row_color;
+        } else {
+            tr.style.backgroundColor = odd_row_color;
         }
     })
 }
@@ -579,9 +600,9 @@ function update_Data_And_Continue_Game() {
     if (i_got_first_place == true) {
         my_cash += 10;
         bonus_money = 10;
-        my_history.games_history.push(["Victory", games_history_data])
+        my_history.games_history.push(["Victory", games_history_data, level])
     } else {
-        my_history.games_history.push(["Defeat", games_history_data])
+        my_history.games_history.push(["Defeat", games_history_data, level])
     }
 
     // updates my total points
