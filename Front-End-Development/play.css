@@ -288,9 +288,9 @@ a:hover {
     background: linear-gradient(180deg, rgb(165, 165, 165), rgb(112, 112, 112));
     box-shadow: black 0px 0px 20px;
     top: 270px;
-    left: 300px;
+    left: 280px;
     z-index: 2;
-    width: 800px;
+    width: 820px;
     height: 470px;
     border-radius: 20px;
     padding: 20px;
@@ -322,7 +322,7 @@ a:hover {
 /* Scrollable table for the hall of fame */
 .scrollable-table {
     height: 360px;
-    width: 720px;
+    width: 790px;
     /* overflow-y makes only the y coordinates scrollable */
     overflow-y: auto;
     /* background-color: #7f2e2e; */

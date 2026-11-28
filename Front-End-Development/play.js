@@ -518,6 +518,7 @@ function put_game_history_data_into_table (index) {
     const cell4 = tr.insertCell(3);
     const cell5 = tr.insertCell(4);
     const cell6 = tr.insertCell(5);
+    const cell7 = tr.insertCell(6);
     // Add text to the cells
     cell1.textContent = (index + 1);
     cell2.textContent = my_history.games_history[index][0];
@@ -525,12 +526,13 @@ function put_game_history_data_into_table (index) {
     cell4.textContent = my_history.games_history[index][2];
     cell5.textContent = my_history.games_history[index][3];
     cell6.textContent = my_history.games_history[index][4];
+    cell7.textContent = my_history.games_history[index][5];
 }
 
 function format_colors_properly_for_history_game_logs() {
     // format colors properly
     const tableBody = document.querySelectorAll("#table-history-design tbody td");
-    const cells_in_each_row = 6;
+    const cells_in_each_row = 7;
     tableBody.forEach((td, index)=> {
         if (index % cells_in_each_row == 0) {
             // num
@@ -636,9 +638,9 @@ function update_Data_And_Continue_Game() {
     if (i_got_first_place == true) {
         my_cash += 10;
         bonus_money = 10;
-        my_history.games_history.push(["Victory", games_history_data, level, my_game.num_of_people_in_room, my_game.questions_wrong[0]])
+        my_history.games_history.push(["Victory", games_history_data, level, my_game.num_of_people_in_room, my_game.questions_wrong[0], my_game.everyones_points[0]])
     } else {
-        my_history.games_history.push(["Defeat", games_history_data, level, my_game.num_of_people_in_room, my_game.questions_wrong[0]])
+        my_history.games_history.push(["Defeat", games_history_data, level, my_game.num_of_people_in_room, my_game.questions_wrong[0], my_game.everyones_points[0]])
     }
 
     // updates my total points
