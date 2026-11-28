@@ -180,6 +180,7 @@ var game_finished = false;
 // var players_in_my_game = 4;
 
 const my_game = {
+    // online is always equal to 4 here, represents max amount of players in a room, obsolete but sometimes reference in our program
     online: 4,
     everyones_points: [0, 0, 0, 0],
     /** makes the bar graph move, makes it less choppy and more lively (animation wise) */
@@ -188,6 +189,9 @@ const my_game = {
      * if you get 5 questions wrong, you automatically become a spectator, and it will show on your
      * box as well
      */
+    /* first element always represents me, however on the server it isn't, but because I know my 
+    spot in the room, whenver I am requesting data I always order it with mine first and everyone else 
+    goes in the order it was on the server */
     questions_wrong: [0, 0, 0, 0],
     countries: ["America", "America", "America", "America"],
     everyones_names: ["Guest Player", "Robot Player", "Robot Player", "Robot Player"],
@@ -513,18 +517,20 @@ function put_game_history_data_into_table (index) {
     const cell3 = tr.insertCell(2);
     const cell4 = tr.insertCell(3);
     const cell5 = tr.insertCell(4);
+    const cell6 = tr.insertCell(5);
     // Add text to the cells
     cell1.textContent = (index + 1);
     cell2.textContent = my_history.games_history[index][0];
     cell3.textContent = my_history.games_history[index][1];
     cell4.textContent = my_history.games_history[index][2];
     cell5.textContent = my_history.games_history[index][3];
+    cell6.textContent = my_history.games_history[index][4];
 }
 
 function format_colors_properly_for_history_game_logs() {
     // format colors properly
     const tableBody = document.querySelectorAll("#table-history-design tbody td");
-    const cells_in_each_row = 5;
+    const cells_in_each_row = 6;
     tableBody.forEach((td, index)=> {
         if (index % cells_in_each_row == 0) {
             // num
@@ -558,6 +564,26 @@ function format_colors_properly_for_history_game_logs() {
                 td.style.backgroundColor = 'rgb(255, 255, 0)';
             } else {
                 td.style.backgroundColor = 'rgb(0, 255, 255)';
+            }
+        }
+        if (index % cells_in_each_row == 5) {
+            // # questions I got wrong
+            if (td.textContent == 0) {
+                td.style.backgroundColor = 'rgb(0, 255, 13)';
+            } else if (td.textContent == 1) {
+                td.style.backgroundColor = 'rgb(119, 255, 0)';
+            }
+            else if (td.textContent == 2) {
+                td.style.backgroundColor = 'rgb(255, 255, 0)';
+            }
+            else if (td.textContent == 3) {
+                td.style.backgroundColor = 'rgb(255, 221, 0)';
+            }
+            else if (td.textContent == 4) {
+                td.style.backgroundColor = 'rgb(255, 145, 0)';
+            }
+            else if (td.textContent == 5) {
+                td.style.backgroundColor = 'rgb(255, 0, 0)';
             }
         }
     })
@@ -610,9 +636,9 @@ function update_Data_And_Continue_Game() {
     if (i_got_first_place == true) {
         my_cash += 10;
         bonus_money = 10;
-        my_history.games_history.push(["Victory", games_history_data, level, my_game.num_of_people_in_room])
+        my_history.games_history.push(["Victory", games_history_data, level, my_game.num_of_people_in_room, my_game.questions_wrong[0]])
     } else {
-        my_history.games_history.push(["Defeat", games_history_data, level, my_game.num_of_people_in_room])
+        my_history.games_history.push(["Defeat", games_history_data, level, my_game.num_of_people_in_room, my_game.questions_wrong[0]])
     }
 
     // updates my total points
