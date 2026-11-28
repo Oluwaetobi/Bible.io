@@ -512,17 +512,19 @@ function put_game_history_data_into_table (index) {
     const cell2 = tr.insertCell(1);
     const cell3 = tr.insertCell(2);
     const cell4 = tr.insertCell(3);
+    const cell5 = tr.insertCell(4);
     // Add text to the cells
     cell1.textContent = (index + 1);
     cell2.textContent = my_history.games_history[index][0];
     cell3.textContent = my_history.games_history[index][1];
     cell4.textContent = my_history.games_history[index][2];
+    cell5.textContent = my_history.games_history[index][3];
 }
 
 function format_colors_properly_for_history_game_logs() {
     // format colors properly
     const tableBody = document.querySelectorAll("#table-history-design tbody td");
-    const cells_in_each_row = 4;
+    const cells_in_each_row = 5;
     tableBody.forEach((td, index)=> {
         if (index % cells_in_each_row == 0) {
             // num
@@ -543,11 +545,19 @@ function format_colors_properly_for_history_game_logs() {
         if (index % cells_in_each_row == 3) {
             // level played
             if (td.textContent == 1) {
-                td.style.backgroundColor = 'rgb(0, 141, 9)';
+                td.style.backgroundColor = 'rgb(0, 255, 17)';
             } else if (td.textContent == 2) {
-                td.style.backgroundColor = 'rgb(246, 229, 0)';
+                td.style.backgroundColor = 'rgb(255, 238, 0)';
             } else if (td.textContent == 3) {
-                td.style.backgroundColor = 'rgb(232, 8, 0)';
+                td.style.backgroundColor = 'rgb(255, 8, 0)';
+            }
+        }
+        if (index % cells_in_each_row == 4) {
+            // # Players
+            if (td.textContent <= 1) {
+                td.style.backgroundColor = 'rgb(255, 255, 0)';
+            } else {
+                td.style.backgroundColor = 'rgb(0, 255, 255)';
             }
         }
     })
@@ -600,9 +610,9 @@ function update_Data_And_Continue_Game() {
     if (i_got_first_place == true) {
         my_cash += 10;
         bonus_money = 10;
-        my_history.games_history.push(["Victory", games_history_data, level])
+        my_history.games_history.push(["Victory", games_history_data, level, my_game.num_of_people_in_room])
     } else {
-        my_history.games_history.push(["Defeat", games_history_data, level])
+        my_history.games_history.push(["Defeat", games_history_data, level, my_game.num_of_people_in_room])
     }
 
     // updates my total points
