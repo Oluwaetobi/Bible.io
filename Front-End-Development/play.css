@@ -602,7 +602,7 @@ form input:hover {
 form input:focus {
     outline: none;
     border-color: var(--text-color);
-    box-shadow: inset black 0px 0px 12px;
+    box-shadow: inset black 0px 0px 16px;
 }
 
 form input::placeholder {

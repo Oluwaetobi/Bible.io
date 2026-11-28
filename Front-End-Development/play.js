@@ -6423,7 +6423,7 @@ function questions_Display() {
     } else {
         click_or_type_message_y_pos = (canvas.height - 20);
     }
-    ctx.fillText("You can click the answer or enter the answer with your keyboard", 983, click_or_type_message_y_pos);
+    ctx.fillText("Click the answer/Enter via keyboard", 1100, click_or_type_message_y_pos);
 
     // black shadow remove
     ctx.shadowColor = "white";
@@ -6455,7 +6455,7 @@ function choose_Random_Question () {
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
     var amount_of_question_in_level_1 = 61;
-    var amount_of_question_in_level_2 = 95;
+    var amount_of_question_in_level_2 = 98;
     var amount_of_question_in_level_3 = 49;
 
 
@@ -7722,6 +7722,30 @@ function level_2_Questions () {
         answer3.innerText += `Tubal-Cain   `;
         answer4.innerText += `Chalcol  `;
         correct_answer = 2;
+    }
+    if (randomQuestion == 96) {
+        question.innerText = `Every year, Elkanah and his wives went to _________ to worship and sacrifice to the Lord of Hosts  `;
+        answer1.innerText += `Shiloh    `;
+        answer2.innerText += `Jerusalem   `;
+        answer3.innerText += `Bethel   `;
+        answer4.innerText += `Israel  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 97) {
+        question.innerText = `How often did Peninnah provoke Hannah?  `;
+        answer1.innerText += `Every day    `;
+        answer2.innerText += `Every week   `;
+        answer3.innerText += `Every month   `;
+        answer4.innerText += `Every year  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 98) {
+        question.innerText = `What did Samuel's mom make for him every year, when she came to Shiloh every year to sacrifice?  `;
+        answer1.innerText += `bread and cakes    `;
+        answer2.innerText += `sandals   `;
+        answer3.innerText += `A little coat   `;
+        answer4.innerText += `a blanket  `;
+        correct_answer = 3;
     }
     
 }
