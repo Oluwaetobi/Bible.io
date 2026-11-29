@@ -150,6 +150,31 @@ header {
     background-position-x: 50px;
 }
 
+.print-box {
+    position: absolute;
+    top: 750px;
+    left: 70px;
+    z-index: 3;
+    background-color: rgb(122, 0, 0);
+    font-size: 25px;
+    padding: 2px 5px;
+    border: 2px solid black;
+    text-shadow: black 0px 0px 2px;
+    color:white;
+    box-shadow: rgb(255, 255, 255) 0px 0px 10px;
+    font-weight: bold;
+}
+
+.print-box:hover {
+    cursor: pointer;
+    filter: brightness(150%);
+    background-color: white;
+    border: 2px ridge black;
+    color:black;
+}
+
+
+
 .hall-of-fame-middle {
     z-index: 1;
     display: flex;
@@ -415,6 +440,7 @@ because they are not theh same thing, at least the parameters aren't */
     /* top right bottom left */
     padding: 0px 0px 0px 0px;
     max-width: 320px;
+    height: 610px;
     top: 130px;
     place-items: center;
     align-items: center;

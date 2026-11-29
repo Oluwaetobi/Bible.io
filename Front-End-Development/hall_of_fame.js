@@ -219,6 +219,8 @@ window.addEventListener('load', ()=> handle_device_rotation_change_mode(portrait
 portraitQuery.addEventListener("change", handle_device_rotation_change_mode);
 
 
+
+
 function displayMouseX_and_MouseY (x, y) {
     if (i_am_a_developer == true) {
 
@@ -1605,7 +1607,7 @@ function drawGame() {
     live_Display_Slider();
     additional_text_display();
     show_time_left();
-    displayMouseX_and_MouseY(20, canvas.height - 10);
+    displayMouseX_and_MouseY(20, 30);
 
     if(get_first_place_person_to_show < dont_overwhelm_site) {
         change_top_player_display(1);

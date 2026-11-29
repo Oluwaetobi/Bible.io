@@ -388,7 +388,7 @@ window.addEventListener('wheel', (event) => {
          UP
      }
      */
-})
+});
 
 /* Unfortunately, when mobile switches from portrait mode to landscape mode and vice versa
 window.screen.width doesn't change so I have to calculate everything based off of 
