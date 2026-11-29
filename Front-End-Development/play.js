@@ -6051,7 +6051,6 @@ var add_you_got_nothing_wrong = true;
 
 function broadcast_game_is_over (time_alloted_for_each_game) {
     reset_spamming_online_to_false();
-    questions_background();
 
     if(question_I_got_wrong.length == 0 && add_you_got_nothing_wrong == true) {
         questions_wrong_text.textContent += `Congrats! You got nothing wrong! Psalms 107:20 says, "He sent his word, and healed them, and delivered them from their destructions." `;
@@ -6486,8 +6485,13 @@ function check_if_answer_is_correct(my_answer_html) {
 
 function questions_background() {
     var gradient = ctx.createLinearGradient(0, height_of_grid_background, 0, canvas.height);
-    gradient.addColorStop(0, 'rgb(5, 193, 255)');     // Start color (0%)
-    gradient.addColorStop(1, 'rgb(4, 90, 151)');    // End color (100%)
+    if (kicked_out == true && game_finished == false) {
+        gradient.addColorStop(0, 'rgb(255, 5, 5)');     // Start color (0%)
+        gradient.addColorStop(1, 'rgb(151, 4, 4)');    // End color (100%)
+    }  else {
+        gradient.addColorStop(0, 'rgb(5, 193, 255)');     // Start color (0%)
+        gradient.addColorStop(1, 'rgb(4, 90, 151)');    // End color (100%)
+    }
     ctx.fillStyle = gradient;
     // ctx.fillStyle = 'rgb(72, 99, 108)';
     ctx.fillRect(0, height_of_grid_background, canvas.width, canvas.height)
@@ -6519,7 +6523,6 @@ function tell_players_to_get_ready () {
 }
 
 function spectatorMode() {
-    questions_background();
     question.innerText = ``;
     answer1.innerText = ``;
     answer2.innerText = ``;
@@ -6556,7 +6559,6 @@ function spectatorMode() {
 }
 
 function questions_Display() {
-    questions_background();
 
 
     // black shadow add
@@ -8519,12 +8521,13 @@ function drawGame(time_alloted_for_each_game) {
        myBibletar();
     } else if (home_page == 3) {
         draw_All_Players();
-        if (kicked_out == true) {
-            if (game_finished == false) {
-                spectatorMode();
-            }
+        questions_background();
+        if (kicked_out == true && game_finished == false) {
+            spectatorMode();
         } else {
-            questions_Display();
+            if ((time_alloted_for_each_game - timer) <= 60) {
+                questions_Display();
+            }
         }
         if (game_finished == true) {
             broadcast_game_is_over(60);
