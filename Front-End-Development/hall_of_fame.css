@@ -152,7 +152,7 @@ header {
 
 .print-box {
     position: absolute;
-    top: 750px;
+    top: 748px;
     left: 18px;
     z-index: 2;
     background-color: rgb(122, 0, 0);
@@ -171,6 +171,8 @@ header {
     background-color: white;
     border: 2px ridge black;
     color:black;
+    text-decoration: underline;
+    box-shadow: inset black 0px 0px 10px;
 }
 
 .how-to-print {
@@ -192,8 +194,10 @@ header {
 }
 
 .how-to-print:hover {
-    background-color: rgb(254, 255, 234);
-    /* cursor: pointer; */
+    background-color: rgb(162, 0, 0);
+    color: white;
+    text-shadow: black 0px 0px 2px;
+    cursor: pointer;
 }
 
 
