@@ -650,6 +650,7 @@ form input::placeholder {
 #wrong-text {
     white-space: pre-line;
     padding: 0px 10px;
+    font-size: 20px;
 }
 
 .end-of-game-continue-button {

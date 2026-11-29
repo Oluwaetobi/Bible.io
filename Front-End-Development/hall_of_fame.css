@@ -153,10 +153,10 @@ header {
 .print-box {
     position: absolute;
     top: 748px;
-    left: 18px;
+    left: 5px;
     z-index: 2;
     background-color: rgb(122, 0, 0);
-    font-size: 25px;
+    font-size: 24px;
     padding: 2px 5px;
     border: 2px solid black;
     text-shadow: black 0px 0px 2px;
