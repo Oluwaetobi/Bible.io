@@ -6340,9 +6340,9 @@ function show_results() {
         // boxes rank black back layer
         ctx.fillStyle = 'rgb(0, 0, 0)';
         ctx.fillRect(7, 87 + (i* y_bibletars_box_spacing), 106, 106);
-        var gradient2 = ctx.createLinearGradient(10, 0, 102, 0);
-        gradient2.addColorStop(0, 'rgb(244, 244, 244)');     // Start color (0%)
-        gradient2.addColorStop(1, 'rgb(184, 230, 255)');    // End color (100%)
+        var gradient2 = ctx.createLinearGradient(0, 90 + (i*y_bibletars_box_spacing), 0,  100 + 90 + (i * y_bibletars_box_spacing));
+        gradient2.addColorStop(0, 'rgb(214, 214, 214)');     // Start color (0%)
+        gradient2.addColorStop(1, 'rgb(109, 109, 109)');    // End color (100%)
         ctx.fillStyle = gradient2;
         ctx.fillRect(10, 90 + (i * y_bibletars_box_spacing), 100, 100);
 
