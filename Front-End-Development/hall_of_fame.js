@@ -219,6 +219,73 @@ window.addEventListener('load', ()=> handle_device_rotation_change_mode(portrait
 portraitQuery.addEventListener("change", handle_device_rotation_change_mode);
 
 
+async function captureAndSaveScreen() {
+  try {
+    // Prompt the user to select the screen to capture
+    const stream = await navigator.mediaDevices.getDisplayMedia({
+      video: { displaySurface: "monitor" }, // Hints the browser to prefer full screen
+      audio: false
+    });
+
+    // Load the video stream into a hidden video element
+    const video = document.createElement("video");
+    video.srcObject = stream;
+    await video.play();
+
+    // Draw the current video frame onto an HTML5 canvas
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    // Stop screen-sharing stream immediately
+    stream.getTracks().forEach(track => track.stop());
+
+    // Convert the canvas into an image and trigger a download
+    const link = document.createElement("a");
+    link.download = "the_bible.io_hall_of_fame.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    console.log("Photo of the Bible.io Hall of Fame was saved successfully")
+
+    show_printing_message = true;
+
+  } catch (err) {
+    console.error("Screen capture failed or was canceled:", err);
+  }
+}
+
+var timer = 0;
+var different_second = 0;
+var show_printing_message = false;
+const hide_printing_message_after_this_amount_of_seconds = 20;
+function how_to_print_saved_photo_of_the_bibleio_hall_of_fame () {
+    if (show_printing_message == false)  {
+        return;
+    }
+    /* the user has successfully saved a photo of the Bible.io Hall of Fame, now I am going to tell
+     them how to print it out */
+     document.getElementById('how-to-print').style.display = "block";
+
+    const date = new Date();
+    const hours = date.getHours();
+    const minutes = date.getMinutes();
+    const seconds = date.getSeconds();
+
+    if (seconds != different_second) {
+        //  all this stuff is called every 1 second
+        different_second = seconds;
+        timer += 1;
+    }
+
+    if (timer >= hide_printing_message_after_this_amount_of_seconds) {
+        document.getElementById('how-to-print').style.display = "none";
+        show_printing_message = false;
+        // reset timer
+        timer = 0;
+    }
+}
 
 
 function displayMouseX_and_MouseY (x, y) {
@@ -1608,6 +1675,7 @@ function drawGame() {
     additional_text_display();
     show_time_left();
     displayMouseX_and_MouseY(20, 30);
+    how_to_print_saved_photo_of_the_bibleio_hall_of_fame();
 
     if(get_first_place_person_to_show < dont_overwhelm_site) {
         change_top_player_display(1);

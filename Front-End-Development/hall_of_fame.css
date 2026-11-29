@@ -153,8 +153,8 @@ header {
 .print-box {
     position: absolute;
     top: 750px;
-    left: 70px;
-    z-index: 3;
+    left: 18px;
+    z-index: 2;
     background-color: rgb(122, 0, 0);
     font-size: 25px;
     padding: 2px 5px;
@@ -171,6 +171,29 @@ header {
     background-color: white;
     border: 2px ridge black;
     color:black;
+}
+
+.how-to-print {
+    display: none;
+    z-index: 4;
+    position: fixed;
+    right: 50px;
+    bottom: 50px;
+    width: 250px;
+    text-align: center;
+    background-color: yellow;
+    text-shadow: rgb(255, 255, 255) 1px 1px 1px;
+    border: 2px solid black;
+    color: rgb(139, 0, 0);
+    font-weight: bold;
+    font-size: 20px;
+    box-shadow: white 0px 0px 45px;
+    padding: 10px;
+}
+
+.how-to-print:hover {
+    background-color: rgb(254, 255, 234);
+    /* cursor: pointer; */
 }
 
 
