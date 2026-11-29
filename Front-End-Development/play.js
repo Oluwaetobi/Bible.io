@@ -2943,7 +2943,7 @@ function show_or_hide_worlds_bible_day_contest () {
     }
 }
 
-function show_or_hide_html_elements () {
+function show_or_hide_html_elements (time_alloted_for_each_game) {
     if (home_page == 1) {
         document.getElementById('big-text').style.display = "block";
         document.getElementById('choice1').style.display = "flex";
@@ -2988,7 +2988,7 @@ function show_or_hide_html_elements () {
         document.getElementById('sermon-on-the-mount').style.display = "none";
         
     } else if (home_page == 3) {
-        if (my_game.questions_wrong[0] >= 5 || game_finished == true) {
+        if (my_game.questions_wrong[0] >= 5 || game_finished == true || ((time_alloted_for_each_game - timer) > 60)) {
             // only if I haven't gotten more than 5 questions wrong then allow me to keep submitting answers
             form.style.display = "none";
             question.style.display = "none";
@@ -3861,7 +3861,7 @@ function start_timer() {
             if (timer >= my_game.new_game_wait_time || my_game.room_closed == 1) {
                 choose_Random_Question();
                 startGame();
-                timer = 0;
+                timer = -3;
                 // set your room to closed
                 makePost_or_Patch_Request_set_room_to_closed();
             }
@@ -3871,6 +3871,10 @@ function start_timer() {
 
 function robotPlayers(time_alloted_for_each_game) {
     var game_time = (time_alloted_for_each_game - timer)
+    if (game_time > 60) {
+        // must wait until timer is equal to 60 seconds before robots start
+        return;
+    }
     if (game_time > 0) {
         for (let i = 1; i < my_game.everyones_points.length; i++) {
             my_game.everyones_points[i] += robot_modes[i-1];
@@ -3936,7 +3940,7 @@ function christian_cross_symbol (x, y) {
 }
 
 function display_Game_Time (time_alloted_for_each_game) {
-    var game_time = (time_alloted_for_each_game-timer);
+    var game_time = (time_alloted_for_each_game - timer);
 
     if (game_time <= 0) {
         game_finished = true;
@@ -3984,8 +3988,9 @@ function display_Game_Time (time_alloted_for_each_game) {
             hour -= 12;
         }
     }
-    // console.log(hour);
-    if (game_time >= 0) {
+    if (game_time > 60) {
+        draw_clock_red_ticker(clock_ticker_x_pos, clock_ticker_y_pos, clock_ticker_width, clock_ticker_height, 60, minute * 6, hour * 30);
+    } else if (game_time >= 0) {
         draw_clock_red_ticker(clock_ticker_x_pos, clock_ticker_y_pos, clock_ticker_width, clock_ticker_height, game_time * 6, minute * 6, hour * 30);
     } else {
         draw_clock_red_ticker(clock_ticker_x_pos, clock_ticker_y_pos, clock_ticker_width, clock_ticker_height, 0, minute * 6, hour * 30);
@@ -4024,7 +4029,10 @@ function display_Game_Time (time_alloted_for_each_game) {
 
         var bolden_text = 6;
         for (let i = 0; i < bolden_text; i++) {
-            if (game_time >= 0) {
+            if (game_time > 60) {
+                // game starts after 3 seconds, that's when the timer hits 60
+                ctx.fillText(60, x_baseline + x_over, y_baseline + 3);
+            } else if (game_time >= 0) {
                 ctx.fillText(game_time, x_baseline + x_over, y_baseline + 3);
             } else {
                 /* there's no point of displaying negative times, just let it be zero, negative numbers should be hidden */
@@ -6479,11 +6487,35 @@ function check_if_answer_is_correct(my_answer_html) {
 function questions_background() {
     var gradient = ctx.createLinearGradient(0, height_of_grid_background, 0, canvas.height);
     gradient.addColorStop(0, 'rgb(5, 193, 255)');     // Start color (0%)
-    // gradient.addColorStop(0.5, 'rgb(26, 101, 101)');
     gradient.addColorStop(1, 'rgb(4, 90, 151)');    // End color (100%)
     ctx.fillStyle = gradient;
     // ctx.fillStyle = 'rgb(72, 99, 108)';
     ctx.fillRect(0, height_of_grid_background, canvas.width, canvas.height)
+}
+
+function tell_players_to_get_ready () {
+    var get_ready_message = ["On your marks", "Get set", "GO!!"];
+    var get_ready_message_x = 100;
+    var get_ready_message_y = 590;
+
+    // black shadow add
+    ctx.shadowColor = "black";
+    ctx.shadowBlur = 3;
+    ctx.shadowOffsetX = 2;
+    ctx.shadowOffsetY = 2;
+
+    ctx.font = "90px Arial"
+    ctx.strokeStyle = 'rgb(254, 253, 253)';
+    ctx.strokeText(get_ready_message[timer + 3], get_ready_message_x, get_ready_message_y);
+    ctx.fillStyle = 'rgb(251, 249, 249)';
+    ctx.fillText(get_ready_message[timer + 3], get_ready_message_x, get_ready_message_y);
+    
+    // black shadow remove
+    ctx.shadowColor = "white";
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+
 }
 
 function spectatorMode() {
@@ -8462,7 +8494,7 @@ function let_it_snow () {
 }
 
 
-function drawGame() {
+function drawGame(time_alloted_for_each_game) {
     
     
     draw_Background();
@@ -8498,6 +8530,9 @@ function drawGame() {
             broadcast_game_is_over(60);
         }
         display_Game_Time(60);
+        if ((time_alloted_for_each_game - timer) > 60) {
+            tell_players_to_get_ready();
+        }
     } else if (home_page == 4) {
         show_results();
     }
@@ -8508,7 +8543,7 @@ function drawGame() {
         displayMouseX_and_MouseY(20, canvas.height - 20);
     }
 
-    show_or_hide_html_elements();
+    show_or_hide_html_elements(60);
     start_timer();
     
 }
@@ -8678,7 +8713,7 @@ function gameLoop() {
     /**Wiping the entire screen clear is important before drawing your next batch */
     resizeCanvas();
     wipeOutEntireScreen();
-    drawGame();
+    drawGame(60);
     /** All that requestAnimationFrame does it create a forever loop that can help me make
      * games or animations also, you can't control the fps it specifically hooked to match your
      * monitor's physical refresh rate
