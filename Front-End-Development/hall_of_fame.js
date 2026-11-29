@@ -1653,6 +1653,135 @@ function show_time_left () {
 
 }
 
+function display_date() {
+    const date = new Date();
+    const month = date.getMonth();
+    /** Returns an integer, between 0 and 11, representing the month for the given date according to local time: 0 
+     * for January, 1 for February, and so on */
+    const day_of_month = date.getDate();
+    /** Returns an integer, between 0 and 6, representing the day of the week for the given date according 
+     * to local time: 0 for Sunday, 1 for Monday, 2 for Tuesday, and so on */
+    const day_week = date.getDay();
+    const year = date.getFullYear();
+    const hours = date.getHours();
+    const minutes = date.getMinutes();
+    const seconds = date.getSeconds();
+
+    var month_in_text = "January";
+    var day_of_the_week = "Sunday";
+    var real_hours = hours;
+    var extra_zero = "";
+    var time_of_day = "AM";
+
+    if (day_week == 0) {
+        day_of_the_week = "Sunday";
+    }
+    if (day_week == 1) {
+        day_of_the_week = "Monday";
+    }
+    if (day_week == 2) {
+        day_of_the_week = "Tuesday";
+    }
+    if (day_week == 3) {
+        day_of_the_week = "Wednesday";
+    }
+    if (day_week == 4) {
+        day_of_the_week = "Thursday";
+    }
+    if (day_week == 5) {
+        day_of_the_week = "Friday";
+    }
+    if (day_week == 6) {
+        day_of_the_week = "Saturday";
+    }
+
+
+    if (month == 0) {
+        month_in_text = "January";
+    }
+    if (month == 1) {
+        month_in_text = "February";
+    }
+    if (month == 2) {
+        month_in_text = "March";
+    }
+    if (month == 3) {
+        month_in_text = "April";
+    }
+    if (month == 4) {
+        month_in_text = "May";
+    }
+    if (month == 5) {
+        month_in_text = "June";
+    }
+    if (month == 6) {
+        month_in_text = "July";
+    }
+    if (month == 7) {
+        month_in_text = "August";
+    }
+    if (month == 8) {
+        month_in_text = "September";
+    }
+    if (month == 9) {
+        month_in_text = "October";
+    }
+    if (month == 10) {
+        month_in_text = "November";
+    }
+    if (month == 11) {
+        month_in_text = "December";
+    }
+
+    if (hours == 0) {
+        // that's 12 AM the start of a new day
+        real_hours = 12;
+    } else {
+        if (hours > 12) {
+            // console.log(hours)
+            real_hours -= 12;
+        }
+    }
+
+    if (minutes < 10) {
+        extra_zero = "0"
+    }
+
+    if (hours > 11) {
+        time_of_day = "PM";
+    } else {
+        time_of_day = "AM";
+    }
+    function format_date_display() {
+        var display_date = (day_of_the_week + ", " + month_in_text + " " +  day_of_month + ", " + year + " | " + real_hours + ":" + extra_zero + minutes + " " + time_of_day)
+        return display_date;
+    }
+
+    var date_display = format_date_display();
+    ctx.fillStyle = 'rgb(83, 83, 83)';
+    ctx.fillRect(0, 0, 390, 30);
+    ctx.font = "20px Arial";
+    ctx.fillStyle = 'rgb(255, 255, 255)';
+
+    // black shadow add
+    ctx.shadowColor = 'rgb(8, 8, 8)';
+    ctx.shadowBlur = 3;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+
+
+    var bolden_text = 3;
+    for (let i = 0; i < bolden_text; i++) {
+        ctx.fillText(date_display, 10, 20);
+    }
+
+    // black shadow remove
+    ctx.shadowColor = "white";
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+}
+
 
 /** For some reason, the person in first place isn't showing upon the onloading of the hall of fame page
  * these variables help with that
@@ -1674,7 +1803,8 @@ function drawGame() {
     live_Display_Slider();
     additional_text_display();
     show_time_left();
-    displayMouseX_and_MouseY(20, 30);
+    display_date();
+    displayMouseX_and_MouseY(1100, canvas.height - 15);
     how_to_print_saved_photo_of_the_bibleio_hall_of_fame();
 
     if(get_first_place_person_to_show < dont_overwhelm_site) {
