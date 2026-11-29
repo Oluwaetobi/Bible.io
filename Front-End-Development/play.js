@@ -3384,7 +3384,7 @@ function connectPlayers () {
                 ctx.font = "45px Arial";
                 ctx.fillStyle = shadow_color;
                 ctx.strokeStyle = shadow_color;
-                ctx.fillText("Worldwide Bible Competition", 105, 45);
+                ctx.fillText("The Worldwide Bible Race", 105, 45);
 
                 ctx.font = "22px Arial";
                 ctx.fillText(global_date_display, 1100, 25);
@@ -3395,6 +3395,10 @@ function connectPlayers () {
             if (month == 11 && day_of_month >= 23) {
                 ctx.font = "40px Arial";
                 ctx.fillText("Merry Christmas", 1150, 63);
+            }
+            if (month == 6) {
+                ctx.font = "40px Arial";
+                ctx.fillText("World's Bible Month", 1130, 63);
             }
 
             // black shadow remove
