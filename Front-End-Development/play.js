@@ -263,6 +263,10 @@ var clock = new Image();
 clock.src = "./images/clock.svg"
 clock.alt = "clock"
 
+var img_country = new Image();
+img_country.src = "./images/country_America.svg"; // Sets default source url
+img_country.alt = "country";
+
 var img_countries = new Image();
 img_countries.src = "./images/country_America.svg"; // Sets default source url
 img_countries.alt = "country";
@@ -1088,6 +1092,8 @@ async function makePost_or_Patch_Request_waiting_room_edits() {
 }
 
 function prepare_the_game () {
+    var img_country_svg = "./images/country_" + my_country + ".svg";
+    img_country.src = img_country_svg;
     reset_size_of_world_coordinates();
     add_you_got_nothing_wrong = true;
     i_got_first_place = true;
@@ -1118,7 +1124,7 @@ function prepare_the_game () {
     home_page = 2;
     play_front_page_text[0] = 0;
 
-    // sets the array to a length of zero
+    // sets the array to a length of zero, deletes old data
     img_countries_sources_game.length = 0;
     img_countries_sources_friends.length = 0;
 
@@ -2947,14 +2953,14 @@ function show_or_hide_html_elements () {
         document.getElementById('play-info').style.display = "block";
         document.getElementById('history-info').style.display = "block";
         document.getElementById('bible-day-contest-info').style.display = "block";
-
+        
         form.style.display = "none";
         question.style.display = "none";
         answer1.style.display = "none";
         answer2.style.display = "none";
         answer3.style.display = "none";
         answer4.style.display = "none";
-
+        
         document.getElementById('questions-i-got-wrong').style.display = "none";
         document.getElementById('continue-button').style.display = "none";
         document.getElementById('message-on-results-page').style.display = "none";
@@ -2968,19 +2974,19 @@ function show_or_hide_html_elements () {
         document.getElementById('play-info').style.display = "none";
         document.getElementById('history-info').style.display = "none";
         document.getElementById('bible-day-contest-info').style.display = "none";
-
+        
         form.style.display = "none";
         question.style.display = "none";
         answer1.style.display = "none";
         answer2.style.display = "none";
         answer3.style.display = "none";
         answer4.style.display = "none";
-
+        
         document.getElementById('questions-i-got-wrong').style.display = "none";
         document.getElementById('continue-button').style.display = "none";
         document.getElementById('message-on-results-page').style.display = "none";
         document.getElementById('sermon-on-the-mount').style.display = "none";
-
+        
     } else if (home_page == 3) {
         if (my_game.questions_wrong[0] >= 5 || game_finished == true) {
             // only if I haven't gotten more than 5 questions wrong then allow me to keep submitting answers
@@ -3004,12 +3010,12 @@ function show_or_hide_html_elements () {
             answer3.style.display = "block";
             answer4.style.display = "block";
         }
-
+        
         document.getElementById('big-text').style.display = "none";
         document.getElementById('play-info').style.display = "none";
         document.getElementById('history-info').style.display = "none";
         document.getElementById('bible-day-contest-info').style.display = "none";
-
+        
         document.getElementById('questions-i-got-wrong').style.display = "none";
         document.getElementById('continue-button').style.display = "none";
         document.getElementById('building-faith').style.display = "none";
@@ -3020,14 +3026,14 @@ function show_or_hide_html_elements () {
         document.getElementById('play-info').style.display = "none";
         document.getElementById('history-info').style.display = "none";
         document.getElementById('bible-day-contest-info').style.display = "none";
-
+        
         form.style.display = "none";
         question.style.display = "none";
         answer1.style.display = "none";
         answer2.style.display = "none";
         answer3.style.display = "none";
         answer4.style.display = "none";
-
+        
         document.getElementById('questions-i-got-wrong').style.display = "block";
         document.getElementById('continue-button').style.display = "block";
         document.getElementById('building-faith').style.display = "none";
@@ -3037,10 +3043,11 @@ function show_or_hide_html_elements () {
 }
 
 var day_time = true;
+var global_date_display;
 function extra_info_and_images () {
     flag_size_x = 250;
     ctx.drawImage(img_racing_flags, 600, 250, flag_size_x, (flag_size_x)/1.8);
-
+    
     const date = new Date();
     const month = date.getMonth();
     /** Returns an integer, between 0 and 11, representing the month for the given date according to local time: 0 
@@ -3174,6 +3181,7 @@ function extra_info_and_images () {
     }
 
     var date_display = getDateDisplay();
+    global_date_display = date_display;
 
     ctx.fillStyle = 'rgba(249, 248, 248, 0.8)';
     ctx.fillRect(350, 550, 750, 130);
@@ -3351,8 +3359,54 @@ function connectPlayers () {
             ctx.fillStyle = 'rgb(255, 255, 255)';
             ctx.fillText("People Online: " + online, online_display_x_pos + 10, online_display_y_pos + 27);
         }
+
+        function header_competition_display () {
+            const date = new Date();
+            const month = date.getMonth();
+            const day_of_month = date.getDate();
+
+            const height_of_competition_rect_back_layer = 60;
+            var gradient = ctx.createLinearGradient(0, 0, 0 , height_of_competition_rect_back_layer);
+            gradient.addColorStop(0, 'rgba(0, 0, 0, 0.8)');     // Start color (0%)
+            // gradient.addColorStop(0.2, 'rgba(255, 255, 255, 0.9');
+            gradient.addColorStop(1, 'rgba(10, 122, 144, 0.2)');    // End color (100%)
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, height_of_competition_rect_back_layer);
+
+            // black shadow add
+            ctx.shadowColor = 'rgb(8, 8, 8)';
+            ctx.shadowBlur = 5;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 0;
+            var bolden_text = 5;
+            for (let i = 0; i < bolden_text; i++) {
+                const shadow_color = 'rgb(255, 255, 255)';
+                ctx.font = "45px Arial";
+                ctx.fillStyle = shadow_color;
+                ctx.strokeStyle = shadow_color;
+                ctx.fillText("Worldwide Bible Competition", 105, 45);
+
+                ctx.font = "22px Arial";
+                ctx.fillText(global_date_display, 1100, 25);
+
+                ctx.drawImage(img_country, 10, 10, 80, 40);
+            }
+
+            if (month == 11 && day_of_month >= 23) {
+                ctx.font = "40px Arial";
+                ctx.fillText("Merry Christmas", 1150, 63);
+            }
+
+            // black shadow remove
+            ctx.shadowColor = "white";
+            ctx.shadowBlur = 0;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 0;
+        }
+        
         people_online_display();
         searching_for_players_display();
+        header_competition_display();
     }
 
     const end_of_world_right_side = 3300;
@@ -6287,8 +6341,8 @@ function show_results() {
         ctx.fillStyle = 'rgb(0, 0, 0)';
         ctx.fillRect(7, 87 + (i* y_bibletars_box_spacing), 106, 106);
         var gradient2 = ctx.createLinearGradient(10, 0, 102, 0);
-        gradient2.addColorStop(0, 'rgb(237, 237, 237)');     // Start color (0%)
-        gradient2.addColorStop(1, 'rgb(201, 201, 201)');    // End color (100%)
+        gradient2.addColorStop(0, 'rgb(244, 244, 244)');     // Start color (0%)
+        gradient2.addColorStop(1, 'rgb(184, 230, 255)');    // End color (100%)
         ctx.fillStyle = gradient2;
         ctx.fillRect(10, 90 + (i * y_bibletars_box_spacing), 100, 100);
 
@@ -6303,27 +6357,32 @@ function show_results() {
         
         // text
         ctx.font = "50px Arial";
-        if (i == 0) {
-            // 1st place
-            ctx.fillStyle = 'rgb(9, 124, 5)';
-            ctx.strokeStyle = 'rgb(9, 124, 5)';
-        } else if (i == 1) {
-            // 2nd place
-            ctx.fillStyle = 'rgb(229, 255, 0)';
-            ctx.strokeStyle = 'rgb(229, 255, 0)';
-        } else if (i == 2) {
-            // 3rd place
-            ctx.fillStyle = 'rgb(255, 145, 0)';
-            ctx.strokeStyle = 'rgb(255, 145, 0)';
-        } else {
-            // 4th place
-            ctx.fillStyle = 'rgb(255, 0, 0)';
-            ctx.strokeStyle = 'rgb(255, 0, 0)';
+        // if (i == 0) {
+        //     // 1st place
+        //     ctx.fillStyle = 'rgb(9, 124, 5)';
+        //     ctx.strokeStyle = 'rgb(9, 124, 5)';
+        // } else if (i == 1) {
+        //     // 2nd place
+        //     ctx.fillStyle = 'rgb(229, 255, 0)';
+        //     ctx.strokeStyle = 'rgb(229, 255, 0)';
+        // } else if (i == 2) {
+        //     // 3rd place
+        //     ctx.fillStyle = 'rgb(255, 145, 0)';
+        //     ctx.strokeStyle = 'rgb(255, 145, 0)';
+        // } else {
+        //     // 4th place
+        //     ctx.fillStyle = 'rgb(255, 0, 0)';
+        //     ctx.strokeStyle = 'rgb(255, 0, 0)';
+        // }
+        const places_text_color = 'rgb(255, 196, 0)';
+        ctx.fillStyle = places_text_color;
+        ctx.strokeStyle = places_text_color;
+
+        var bolden_text = 3;
+        for (let j = 0; j < bolden_text; j++) {
+            ctx.strokeText(possible_places[i], 15, 150 + (i * y_bibletars_box_spacing));
+            ctx.fillText(possible_places[i], 15, 150 + (i * y_bibletars_box_spacing));
         }
-        ctx.strokeText(possible_places[i], 15, 150 + (i * y_bibletars_box_spacing));
-        ctx.fillText(possible_places[i], 15, 150 + (i * y_bibletars_box_spacing));
-
-
 
         // Top box heading display for results
         ctx.fillStyle = 'rgba(0, 82, 154, 0.9)';
