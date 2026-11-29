@@ -20,6 +20,8 @@
     width: 100%;
     height: 100%;
     display:flex;
+    gap: 20px;
+    flex-direction:column-reverse;
     justify-content:center;
     align-items: center;
     /* background-color: #9bd7ff; */
