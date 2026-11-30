@@ -337,11 +337,29 @@ header {
 
 #time-left-box {
     /* background-color: rgba(197, 197, 197, 0.9); */
-    background-color: rgba(255, 248, 145, 0.3);
-    padding: 5px 10px;
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(255, 253, 219);
+    padding: 10px 10px;
     border-radius: 5px;
     border: 2px solid black;
     box-shadow: inset black 0px 0px 5px;
+    gap:3px;
+}
+
+#time-left-header {
+    /* gets rid of default space applied to a p tag*/
+    margin: 0;
+}
+
+#time-left-cap {
+    /* gets rid of default space applied to a p tag*/
+    margin: 0;
+}
+
+#time-left-text {
+    /* gets rid of default space applied to a p tag */
+    margin: 0;
 }
 
 #top-hundred-head {

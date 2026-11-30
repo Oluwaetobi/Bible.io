@@ -4216,6 +4216,12 @@ function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
         ctx.fillRect(bar_x_starting_point , y_baseline + 10 + (i * y_bibletars_box_spacing) -1, ((animate_each_point * bar_speed_x) / x_bar_divider) + 1 , 60 + 2);
 
 
+        // black shadow add
+        ctx.shadowColor = 'rgba(8, 8, 8, 0.5)';
+        ctx.shadowBlur = 5;
+        ctx.shadowOffsetX = 1;
+        ctx.shadowOffsetY = 2;
+
         var height_of_bar = 60;
         var y_starting_point = y_baseline + 10 + (i * y_bibletars_box_spacing);
         var y_ending_point = (y_starting_point + height_of_bar);
@@ -4281,6 +4287,13 @@ function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
         // Displays bar graph
         ctx.fillRect(bar_x_starting_point , y_starting_point, ((animate_each_point * bar_speed_x) / x_bar_divider) , height_of_bar);
         
+
+        // black shadow remove
+        ctx.shadowColor = "white";
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+
         // Display Numbers
         ctx.font = "50px Arial";
         ctx.fillStyle = 'rgb(8, 8, 8)';
@@ -6606,7 +6619,7 @@ function choose_Random_Question () {
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
     var amount_of_question_in_level_1 = 61;
-    var amount_of_question_in_level_2 = 100;
+    var amount_of_question_in_level_2 = 101;
     var amount_of_question_in_level_3 = 49;
 
 
@@ -7913,6 +7926,14 @@ function level_2_Questions () {
         answer3.innerText += `10 sons   `;
         answer4.innerText += `20 sons  `;
         correct_answer = 3;
+    }
+    if (randomQuestion == 101) {
+        question.innerText = `When did Hannah pray at Shiloh?  `;
+        answer1.innerText += `after eating    `;
+        answer2.innerText += `after making her vow   `;
+        answer3.innerText += `after being provoked   `;
+        answer4.innerText += `after washing her hands  `;
+        correct_answer = 1;
     }
     
 }
