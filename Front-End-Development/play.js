@@ -4180,7 +4180,7 @@ function draw_beat_highscore_bar (start_x, move_x) {
         ctx.fillStyle = 'rgb(119, 255, 0)';
     } else {
         if (i_am_a_girl == true) {
-            ctx.fillStyle = 'rgb(255, 0, 179)';
+            ctx.fillStyle = 'rgb(255, 50, 194)';
         }
     }
     ctx.fillRect(start_x + move_x, 0, size_of_bar, height_of_grid_background - wedge_height);
@@ -6348,7 +6348,7 @@ function show_results() {
         ctx.fillRect(7, 87 + (i* y_bibletars_box_spacing), 106, 106);
         var gradient2 = ctx.createLinearGradient(0, 90 + (i*y_bibletars_box_spacing), 0,  100 + 90 + (i * y_bibletars_box_spacing));
         gradient2.addColorStop(0, 'rgb(255, 255, 255)');     // Start color (0%)
-        gradient2.addColorStop(1, 'rgb(32, 185, 255)');    // End color (100%)
+        gradient2.addColorStop(1, 'rgb(110, 209, 255)');    // End color (100%)
         ctx.fillStyle = gradient2;
         ctx.fillRect(10, 90 + (i * y_bibletars_box_spacing), 100, 100);
 
@@ -7896,6 +7896,22 @@ function level_2_Questions () {
         answer2.innerText += `sandals   `;
         answer3.innerText += `A little coat   `;
         answer4.innerText += `a blanket  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 99) {
+        question.innerText = `How often did Hannah weep?  `;
+        answer1.innerText += `Every day    `;
+        answer2.innerText += `Every week   `;
+        answer3.innerText += `Every month   `;
+        answer4.innerText += `Every year  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 100) {
+        question.innerText = `How many sons did Elkanah think he was worth more than to Hannah?  `;
+        answer1.innerText += `1 son    `;
+        answer2.innerText += `5 sons   `;
+        answer3.innerText += `10 sons   `;
+        answer4.innerText += `20 sons  `;
         correct_answer = 3;
     }
     
