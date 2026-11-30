@@ -4176,7 +4176,13 @@ function draw_beat_highscore_bar (start_x, move_x) {
     ctx.shadowOffsetX = 0;
     ctx.shadowOffsetY = 0;
     
-    ctx.fillStyle = 'rgb(119, 255, 0)';
+    if (i_am_a_boy == true) {
+        ctx.fillStyle = 'rgb(119, 255, 0)';
+    } else {
+        if (i_am_a_girl == true) {
+            ctx.fillStyle = 'rgb(255, 0, 179)';
+        }
+    }
     ctx.fillRect(start_x + move_x, 0, size_of_bar, height_of_grid_background - wedge_height);
 
     // black shadow remove
@@ -6341,8 +6347,8 @@ function show_results() {
         ctx.fillStyle = 'rgb(0, 0, 0)';
         ctx.fillRect(7, 87 + (i* y_bibletars_box_spacing), 106, 106);
         var gradient2 = ctx.createLinearGradient(0, 90 + (i*y_bibletars_box_spacing), 0,  100 + 90 + (i * y_bibletars_box_spacing));
-        gradient2.addColorStop(0, 'rgb(214, 214, 214)');     // Start color (0%)
-        gradient2.addColorStop(1, 'rgb(109, 109, 109)');    // End color (100%)
+        gradient2.addColorStop(0, 'rgb(255, 255, 255)');     // Start color (0%)
+        gradient2.addColorStop(1, 'rgb(32, 185, 255)');    // End color (100%)
         ctx.fillStyle = gradient2;
         ctx.fillRect(10, 90 + (i * y_bibletars_box_spacing), 100, 100);
 
