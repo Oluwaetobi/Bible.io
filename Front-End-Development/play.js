@@ -6606,7 +6606,7 @@ function choose_Random_Question () {
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
     var amount_of_question_in_level_1 = 61;
-    var amount_of_question_in_level_2 = 98;
+    var amount_of_question_in_level_2 = 100;
     var amount_of_question_in_level_3 = 49;
 
 
@@ -8536,7 +8536,7 @@ function drawGame(time_alloted_for_each_game) {
         if (kicked_out == true && game_finished == false) {
             spectatorMode();
         } else {
-            if ((time_alloted_for_each_game - timer) <= 60 && ((time_alloted_for_each_game - timer) >= 0)) {
+            if ((time_alloted_for_each_game - timer) <= 60 && ((time_alloted_for_each_game - timer) > 0)) {
                 questions_Display();
             }
         }
