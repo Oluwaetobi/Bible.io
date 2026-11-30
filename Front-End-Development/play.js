@@ -3989,7 +3989,7 @@ function display_Game_Time (time_alloted_for_each_game) {
         }
     }
     if (game_time > 60) {
-        draw_clock_red_ticker(clock_ticker_x_pos, clock_ticker_y_pos, clock_ticker_width, clock_ticker_height, 60, minute * 6, hour * 30);
+        draw_clock_red_ticker(clock_ticker_x_pos, clock_ticker_y_pos, clock_ticker_width, clock_ticker_height, 60 * 6, minute * 6, hour * 30);
     } else if (game_time >= 0) {
         draw_clock_red_ticker(clock_ticker_x_pos, clock_ticker_y_pos, clock_ticker_width, clock_ticker_height, game_time * 6, minute * 6, hour * 30);
     } else {
@@ -8536,7 +8536,7 @@ function drawGame(time_alloted_for_each_game) {
         if (kicked_out == true && game_finished == false) {
             spectatorMode();
         } else {
-            if ((time_alloted_for_each_game - timer) <= 60) {
+            if ((time_alloted_for_each_game - timer) <= 60 && ((time_alloted_for_each_game - timer) >= 0)) {
                 questions_Display();
             }
         }
