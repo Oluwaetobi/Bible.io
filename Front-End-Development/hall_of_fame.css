@@ -302,14 +302,15 @@ header {
 }
 
 #top-players-text {
+    /* margin:0 Removes the default top and bottom space for h1 tags, especially when font-size is
+    high */
+    margin: 0;
     color: #fcfbfb;
     text-shadow: rgb(255, 255, 255) 1px 1px 1px;
     font-weight: bold;
-    font-size: 35px;
+    font-size: 45px;
     /* background: linear-gradient(180deg, rgb(255, 230, 0), rgb(194, 175, 0)); */
     /* border: 1px solid black; */
-    border-radius: 40px;
-    padding: 3px 6px;
     /* border: 2px solid black; */
     text-shadow: #000000 1px 1px 1px;
     /* box-shadow: inset black 0px 0px 10px; */
@@ -331,6 +332,7 @@ header {
     align-items: center;
     margin-top: 20px;
     margin-bottom: 20px;
+    padding: 0px 10px;
 }
 
 #time-left-box {
@@ -339,17 +341,16 @@ header {
     padding: 5px 10px;
     border-radius: 5px;
     border: 2px solid black;
-    height: 70px;
     box-shadow: inset black 0px 0px 5px;
 }
 
 #top-hundred-head {
     display: flex;
-    gap: 20px;
+    gap: 7px;
     /* background-color: rgba(1, 166, 255, 0.5); */
     background: linear-gradient(180deg, rgb(255, 230, 0), rgb(183, 164, 1));
     border-radius: 50px;
-    padding: 5px 10px;
+    padding: 10px 10px;
     box-shadow: black 0px 0px 10px;
     border: 3px solid rgb(255, 255, 255);
 }
@@ -370,7 +371,7 @@ a:hover {
 
 /* Scrollable table for the hall of fame */
 .scrollable-table {
-    min-height: 360px;
+    min-height: 375px;
     width: 600px;
     /* overflow-y makes only the y coordinates scrollable */
     overflow-y: auto;
@@ -410,7 +411,7 @@ table takes up the full width of it's parent the scrollable table */
     align-items: center; */
     /* box-sizing: border-box; */
     border-radius: 2px 2px;
-    font-size: 20px;
+    font-size: 25px;
     font-weight: bold;
     z-index: 3;
     text-shadow: black 0px 0px 2px;
@@ -422,9 +423,10 @@ table takes up the full width of it's parent the scrollable table */
 .table td {
     padding: 2px;
     font-weight: normal;
-    font-size: 18px;
+    font-size: 20px;
     text-align: center;
     /* border: 2px solid black; */
+    padding: 3px 0px;
     box-shadow: rgba(0, 0, 0, 0.5) 0px 0px 3px;
 }
 
