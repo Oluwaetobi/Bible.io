@@ -6089,6 +6089,7 @@ function broadcast_game_is_over (time_alloted_for_each_game) {
     
 
     var end_game_message = "Time's Up, Game Over!!!";
+    var end_game_message2 = "Give us a moment, scores are being finalized..."
     var egm_pos_y = 570;
 
     var bolden_text = 2;
@@ -6618,7 +6619,7 @@ function choose_Random_Question () {
 
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
-    var amount_of_question_in_level_1 = 61;
+    var amount_of_question_in_level_1 = 62;
     var amount_of_question_in_level_2 = 101;
     var amount_of_question_in_level_3 = 49;
 
@@ -7121,6 +7122,14 @@ function level_1_Questions () {
         answer3.innerText += `Nimrod  `;
         answer4.innerText += `Mehujael `;
         correct_answer = 2;
+    }
+    if (randomQuestion == 62) {
+        question.innerText = `Which man in the Bible never sinned   `;
+        answer1.innerText += `Job `;
+        answer2.innerText += `Noah `;
+        answer3.innerText += `Moses  `;
+        answer4.innerText += `Jesus `;
+        correct_answer = 4;
     }
     
 }
