@@ -6054,6 +6054,7 @@ function broadcast_game_is_over (time_alloted_for_each_game) {
 
     if(question_I_got_wrong.length == 0 && add_you_got_nothing_wrong == true) {
         questions_wrong_text.textContent += `Congrats! You got nothing wrong! Psalms 107:20 says, "He sent his word, and healed them, and delivered them from their destructions." `;
+        // prevents it from adding it more than once
         add_you_got_nothing_wrong = false;
     }
 
@@ -6064,35 +6065,23 @@ function broadcast_game_is_over (time_alloted_for_each_game) {
     // black shadow add
     ctx.shadowColor = "black";
     ctx.shadowBlur = 3;
-    ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = 0;
+    ctx.shadowOffsetX = 2;
+    ctx.shadowOffsetY = 2;
     
 
     var end_game_message = "Time's Up, Game Over!!!";
-    var egm_pos_y = 550;
+    var egm_pos_y = 570;
 
-    // back black border
-    ctx.fillStyle = 'rgb(0, 0, 0)';
-    ctx.fillRect(78, 468, 924, 174);
-    // box display
-    var gradient = ctx.createLinearGradient(0, 470, 0, 470 + 170);
-    gradient.addColorStop(0, 'rgb(0, 53, 99)');     // Start color (0%)
-    gradient.addColorStop(0.5, 'rgb(5, 125, 210)');
-    gradient.addColorStop(1, 'rgb(0, 81, 169)');    // End color (100%)
-    // ctx.fillStyle = 'rgb(249, 247, 247)';
-    ctx.fillStyle = gradient;
-    ctx.fillRect(80, 470, 920, 170);
-
-
-    ctx.font = "80px Arial";
-    ctx.strokeStyle = 'rgb(255, 255, 255)';
-    // ctx.strokeText(end_game_message, 100, egm_pos_y);
-    ctx.fillStyle = 'rgb(255, 255, 255)';
-    ctx.fillText(end_game_message, 100, egm_pos_y);
-
-    ctx.font = "30px Arial";
-    ctx.fillStyle = 'rgb(255, 255, 255)';
-    ctx.fillText("Your results will soon be displayed on the next page", 100, egm_pos_y + 50);
+    var bolden_text = 2;
+    for (let i = 0; i < bolden_text; i++) {
+        ctx.font = "90px Arial";
+        ctx.fillStyle = 'rgb(255, 255, 255)';
+        ctx.fillText(end_game_message, 100, egm_pos_y);
+    
+        ctx.font = "40px Arial";
+        ctx.fillStyle = 'rgb(255, 255, 255)';
+        ctx.fillText("Your results will soon be displayed on the next page", 100, egm_pos_y + 60);
+    }
         
     // black shadow remove
     ctx.shadowColor = "white";
