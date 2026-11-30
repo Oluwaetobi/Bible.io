@@ -311,7 +311,7 @@ a:hover {
     /* box-shadow: black 0px 0px 10px; */
 }
 
-/* Scrollable table for the hall of fame */
+/* Scrollable table for the Daily Bible.io Report */
 .scrollable-table {
     height: 360px;
     width: 790px;
@@ -328,7 +328,7 @@ a:hover {
     z-index: 1;
     /* border: 3px solid black; */
     box-shadow: black 0px 0px 20px;
-    background-color: rgba(137, 137, 137, 0.9);
+    background-color: rgba(255, 255, 255, 0.9);
 }
 
 /* Scrollable table class takes precedence over table class
@@ -359,6 +359,8 @@ table takes up the full width of it's parent the scrollable table */
     z-index: 3;
     text-shadow: black 0px 0px 2px;
     padding: 4px 6px;
+    border: 2px solid rgb(132, 132, 132);
+    box-shadow: black 3px 3px 5px;
 }
 
 .table td {
@@ -371,6 +373,9 @@ table takes up the full width of it's parent the scrollable table */
     text-shadow: none;
     padding: 5px 10px;
     white-space: pre-wrap;
+    border: 2px solid rgba(0, 0, 0, 0.5);
+    box-shadow: black 0px 0px 3px;
+    border-radius: 5px;
 }
 
 .table td img {

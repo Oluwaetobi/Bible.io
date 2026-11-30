@@ -434,6 +434,9 @@ function update_hall_of_fame () {
             // rank
             td.textContent = consecutive_numbers;
             td.width = 20;
+            td.style.color = 'rgb(255, 0, 0)';
+            td.style.fontWeight = "bold";
+            td.style.textShadow = "-0.5px 0.5px 1px rgb(0, 0, 0)"
         }
         if(index % 4 == 2) {
             // name
@@ -447,6 +450,7 @@ function update_hall_of_fame () {
             td.style.textAlign = "left";
             td.style.paddingLeft = "20px";
             td.style.color = 'rgb(0, 113, 19)';
+            td.style.fontWeight = "bold";
         }
         
     })
