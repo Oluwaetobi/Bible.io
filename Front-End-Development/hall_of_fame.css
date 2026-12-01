@@ -326,13 +326,23 @@ header {
     border-radius: 5px;
 }
 
+.entire-hall-of-fame-background {
+    background: linear-gradient(rgb(12, 105, 227), rgb(0, 42, 106));
+    /* padding: 10px; */
+    z-index: 100;
+}
+
 .side-to-side {
     display: flex;
-    gap: 10px;
+    gap: 0px;
     align-items: center;
-    margin-top: 20px;
-    margin-bottom: 20px;
+    /* margin-top: 20px; */
+    /* margin-bottom: 20px; */
     padding: 0px 10px;
+    z-index: 2;
+    /* background-color: rgb(76, 166, 255); */
+    background: linear-gradient(rgb(110, 180, 255), rgb(36, 95, 255));
+    border: 2px solid black;
 }
 
 #time-left-box {
@@ -390,6 +400,7 @@ a:hover {
 /* Scrollable table for the hall of fame */
 .scrollable-table {
     min-height: 375px;
+    max-height: 375px;
     width: 600px;
     /* overflow-y makes only the y coordinates scrollable */
     overflow-y: auto;
@@ -398,9 +409,7 @@ a:hover {
     position: static;
     /* left: 450px; */
     border: 2px solid #000000;
-    /* box-sizing: border-box; */
     border-radius: 5px 5px;
-
     z-index: 1;
     /* border: 3px solid black; */
     box-shadow: black 0px 0px 20px;
@@ -409,13 +418,13 @@ a:hover {
 /* Scrollable table class takes precedence over table class
 table takes up the full width of it's parent the scrollable table */
 .scrollable-table > .table {
-    width: 100%
+    width: 100%;
 }
 
 .table {
     /* border-collapse:collapse; */
     font-size: 10px;
-    width: 400px;
+    /* width: 400px; */
 }
 /*  */
 .table th {
