@@ -439,6 +439,7 @@ function update_hall_of_fame () {
             // semi bold
             td.style.fontWeight = "500";
             td.style.textShadow = "-0.5px 0.5px 1px rgba(0, 0, 0, 0.5)"
+            td.style.borderRadius = "30px";
         }
         if(index % 4 == 2) {
             // name
@@ -451,7 +452,7 @@ function update_hall_of_fame () {
             td.textContent = hall_of_fame.everyones_points[consecutive_numbers - 1];
             td.style.textAlign = "left";
             td.style.paddingLeft = "20px";
-            td.style.color = 'rgb(0, 113, 19)';
+            td.style.color = 'rgb(0, 145, 24)';
             // semi bold
             td.style.fontWeight = "500";
             td.style.textShadow = "-0.5px 0.5px 1px rgba(0, 0, 0, 0.5)";

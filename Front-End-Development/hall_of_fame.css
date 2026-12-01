@@ -416,6 +416,7 @@ a:hover {
     z-index: 1;
     /* border: 3px solid black; */
     box-shadow: black 0px 0px 20px;
+    background-color: grey;
 }
 
 /* Scrollable table class takes precedence over table class
@@ -458,6 +459,9 @@ table takes up the full width of it's parent the scrollable table */
     /* border: 2px solid black; */
     padding: 3px 0px;
     box-shadow: rgba(0, 0, 0, 0.5) 0px 0px 3px;
+    border: 2px solid rgba(0, 0, 0, 0.5);
+    box-shadow: rgba(255, 255, 255, 0.5) 0px 0px 5px;
+    /* border-radius: 0px; */
 }
 
 .table td img {
