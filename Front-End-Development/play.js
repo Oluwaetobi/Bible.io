@@ -6620,8 +6620,8 @@ function choose_Random_Question () {
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
     var amount_of_question_in_level_1 = 62;
-    var amount_of_question_in_level_2 = 101;
-    var amount_of_question_in_level_3 = 49;
+    var amount_of_question_in_level_2 = 106;
+    var amount_of_question_in_level_3 = 50;
 
 
     if (level == 1) {
@@ -7944,6 +7944,46 @@ function level_2_Questions () {
         answer4.innerText += `after washing her hands  `;
         correct_answer = 1;
     }
+    if (randomQuestion == 102) {
+        question.innerText = `What did Eli think of Hannah when he saw her praying?  `;
+        answer1.innerText += `he thought she was drunk    `;
+        answer2.innerText += `he thought she was depressed   `;
+        answer3.innerText += `he thought she was a sinner   `;
+        answer4.innerText += `he thought she was devoted  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 103) {
+        question.innerText = `Where did Elkanah and his wives live?  `;
+        answer1.innerText += `Ephraim    `;
+        answer2.innerText += `Ramah   `;
+        answer3.innerText += `Sechu   `;
+        answer4.innerText += `Hebron  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 104) {
+        question.innerText = `What was the name of Elkanah's father?  `;
+        answer1.innerText += `Galal    `;
+        answer2.innerText += `Zephaniah   `;
+        answer3.innerText += `Jeroham   `;
+        answer4.innerText += `Asa  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 105) {
+        question.innerText = `Prophet Samuel died in ________  `;
+        answer1.innerText += `Ramathaim Zophim    `;
+        answer2.innerText += `Gibeah   `;
+        answer3.innerText += `Ramath-negeb   `;
+        answer4.innerText += `Shechem  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 106) {
+        question.innerText = `And David arose, and went down to the wilderness of _______.  `;
+        answer1.innerText += `Ziph    `;
+        answer2.innerText += `En-gedi   `;
+        answer3.innerText += `Sin   `;
+        answer4.innerText += `Paran  `;
+        correct_answer = 4;
+    }
     
 }
 
@@ -8342,6 +8382,14 @@ function level_3_Questions () {
         answer3.innerText += `Isaiah 40:31  `;
         answer4.innerText += `Isaiah 40:52  `;
         correct_answer = 1;
+    }
+    if (randomQuestion == 50) {
+        question.innerText = `Let not mercy and truth forsake thee: bind them about thy neck; write them upon the table of thine heart:   `;
+        answer1.innerText += `Proverbs 1:3 `;
+        answer2.innerText += `Proverbs 2:3  `;
+        answer3.innerText += `Proverbs 3:3  `;
+        answer4.innerText += `Proverbs 4:3  `;
+        correct_answer = 3;
     }
     
 }
