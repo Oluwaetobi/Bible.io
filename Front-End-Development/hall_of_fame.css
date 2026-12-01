@@ -209,7 +209,8 @@ header {
     flex-direction: column;
     top:130px;
     text-align: center;
-    background-color: rgba(252, 251, 251, 0.9);
+    /* background-color: rgba(252, 251, 251, 0.9); */
+    background: linear-gradient(rgba(252, 251, 251, 0.9), rgba(229, 229, 229, 1));
     width: 700px;
     place-items: center;
     box-sizing: border-box;
@@ -328,14 +329,16 @@ header {
 
 .entire-hall-of-fame-background {
     background: linear-gradient(rgb(12, 105, 227), rgb(0, 42, 106));
-    /* padding: 10px; */
+    /* padding: 0px 0px 0px 0px; */
     z-index: 100;
+    justify-content: center;
 }
 
 .side-to-side {
     display: flex;
     gap: 0px;
     align-items: center;
+    justify-content: center;
     /* margin-top: 20px; */
     /* margin-bottom: 20px; */
     padding: 0px 10px;
@@ -483,7 +486,7 @@ table takes up the full width of it's parent the scrollable table */
 because they are not theh same thing, at least the parameters aren't */
 .table tr:hover td {
     /* background-color: #8cdeee; */
-    background-color: rgba(6, 248, 248, 0.8);
+    background-color: rgba(244, 248, 6, 0.8);
     /* text-decoration: none; */
     cursor: pointer;
 }

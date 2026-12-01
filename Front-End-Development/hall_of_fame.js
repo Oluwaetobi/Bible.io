@@ -608,7 +608,7 @@ function change_top_player_display(player_click_html) {
     const hof_td_background = document.querySelectorAll('#hall-of-fame-design tr');
 
     hof_td_background.forEach((tr, index)=> {
-        const pressed_color = 'rgba(71, 206, 255, 0.7)';
+        const pressed_color = 'rgb(99, 198, 255)';
         
         if (index % 2 == 0) {
             // even colors
