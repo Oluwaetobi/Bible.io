@@ -148,7 +148,20 @@ header {
   text-indent: 40px;
 }
 
-.head-down img {
+.head-down #left-side-img {
+    /* helps text flow around the image */
+    float:left;
+    margin-right: 15px;
+    border: 2px solid rgb(255, 255, 255);
+    border-radius: 20px;
+    box-shadow: black 0px 0px 10px;
+}
+
+.head-down #left-side-img:hover {
+    filter: contrast(130%);
+}
+
+.head-down #right-side-img {
     /* Helps text flow around the image */
     margin-left: 10px;
     float: right;
@@ -157,7 +170,7 @@ header {
     box-shadow: black 0px 0px 20px;
 }
 
-.head-down img:hover {
+.head-down #right-side-img:hover {
     filter: brightness(120%);
 }
 
