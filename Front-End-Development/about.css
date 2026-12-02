@@ -155,6 +155,7 @@ header {
     border: 2px solid rgb(255, 255, 255);
     border-radius: 20px;
     box-shadow: black 0px 0px 10px;
+    margin-bottom: 10px;
 }
 
 .head-down #left-side-img:hover {
@@ -168,6 +169,7 @@ header {
     border-radius: 30px;
     border: 2px solid rgb(0, 0, 0);
     box-shadow: black 0px 0px 20px;
+    margin-bottom: 10px;
 }
 
 .head-down #right-side-img:hover {
@@ -274,7 +276,7 @@ header {
     /* increases space between lines */
     line-height: 2;
     border: 2px solid rgba(0, 0, 0, 0.3);
-    max-height: 300px;
+    max-height: 333px;
     overflow-y: auto;
 }
 
