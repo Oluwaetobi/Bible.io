@@ -231,9 +231,26 @@ header {
 
 .reception-and-thoughts {
     position: static;
-    max-width: 1000px;
+    width: min(95%, 80rem);
     text-align: center;
     margin: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.reception-and-thoughts h2 {
+    font-size: 30px;
+}
+
+.reception-and-thought-side-to-side {
+    display: flex;
+    gap: 10px;
+    /* align-items: center; */
+}
+
+.reception-and-thoughts img:hover {
+    filter: contrast(130%);
 }
 
 #comments-box {
