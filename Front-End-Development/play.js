@@ -1100,6 +1100,11 @@ function prepare_the_game () {
     bonus_money = 0;
     show_accomplishment = true;
     timer = 0;
+    /* reset room closed data on my object to 0 otherwise, if makeA_Patch_Request_entered_waiting_room_data
+    funciton takes too long before it receives back data for my_game.room_closed, since, when I started
+    a previous game by default it will be 1, and my game will start right away, even though that data
+    might be incorrect */
+    my_game.room_closed = 0;
     this_game_points = 0;
     my_game.countries[0] = my_country;
     my_game.everyones_names[0] = my_name;
@@ -1121,21 +1126,22 @@ function prepare_the_game () {
     
     x_bar_divider = 1;
     bar_graph_rendered_loop = 0;
-    home_page = 2;
     play_front_page_text[0] = 0;
-
+    
     // sets the array to a length of zero, deletes old data
     img_countries_sources_game.length = 0;
     img_countries_sources_friends.length = 0;
-
+    
     erase_bibletar_objects_from_my_array();
-
+    
     // sets bibletar for my_game object to my_bibletar_svg
     for (let i = 0; i < my_game.bibletar[0].length; i++) {
         my_game.bibletar[0][i] = my_bibletar_svg[i];
     }
-
+    
     makeA_Patch_Request_entered_waiting_room_data();
+    
+    home_page = 2;
 }
 
 function startGame() {
