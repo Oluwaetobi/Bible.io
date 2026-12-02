@@ -6620,8 +6620,8 @@ function choose_Random_Question () {
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
     var amount_of_question_in_level_1 = 62;
-    var amount_of_question_in_level_2 = 106;
-    var amount_of_question_in_level_3 = 50;
+    var amount_of_question_in_level_2 = 108;
+    var amount_of_question_in_level_3 = 51;
 
 
     if (level == 1) {
@@ -7984,6 +7984,22 @@ function level_2_Questions () {
         answer4.innerText += `Paran  `;
         correct_answer = 4;
     }
+    if (randomQuestion == 107) {
+        question.innerText = `Why did Hannah stop going to Shiloh every year to offer the sacrifice?  `;
+        answer1.innerText += `she was sad    `;
+        answer2.innerText += `because she was barren   `;
+        answer3.innerText += `she hadn't weaned her child yet   `;
+        answer4.innerText += `she was unclean  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 108) {
+        question.innerText = `When Hannah finally returned to Shiloh with her son, what did she bring?  `;
+        answer1.innerText += `3 bullocks, one ephah of flour, and a bottle of wine    `;
+        answer2.innerText += `3 lambs, two ephahs of flour, and grain offerings   `;
+        answer3.innerText += `2 doves and sin offerings   `;
+        answer4.innerText += `1 ram  `;
+        correct_answer = 1;
+    }
     
 }
 
@@ -8390,6 +8406,14 @@ function level_3_Questions () {
         answer3.innerText += `Proverbs 3:3  `;
         answer4.innerText += `Proverbs 4:3  `;
         correct_answer = 3;
+    }
+    if (randomQuestion == 51) {
+        question.innerText = `But the very hairs of your head are all numbered   `;
+        answer1.innerText += `Matthew 10:25 `;
+        answer2.innerText += `Matthew 10:30  `;
+        answer3.innerText += `Matthew 10:35  `;
+        answer4.innerText += `Matthew 10:40  `;
+        correct_answer = 2;
     }
     
 }
