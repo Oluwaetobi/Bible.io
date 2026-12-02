@@ -353,12 +353,17 @@ it blends in with the short story rounded edge box display */
     background: linear-gradient(180deg, rgba(192, 19, 19, 0.9), rgba(8, 107, 146, 0.9));
     color: white;
     text-shadow: #000000 1px 1px 2px;
-    padding: 20px 20px;
-    font-size: 30px;
-    max-width: 400px;
+    padding: 0px 20px;
+    font-size: 40px;
+    min-width: 320px;
     white-space: pre-wrap;
     box-shadow: inset 1px 1px 3px #000000;
     /* place-self: center; */
+    align-items: center;
+}
+
+#thanks-left h2 {
+    margin: 0;
 }
 
 .special-thanks #thanks-right {
@@ -367,6 +372,7 @@ it blends in with the short story rounded edge box display */
     padding: 20px 20px;
     color:rgb(0, 0, 0);
     box-shadow: #000000 0px 0px 10px inset;
+    /* line-height: 2; */
 }
 
 a {
