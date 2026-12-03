@@ -96,7 +96,7 @@ const hall_of_fame = {
      */
     everyones_points: [0, 0, 0, 0],
     countries: ["America", "America", "America", "America"],
-    everyones_names: ["Unknown Player"],
+    everyones_names: [" "],
     bibletar: [
         [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
         [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
@@ -401,7 +401,7 @@ function update_hall_of_fame () {
     }
     if (hall_of_fame.everyones_names.length <= amount_of_players_tracked) {
         for (let i = 0; i < amount_of_players_tracked; i++) {
-            hall_of_fame.everyones_names.push("Unknown Player");
+            hall_of_fame.everyones_names.push(" ");
         }
     }
 
@@ -519,7 +519,11 @@ async function makeA_Patch_Request() {
         // country
         hall_of_fame.countries[i] = data.hall_of_fame[i][0];
         // name
-        hall_of_fame.everyones_names[i] = data.hall_of_fame[i][1];
+        if (data.hall_of_fame[i][1] == "Unknown Player") {
+            hall_of_fame.everyones_names[i] = " ";
+        } else {
+            hall_of_fame.everyones_names[i] = data.hall_of_fame[i][1];
+        }
         // points
         hall_of_fame.everyones_points[i] = data.hall_of_fame[i][2];
         // bibletars

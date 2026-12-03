@@ -402,8 +402,8 @@ a:hover {
 
 /* Scrollable table for the hall of fame */
 .scrollable-table {
-    min-height: 375px;
-    max-height: 375px;
+    min-height: 405px;
+    max-height: 405px;
     width: 600px;
     /* overflow-y makes only the y coordinates scrollable */
     overflow-y: auto;
