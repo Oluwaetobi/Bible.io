@@ -1775,7 +1775,9 @@ function myBibletar () {
             img_hair.src = "./images/hair_women" + my_bibletar_svg[10] + ".svg";
         }
     }
-    img_prevent_bug.src = "./images/hair_men" + 0 + ".svg";
+    /* not needed here, only needed in the one that draw all players bibletars for friends or for the game,
+    but I'll probably forget so I will just leave it here */
+    img_prevent_bug.src = "./images/hair_men" + 1 + ".svg";
 
 
 
@@ -3350,7 +3352,7 @@ function connectPlayers () {
             ctx.shadowOffsetX = 1;
             ctx.shadowOffsetY = 1;
     
-            var connection_color = ['rgba(243, 244, 245, 0.96)', 'rgba(4, 255, 0, 0.95)', 'rgba(251, 255, 0, 0.96)', 'rgba(255, 0, 0, 0.96)']
+            var connection_color = ['rgba(4, 255, 0, 0.96)', 'rgba(255, 0, 0, 0.96)']
     
             var bolden_text = 10;
             for (let i = 0; i < bolden_text; i++) {
@@ -3433,15 +3435,31 @@ function connectPlayers () {
             ctx.shadowOffsetX = 0;
             ctx.shadowOffsetY = 0;
         }
+
         function show_amount_of_people_in_room () {
+            var amount_of_players_to_show;
+            // this is what it should always be set to
+            if (my_game.num_of_people_in_room <= 1 || my_game.num_of_people_in_room == undefined) {
+                amount_of_players_to_show = 1;
+            } else {
+                amount_of_players_to_show = my_game.num_of_people_in_room;
+            }
+            // this is for testing purposes just to text for bugs, it should be commented out
+            // amount_of_players_to_show = 4;
             const amount_display_x_pos = 100;
             const amount_display_y_pos = 100; 
+            const amount_display_height_pos = 50;
 
-            const amount_color_display = ['rgba(148, 0, 0, 0.9)', 'rgba(255, 234, 0, 0.9)', 'rgba(111, 255, 0, 0.9)', 'rgba(6, 193, 0, 0.9)'];
+            var gradient = ctx.createLinearGradient(0, amount_display_y_pos, 0, amount_display_y_pos + amount_display_height_pos);
+            const amount_color_display = [`rgba(148, 0, 0, 0.7)`, `rgba(255, 234, 0, 0.7)`, `rgba(111, 255, 0, 0.7)`, `rgba(6, 193, 0, 0.7)`];
+            const amount_color_display2 = [`rgba(66, 0, 0, 0.7)`, `rgba(98, 90, 0, 0.7)`, `rgba(38, 89, 0, 0.7)`, `rgba(3, 87, 0, 0.7)`];
             const amount_message_display = ['1 player', '2 players', '3 players', '4 players'];
-
-            ctx.fillStyle = amount_color_display[my_game.num_of_people_in_room - 1];
-            ctx.fillRect(amount_display_x_pos - 15, amount_display_y_pos, 240, 50);
+            
+            // ctx.fillStyle = amount_color_display[my_game.num_of_people_in_room - 1];
+            gradient.addColorStop(0, amount_color_display[amount_of_players_to_show - 1]);     // Start color (0%)
+            gradient.addColorStop(1, amount_color_display2[amount_of_players_to_show - 1]);    // End color (100%)
+            ctx.fillStyle = gradient;
+            ctx.fillRect(amount_display_x_pos - 15, amount_display_y_pos, 240, amount_display_height_pos);
 
             ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
             ctx.fillRect(80, 160, 300, 400);
@@ -3472,11 +3490,6 @@ function connectPlayers () {
             var y_bibletars_spacing = 110
             var y_baseline = 60;
             var x_baseline = 220;
-            var amount_of_players_to_show;
-            // this is what it should always be set to
-            amount_of_players_to_show = my_game.num_of_people_in_room;
-            // this is for testing purposes just to text for bugs, it should be commented out
-            // amount_of_players_to_show = 4;
             for (let i = 1; i < amount_of_players_to_show; i++) {
                 // black shadow remove
                 ctx.shadowColor = "white";
@@ -6073,8 +6086,14 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
         } else {
             const time_alloted_for_each_game = 60;
             if ((time_alloted_for_each_game - timer) >= 60) {
+                const date = new Date();
+                const milisecond = date.getMilliseconds();
                 // only print this at the start of the game, to many console.logs can eventually crash the website and waste memory
-                console.warn("ALERT!! This image is still loading, or it is broken (That means the image might NOT EXIST or the link is corrupted): ", what_to_draw.src);
+                if (milisecond > 1) {
+                    // prevents it from printing it out too much
+                    console.log("miliseconds: " + milisecond);
+                    console.warn("ALERT!! This image is still loading, or it is broken (That means the image might NOT EXIST or the link is corrupted): ", what_to_draw.src);
+                }
             }
         }
         /**Don't run the printMeOutSvgFileNumber function for to long, or else it will crash your computer
