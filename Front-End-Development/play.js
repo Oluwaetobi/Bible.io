@@ -193,15 +193,10 @@ const my_game = {
     spot in the room, whenver I am requesting data I always order it with mine first and everyone else 
     goes in the order it was on the server */
     questions_wrong: [0, 0, 0, 0],
-    /* there is 5 instead of 4 because there's a bug for the last player's hair, and since I don't
-    know how to fix it, I am evading it */
-    countries: ["America", "America", "America", "America", "America"],
+    countries: ["America", "America", "America", "America"],
     everyones_names: ["Guest Player", "Robot Player", "Robot Player", "Robot Player"],
-    /* there is 5 instead of 4 because there's a bug for the last player's hair, and since I don't
-    know how to fix it, I am evading it */
     bibletar: [
         [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-        [1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1],
         [1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1],
         [1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1],
         [1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1],
@@ -296,6 +291,7 @@ var img_eyebrows_sources = [];
 var img_noses_sources = [];
 var img_mouths_sources = [];
 var img_hair_sources = [];
+var img_prevent_bug_sources = [];
 
 
 var img_racing_flags = new Image();
@@ -352,6 +348,14 @@ img_mouths.alt = "mouths image";
 var img_hair = new Image();
 img_hair.src = "./images/hair_men1.svg"; // Set source URL
 img_hair.alt = "hair image";
+
+/* I've noticed that there is always a bug with the last declared thing which is img_hair, probably
+because of the way that I am storing everything, it's sick, but it seems that it causing buggy problems
+for img_hair, so I added img_prevent_bug to be the last, and since I never draw img_prevent_bug,
+nobody sees this bug, glory be to God, for giving me understanding on how to evade this bug */
+var img_prevent_bug = new Image();
+img_prevent_bug.src = "./images/hair_men1.svg"; // Set source URL
+img_prevent_bug.alt = "prevent bug image";
 
 
 form.addEventListener('submit', async (e) => {
@@ -979,6 +983,7 @@ function erase_bibletar_objects_from_my_array () {
     img_noses_sources.length = 0;
     img_mouths_sources.length = 0;
     img_hair_sources.length = 0;
+    img_prevent_bug_sources.length = 0;
 }
 
 async function makeA_Patch_Request_entered_waiting_room_data() {
@@ -1769,6 +1774,7 @@ function myBibletar () {
             img_hair.src = "./images/hair_women" + my_bibletar_svg[10] + ".svg";
         }
     }
+    img_prevent_bug.src = "./images/hair_men" + 0 + ".svg";
 
 
 
@@ -3441,15 +3447,12 @@ function connectPlayers () {
             ctx.fillText("In room: " + amount_message_display[my_game.num_of_people_in_room - 1], amount_display_x_pos, amount_display_y_pos + 30);
         
             var y_bibletars_spacing = 110
-             var y_baseline = 50;
-            /* I'm doing (my_game.online + 1) instead of my_game.online because there's a bug for the 
-            last player's hair, and since I don't know how to fix it, I am evading it */
-            // only show players bibletars if they are humans and only if they are in my room
+            var y_baseline = 50;
             var amount_of_players_to_show;
             // this is what it should always be set to
             amount_of_players_to_show = my_game.num_of_people_in_room;
-            // this is for testing purposes
-            amount_of_players_to_show = 4;
+            // this is for testing purposes just to text for bugs, it should be commented out
+            // amount_of_players_to_show = 4;
             for (let i = 1; i < amount_of_players_to_show; i++) {
                 // black shadow remove
                 ctx.shadowColor = "white";
@@ -3464,13 +3467,28 @@ function connectPlayers () {
                 var players_name = my_name;
                 players_name = my_game.everyones_names[i];
 
-                ctx.fillText(players_name, 173 + 5, y_baseline + 20 + (i * y_bibletars_spacing));
+                // black shadow add
+                ctx.shadowColor = "black";
+                ctx.shadowBlur = 7;
+                ctx.shadowOffsetX = 0;
+                ctx.shadowOffsetY = 0;
 
-            function loadCountryData() {
+                var bolden_text = 10;
+                for (let j = 0; j < bolden_text; j++) {
+                    ctx.fillText(players_name, 173 + 5, y_baseline + 20 + (i * y_bibletars_spacing));
+                }
+
+                // black shadow remove
+                ctx.shadowColor = "white";
+                ctx.shadowBlur = 0;
+                ctx.shadowOffsetX = 0;
+                ctx.shadowOffsetY = 0;
+
+                function loadCountryData() {
                     img_countries = new Image();
-                var players_country_svg = "./images/country_" + my_game.countries[i] + ".svg";
-                img_countries.src = players_country_svg;
-                return img_countries;
+                    var players_country_svg = "./images/country_" + my_game.countries[i] + ".svg";
+                    img_countries.src = players_country_svg;
+                    return img_countries;
                 }
                 if(img_countries_sources_game[i] == null) {
                     img_countries_sources_game[i] = loadCountryData();
@@ -3478,12 +3496,15 @@ function connectPlayers () {
 
                 // black shadow add
                 ctx.shadowColor = "black";
-                ctx.shadowBlur = 3;
+                ctx.shadowBlur = 6;
                 ctx.shadowOffsetX = 0;
                 ctx.shadowOffsetY = 0;
 
                 // draws countries
-                ctx.drawImage(img_countries_sources_game[i], 175 + 5, y_baseline + 60 + (i * y_bibletars_spacing) + 5, 60, 30);
+                var bolden_text = 6;
+                for (let j = 0; j < bolden_text; j++) {
+                    ctx.drawImage(img_countries_sources_game[i], 175 + 5, y_baseline + 60 + (i * y_bibletars_spacing) + 5, 60, 30);
+                }
 
                 // black shadow remove
                 ctx.shadowColor = "white";
@@ -4470,6 +4491,7 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
         img_noses = new Image();
         img_mouths = new Image();
         img_hair = new Image();
+        img_prevent_bug = new Image();
 
         /** Have to recalculate the src link based off of their bibletar which is 
          * their bibletar svg
@@ -4504,6 +4526,7 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
                 img_hair.src = "./images/hair_women" + object_to_use.bibletar[index_loop][10] + ".svg";
             }
         }
+        img_prevent_bug.src = "./images/hair_men" + 0 + ".svg";
 
         if (bibletar_part == 1) {
             return img_background;
@@ -4534,6 +4557,9 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
         }
         if (bibletar_part == 10) {
             return img_hair;
+        }
+        if (bibletar_part == 11) {
+            return img_prevent_bug;
         }
 
     }
@@ -4569,6 +4595,9 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
     }
     if(img_hair_sources[index_loop] == null) {
             img_hair_sources[index_loop] = load_bibletar_data(10);
+    }
+    if(img_prevent_bug_sources[index_loop] == null) {
+            img_prevent_bug_sources[index_loop] = load_bibletar_data(11);
     }
     
 
@@ -6044,14 +6073,7 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
    if (home_page == 1) {
     shift_bibletar_x_over = -970;
     shift_bibletar_y_over = -5 + (index_loop * 130) + friends.scroll_y;
-   } else {
-        if (index_loop >= my_game.num_of_people_in_room && home_page == 2) {
-            /* there is a bug for the last player's hair, and since I don't
-            know how to fix it, I am evading it, also this only allows it to show
-            the bibletars of only other players that are in my room in home page 2 */
-            // return;
-        }
-   }
+   } 
    
     resizeImageByPixels_and_draw(img_background_sources[index_loop], 980 + shift_bibletar_x_over, 100 + shift_bibletar_y_over, 300, 1);
     resizeImageByPixels_and_draw(img_face_sources[index_loop], 1067.5 + shift_bibletar_x_over, 145 + shift_bibletar_y_over, 175, 2);
