@@ -3436,7 +3436,7 @@ function connectPlayers () {
             const amount_display_x_pos = 100;
             const amount_display_y_pos = 100; 
 
-            const amount_color_display = ['rgba(148, 0, 0, 0.9)', 'rgba(255, 234, 0, 0.9)', 'rgba(217, 255, 0, 0.9)', 'rgba(9, 255, 0, 0.9)'];
+            const amount_color_display = ['rgba(148, 0, 0, 0.9)', 'rgba(255, 234, 0, 0.9)', 'rgba(111, 255, 0, 0.9)', 'rgba(6, 193, 0, 0.9)'];
             const amount_message_display = ['1 player', '2 players', '3 players', '4 players'];
 
             ctx.fillStyle = amount_color_display[my_game.num_of_people_in_room - 1];
@@ -3444,7 +3444,22 @@ function connectPlayers () {
 
             ctx.font = "25px Arial";
             ctx.fillStyle = 'rgb(255, 255, 255)';
-            ctx.fillText("In room: " + amount_message_display[my_game.num_of_people_in_room - 1], amount_display_x_pos, amount_display_y_pos + 30);
+            // black shadow add
+            ctx.shadowColor = "black";
+            ctx.shadowBlur = 3;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 0;
+
+            var bolden_text = 3;
+            for (let j = 0; j < bolden_text; j++) {
+                ctx.fillText("In room: " + amount_message_display[my_game.num_of_people_in_room - 1], amount_display_x_pos, amount_display_y_pos + 30);
+            }
+
+            // black shadow remove
+            ctx.shadowColor = "white";
+            ctx.shadowBlur = 0;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 0;
         
             var y_bibletars_spacing = 110
             var y_baseline = 50;
