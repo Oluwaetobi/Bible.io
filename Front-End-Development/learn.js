@@ -189,7 +189,9 @@ window.addEventListener('mousemove', (event) => {
 /* Unfortunately, when mobile switches from portrait mode to landscape mode and vice versa
 window.screen.width doesn't change so I have to calculate everything based off of 
 window.screen.height when landscape_mode = false and when it's in landscape mode then
-I calculate it based off of window.screen.width */
+I calculate it based off of window.screen.width, the reason being is because on most
+mobile devices, window.screen.width reports the physical/default screen width rather 
+than the rotated width, this means they don't update which is unfortunate */
 var landscape_mode = true;
 const portraitQuery = window.matchMedia("(orientation: portrait)");
 function handle_device_rotation_change_mode (event) {
