@@ -1150,9 +1150,6 @@ function prepare_the_game () {
     bar_graph_rendered_loop = 0;
     play_front_page_text[0] = 0;
 
-    if (my_game.num_of_people_in_room <= 1) {
-        randomRobotModes();
-    }
     
     delete_countries_and_bibletars();
     
@@ -1168,6 +1165,10 @@ function prepare_the_game () {
 function startGame() {
     delete_countries_and_bibletars();
     home_page = 3;
+    
+    if (my_game.num_of_people_in_room <= 1) {
+        randomRobotModes();
+    }
 }
 
 function wipeOutEntireScreen() {
@@ -4331,7 +4332,15 @@ function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
 
     draw_beat_highscore_bar( bar_x_starting_point , ((my_highscores[level - 1] * bar_speed_x) / x_bar_divider));
 
-    for (let i = 0; i < my_game.online; i++) {
+    var amount_of_players_to_show;
+    if (my_game.num_of_people_in_room <= 1) {
+        // versing robots
+        amount_of_players_to_show = 4;
+    } else {
+        // versing real humans
+        amount_of_players_to_show = my_game.num_of_people_in_room;
+    }
+    for (let i = 0; i < amount_of_players_to_show; i++) {
         var each_players_points = Math.round(my_game.everyones_points[i]);
         var animate_each_point = my_game.everyone_animate_bar_x[i];
 
@@ -4464,7 +4473,7 @@ function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
 
             // faster was originally 1;
             const faster = 1;
-            x_bar_divider += (((0.01)/my_game.online) * faster);
+            x_bar_divider += (((0.01)/amount_of_players_to_show) * faster);
         }
 
         // makes smooth camera bar graph go back
@@ -4541,7 +4550,7 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
                 img_hair.src = "./images/hair_women" + object_to_use.bibletar[index_loop][10] + ".svg";
             }
         }
-        img_prevent_bug.src = "./images/hair_men" + 0 + ".svg";
+        img_prevent_bug.src = "./images/hair_men" + 1 + ".svg";
 
         if (bibletar_part == 1) {
             return img_background;
@@ -6114,8 +6123,15 @@ function draw_All_Players () {
     draw_game_grid();
     draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline + 7);
 
-
-    for (let i = 0; i < my_game.online; i++) {
+    var amount_of_players_to_show;
+    if (my_game.num_of_people_in_room <= 1) {
+        // versing robots
+        amount_of_players_to_show = 4;
+    } else {
+        // versing real humans
+        amount_of_players_to_show = my_game.num_of_people_in_room;
+    }
+    for (let i = 0; i < amount_of_players_to_show; i++) {
 
         // black shadow add
         ctx.shadowColor = "black";
@@ -6425,8 +6441,15 @@ function show_results() {
     results_shift_x = 70;
     results_shift_y = 70;
 
-
-    for (let i = 0; i < my_game.online; i++) {
+    var amount_of_players_to_show;
+    if (my_game.num_of_people_in_room <= 1) {
+        // versing robots
+        amount_of_players_to_show = 4;
+    } else {
+        // versing real humans
+        amount_of_players_to_show = my_game.num_of_people_in_room;
+    }
+    for (let i = 0; i < amount_of_players_to_show; i++) {
         ctx.fillStyle = 'rgb(0,0,0)';
         ctx.fillRect(44 + results_shift_x, y_baseline - 3 + (i * y_bibletars_box_spacing) + results_shift_y, 302, 106);
         // back box
@@ -8966,7 +8989,7 @@ function resizeCanvas() {
     /* Note: Changing the canvas size clears the context state. 
     Redraw or call your render function*/
 }
-
+var my_timer = 0;
 function gameLoop() {
     /**Wiping the entire screen clear is important before drawing your next batch */
     resizeCanvas();
