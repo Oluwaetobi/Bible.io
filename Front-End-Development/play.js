@@ -1004,6 +1004,7 @@ async function makeA_Patch_Request_entered_waiting_room_data() {
     }
     const data = await response.json();
     
+    // console.log(data);
     // can leave this, after all, I want the amount of people online to always be accurate
     online = data.online;
 
@@ -1026,7 +1027,8 @@ async function makeA_Patch_Request_entered_waiting_room_data() {
     console.error('Error making GET request:', error);
   }
 
-
+  console.log("If there was no error in the GET request, the game should be fully prepared and all data should have by this time already been retrieved! Please note that this does NOT mean that the request was successful, it just means that the fetch has ended");
+  game_is_prepared = true;
 }
 
 
@@ -1091,7 +1093,14 @@ async function makePost_or_Patch_Request_waiting_room_edits() {
   }
 }
 
+var game_is_prepared = false;
 function prepare_the_game () {
+    /* the game is not prepared until makeA_Patch_Request_entered_waiting_room_data has finished 
+    receiving all it's data, until then, acting on any information can cause bugs and problems, they're
+    hard to notice sometimes, but believe me, they are there, the most important bug would be that
+    my_game.room_closed wouldn't be accurate, and we might start a game early, because the only time
+    that variable is updated is in that entered_waiting_room_data function */
+    game_is_prepared = false;
     var img_country_svg = "./images/country_" + my_country + ".svg";
     img_country.src = img_country_svg;
     reset_size_of_world_coordinates();
@@ -1100,11 +1109,6 @@ function prepare_the_game () {
     bonus_money = 0;
     show_accomplishment = true;
     timer = 0;
-    /* reset room closed data on my object to 0 otherwise, if makeA_Patch_Request_entered_waiting_room_data
-    funciton takes too long before it receives back data for my_game.room_closed, since, when I started
-    a previous game by default it will be 1, and my game will start right away, even though that data
-    might be incorrect */
-    my_game.room_closed = 0;
     this_game_points = 0;
     my_game.countries[0] = my_country;
     my_game.everyones_names[0] = my_name;
@@ -1121,8 +1125,7 @@ function prepare_the_game () {
         my_game.everyone_animate_bar_x[i] = 0;
     }
     
-
-    // randomRobotModes();
+    home_page = 2;
     
     x_bar_divider = 1;
     bar_graph_rendered_loop = 0;
@@ -1141,7 +1144,6 @@ function prepare_the_game () {
     
     makeA_Patch_Request_entered_waiting_room_data();
     
-    home_page = 2;
 }
 
 function startGame() {
@@ -3799,13 +3801,26 @@ function start_timer() {
         //  all this stuff is called every 1 second
         different_second = seconds;
         timer += 1;
-
+        
         /** Only called once every second, so when the timer increments by 1 */
+        if (timer % 4 == 0) {
+            // every four seconds move the searching world in a new random direction
+            if (home_page == 2) {
+                get_random_speed_and_prevent_no_speed();
+            }
+        }
+
         if (home_page == 3) {
             if (my_game.num_of_people_in_room <= 1) {
                 robotPlayers(60);
             }
         }
+
+        if (game_is_prepared == false) {
+            /* no requests should be sent to the server yet, data may be corrupted and incorrect */
+            return;
+        }
+        // IMPORTANT NOTE: only server requests should be under this if statement with the return
 
         if (timer % 3 == 0) {
             // every three seconds during the game, edit data on the server
@@ -3845,14 +3860,7 @@ function start_timer() {
                 makeA_Patch_Request_check_whether_to_clean_room();
             }
         }
-
-        if (timer % 4 == 0) {
-            // every four seconds move the searching world in a new random direction
-            if (home_page == 2) {
-                get_random_speed_and_prevent_no_speed();
-            }
-        }
-        // end of stuff happening each second, WARNING!!
+        // END OF STUFF HAPPENING EACH SECOND, WARNING!!!!
     }
 
     if (home_page == 2) {
@@ -3864,7 +3872,7 @@ function start_timer() {
             soon as I press the go button, next stuff to be executed would be this stuff, and that
             would be problematic for the game, be my_game.room still needs to be updated
             as well as my_game.new_game_wait_time and it could already be holding incorrect data */
-            if (timer >= my_game.new_game_wait_time || my_game.room_closed == 1) {
+            if (timer >= my_game.new_game_wait_time || my_game.room_closed == 1 && game_is_prepared == true) {
                 choose_Random_Question();
                 startGame();
                 timer = -3;
