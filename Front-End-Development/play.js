@@ -6651,7 +6651,6 @@ function show_results() {
     // results_information();
 }
 
-
 function check_if_answer_is_correct(my_answer_html) {
     if (my_answer_html == correct_answer) {
         this_game_points += 1;

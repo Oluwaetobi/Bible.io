@@ -853,8 +853,8 @@ table takes up the full width of it's parent the scrollable table */
     box-sizing: border-box;
     border-radius: 40px 40px 40px 40px;
     max-width: 500px;
-    place-self: center;
-    top:30%;
+    left: 500px;
+    top: 250px;
     /* top right bottom left */
     padding: 40px 40px 60px 40px;
     display: none;
