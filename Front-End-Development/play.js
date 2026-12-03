@@ -412,7 +412,7 @@ const portraitQuery = window.matchMedia("(orientation: portrait)");
 function handle_device_rotation_change_mode (event) {
     if (event.matches) {
         console.log("You switched your mobile/device into Portrait Mode");
-        landscape_mode = false;
+        // landscape_mode = false;
     } else {
         console.log("You switched your mobile/device into to Landscape Mode");
         landscape_mode = true;
