@@ -3443,6 +3443,13 @@ function connectPlayers () {
             ctx.fillStyle = amount_color_display[my_game.num_of_people_in_room - 1];
             ctx.fillRect(amount_display_x_pos - 15, amount_display_y_pos, 240, 50);
 
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.fillRect(80, 160, 300, 400);
+
+            ctx.font = "15px Arial";
+            ctx.fillStyle = 'rgb(0, 0, 0)';
+            ctx.fillText("Contestants will pop up here...", 90, 550);
+
             ctx.font = "25px Arial";
             ctx.fillStyle = 'rgb(255, 255, 255)';
             // black shadow add
@@ -3463,7 +3470,8 @@ function connectPlayers () {
             ctx.shadowOffsetY = 0;
         
             var y_bibletars_spacing = 110
-            var y_baseline = 50;
+            var y_baseline = 60;
+            var x_baseline = 220;
             var amount_of_players_to_show;
             // this is what it should always be set to
             amount_of_players_to_show = my_game.num_of_people_in_room;
@@ -3491,7 +3499,7 @@ function connectPlayers () {
 
                 var bolden_text = 10;
                 for (let j = 0; j < bolden_text; j++) {
-                    ctx.fillText(players_name, 173 + 5, y_baseline + 20 + (i * y_bibletars_spacing));
+                    ctx.fillText(players_name, x_baseline + 5, y_baseline + 20 + (i * y_bibletars_spacing));
                 }
 
                 // black shadow remove
@@ -3519,7 +3527,7 @@ function connectPlayers () {
                 // draws countries
                 var bolden_text = 6;
                 for (let j = 0; j < bolden_text; j++) {
-                    ctx.drawImage(img_countries_sources_game[i], 175 + 5, y_baseline + 60 + (i * y_bibletars_spacing) + 5, 60, 30);
+                    ctx.drawImage(img_countries_sources_game[i], x_baseline + 5, y_baseline + 60 + (i * y_bibletars_spacing) + 5, 60, 30);
                 }
 
                 // black shadow remove
@@ -6087,8 +6095,10 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
         shift_bibletar_x_over += results_shift_x;
         shift_bibletar_y_over += results_shift_y;
    } else if (home_page == 2) {
-       shift_bibletar_y_over = -80 + (index_loop * 110);
-       shift_bibletar_y_over += 30;
+        // search mode
+        shift_bibletar_x_over += 40;
+        shift_bibletar_y_over = -80 + (index_loop * 110);
+        shift_bibletar_y_over += 40;
    } else {
     // default
        shift_bibletar_y_over = -80 + (index_loop * 110);
