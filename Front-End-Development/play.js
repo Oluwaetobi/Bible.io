@@ -193,10 +193,15 @@ const my_game = {
     spot in the room, whenver I am requesting data I always order it with mine first and everyone else 
     goes in the order it was on the server */
     questions_wrong: [0, 0, 0, 0],
-    countries: ["America", "America", "America", "America"],
+    /* there is 5 instead of 4 because there's a bug for the last player's hair, and since I don't
+    know how to fix it, I am evading it */
+    countries: ["America", "America", "America", "America", "America"],
     everyones_names: ["Guest Player", "Robot Player", "Robot Player", "Robot Player"],
+    /* there is 5 instead of 4 because there's a bug for the last player's hair, and since I don't
+    know how to fix it, I am evading it */
     bibletar: [
         [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1],
         [1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1],
         [1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1],
         [1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1],
@@ -1093,6 +1098,13 @@ async function makePost_or_Patch_Request_waiting_room_edits() {
   }
 }
 
+function delete_countries_and_bibletars () {
+    // sets the array to a length of zero, deletes old data
+    img_countries_sources_game.length = 0;
+    img_countries_sources_friends.length = 0;
+    erase_bibletar_objects_from_my_array();
+}
+
 var game_is_prepared = false;
 function prepare_the_game () {
     /* the game is not prepared until makeA_Patch_Request_entered_waiting_room_data has finished 
@@ -1101,6 +1113,8 @@ function prepare_the_game () {
     my_game.room_closed wouldn't be accurate, and we might start a game early, because the only time
     that variable is updated is in that entered_waiting_room_data function */
     game_is_prepared = false;
+    // default set to 1
+    my_game.num_of_people_in_room = 1;
     var img_country_svg = "./images/country_" + my_country + ".svg";
     img_country.src = img_country_svg;
     reset_size_of_world_coordinates();
@@ -1130,12 +1144,12 @@ function prepare_the_game () {
     x_bar_divider = 1;
     bar_graph_rendered_loop = 0;
     play_front_page_text[0] = 0;
+
+    if (my_game.num_of_people_in_room <= 1) {
+        randomRobotModes();
+    }
     
-    // sets the array to a length of zero, deletes old data
-    img_countries_sources_game.length = 0;
-    img_countries_sources_friends.length = 0;
-    
-    erase_bibletar_objects_from_my_array();
+    delete_countries_and_bibletars();
     
     // sets bibletar for my_game object to my_bibletar_svg
     for (let i = 0; i < my_game.bibletar[0].length; i++) {
@@ -1147,11 +1161,8 @@ function prepare_the_game () {
 }
 
 function startGame() {
+    delete_countries_and_bibletars();
     home_page = 3;
-
-    if (my_game.num_of_people_in_room <= 1) {
-        randomRobotModes();
-    }
 }
 
 function wipeOutEntireScreen() {
@@ -3415,10 +3426,79 @@ function connectPlayers () {
             ctx.shadowOffsetX = 0;
             ctx.shadowOffsetY = 0;
         }
+        function show_amount_of_people_in_room () {
+            const amount_display_x_pos = 100;
+            const amount_display_y_pos = 100; 
+
+            const amount_color_display = ['rgba(148, 0, 0, 0.9)', 'rgba(255, 234, 0, 0.9)', 'rgba(217, 255, 0, 0.9)', 'rgba(9, 255, 0, 0.9)'];
+            const amount_message_display = ['1 player', '2 players', '3 players', '4 players'];
+
+            ctx.fillStyle = amount_color_display[my_game.num_of_people_in_room - 1];
+            ctx.fillRect(amount_display_x_pos - 15, amount_display_y_pos, 240, 50);
+
+            ctx.font = "25px Arial";
+            ctx.fillStyle = 'rgb(255, 255, 255)';
+            ctx.fillText("In room: " + amount_message_display[my_game.num_of_people_in_room - 1], amount_display_x_pos, amount_display_y_pos + 30);
+        
+            var y_bibletars_spacing = 110
+             var y_baseline = 50;
+            /* I'm doing (my_game.online + 1) instead of my_game.online because there's a bug for the 
+            last player's hair, and since I don't know how to fix it, I am evading it */
+            // only show players bibletars if they are humans and only if they are in my room
+            var amount_of_players_to_show;
+            // this is what it should always be set to
+            amount_of_players_to_show = my_game.num_of_people_in_room;
+            // this is for testing purposes
+            amount_of_players_to_show = 4;
+            for (let i = 1; i < amount_of_players_to_show; i++) {
+                // black shadow remove
+                ctx.shadowColor = "white";
+                ctx.shadowBlur = 0;
+                ctx.shadowOffsetX = 0;
+                ctx.shadowOffsetY = 0;
+
+                ctx.font = "20px Arial";
+                ctx.fillStyle = 'rgb(255, 255, 255)';
+
+                // set player's name
+                var players_name = my_name;
+                players_name = my_game.everyones_names[i];
+
+                ctx.fillText(players_name, 173 + 5, y_baseline + 20 + (i * y_bibletars_spacing));
+
+            function loadCountryData() {
+                    img_countries = new Image();
+                var players_country_svg = "./images/country_" + my_game.countries[i] + ".svg";
+                img_countries.src = players_country_svg;
+                return img_countries;
+                }
+                if(img_countries_sources_game[i] == null) {
+                    img_countries_sources_game[i] = loadCountryData();
+                }
+
+                // black shadow add
+                ctx.shadowColor = "black";
+                ctx.shadowBlur = 3;
+                ctx.shadowOffsetX = 0;
+                ctx.shadowOffsetY = 0;
+
+                // draws countries
+                ctx.drawImage(img_countries_sources_game[i], 175 + 5, y_baseline + 60 + (i * y_bibletars_spacing) + 5, 60, 30);
+
+                // black shadow remove
+                ctx.shadowColor = "white";
+                ctx.shadowBlur = 0;
+                ctx.shadowOffsetX = 0;
+                ctx.shadowOffsetY = 0;
+                draw_players_bibletars(i, 0);
+            }
+        
+        }
         
         people_online_display();
         searching_for_players_display();
         header_competition_display();
+        show_amount_of_people_in_room();
     }
 
     const end_of_world_right_side = 3300;
@@ -3839,6 +3919,8 @@ function start_timer() {
             /* make a PATCH request every second in the waiting room to check whether the room is closed and check 
             how many people are in your room and set other game start up data accordingly into our game object */
             if (home_page == 2) {
+                // I delete it everyone second to ensure that the countries and bibletars display are always accurate
+                delete_countries_and_bibletars();
                 makeA_Patch_Request_to_see_waiting_room_data_frequently();
             }
         }
@@ -4375,7 +4457,6 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
      * in my game
      */
 
-    // my_game.bibletar[index_loop]
 
     function load_bibletar_data(bibletar_part) {
         /** load new data into an array */
@@ -5952,6 +6033,9 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
         shift_bibletar_y_over = -80 + (unchanged_loop * 110);
         shift_bibletar_x_over += results_shift_x;
         shift_bibletar_y_over += results_shift_y;
+   } else if (home_page == 2) {
+       shift_bibletar_y_over = -80 + (index_loop * 110);
+       shift_bibletar_y_over += 30;
    } else {
     // default
        shift_bibletar_y_over = -80 + (index_loop * 110);
@@ -5960,6 +6044,13 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
    if (home_page == 1) {
     shift_bibletar_x_over = -970;
     shift_bibletar_y_over = -5 + (index_loop * 130) + friends.scroll_y;
+   } else {
+        if (index_loop >= my_game.num_of_people_in_room && home_page == 2) {
+            /* there is a bug for the last player's hair, and since I don't
+            know how to fix it, I am evading it, also this only allows it to show
+            the bibletars of only other players that are in my room in home page 2 */
+            // return;
+        }
    }
    
     resizeImageByPixels_and_draw(img_background_sources[index_loop], 980 + shift_bibletar_x_over, 100 + shift_bibletar_y_over, 300, 1);
