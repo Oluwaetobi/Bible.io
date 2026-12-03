@@ -1118,6 +1118,7 @@ function prepare_the_game () {
     my_game.room_closed wouldn't be accurate, and we might start a game early, because the only time
     that variable is updated is in that entered_waiting_room_data function */
     game_is_prepared = false;
+    print_corrupted_image_alert = 0;
     // default set to 1
     my_game.num_of_people_in_room = 1;
     var img_country_svg = "./images/country_" + my_country + ".svg";
@@ -1163,6 +1164,7 @@ function prepare_the_game () {
 }
 
 function startGame() {
+    print_corrupted_image_alert = 0;
     delete_countries_and_bibletars();
     home_page = 3;
     
@@ -4517,7 +4519,7 @@ function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
 }
 
 var object_to_use = my_game;
-
+var print_corrupted_image_alert = 0;
 function draw_players_bibletars(index_loop, unchanged_loop) {
     /** This function draws the background, face, shirt, eyes, and etc for each player that playing
      * in my game
@@ -6084,16 +6086,10 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
         if (what_to_draw && what_to_draw.complete && what_to_draw.naturalWidth > 0) {
             ctx.drawImage(what_to_draw, x_pos_ribp, y_pos_ribp, my_pixels_width, my_pixels_height);
         } else {
-            const time_alloted_for_each_game = 60;
-            if ((time_alloted_for_each_game - timer) >= 60) {
-                const date = new Date();
-                const milisecond = date.getMilliseconds();
-                // only print this at the start of the game, to many console.logs can eventually crash the website and waste memory
-                if (milisecond > 1) {
-                    // prevents it from printing it out too much
-                    console.log("miliseconds: " + milisecond);
-                    console.warn("ALERT!! This image is still loading, or it is broken (That means the image might NOT EXIST or the link is corrupted): ", what_to_draw.src);
-                }
+            // prevents it from printing it out too much
+            if (print_corrupted_image_alert < 1) {
+                console.warn("ALERT!! This image is still loading, or it is broken (That means the image might NOT EXIST or the link is corrupted): ", what_to_draw.src);
+                print_corrupted_image_alert += 1;
             }
         }
         /**Don't run the printMeOutSvgFileNumber function for to long, or else it will crash your computer
