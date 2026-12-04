@@ -255,6 +255,18 @@ sound.src = "./sounds/sound_incorrect.mp3";
 const sound_game_over = new Audio();
 sound_game_over.src = "./sounds/sound_incorrect_game_over.mp3";
 
+const sound_search_mode = new Audio();
+sound_search_mode.src = "./sounds/searching_sound.mp3";
+
+const sound_on_your_marks = new Audio();
+sound_on_your_marks.src = "./sounds/on_your_marks_sound.mp3";
+
+const sound_get_set = new Audio();
+sound_get_set.src = "./sounds/get_set_sound.mp3";
+
+const sound_go = new Audio();
+sound_go.src = "./sounds/go_sound.mp3";
+
 var img_world_map = new Image();
 img_world_map.src = "./images/world_map.svg"; // Set source URL
 img_world_map.alt = "world map image";
@@ -3350,46 +3362,45 @@ function connectPlayers () {
             var baseline_y = 570;
             var baseline_x = 520;
     
+            
+            var connection_color = ['rgba(4, 255, 0, 0.7)', 'rgba(255, 0, 0, 0.7)']
+            
+            ctx.fillStyle = connection_color[timer % connection_color.length];
+            ctx.fillRect(baseline_x, baseline_y, 400, 50);
+            
             // black shadow add
             ctx.shadowColor = 'rgb(8, 8, 8)';
             ctx.shadowBlur = 10;
             ctx.shadowOffsetX = 1;
             ctx.shadowOffsetY = 1;
-    
-            var connection_color = ['rgba(4, 255, 0, 0.96)', 'rgba(255, 0, 0, 0.96)']
-    
-            var bolden_text = 10;
-            for (let i = 0; i < bolden_text; i++) {
-                ctx.fillStyle = connection_color[timer % connection_color.length];
-                ctx.fillRect(baseline_x, baseline_y, 400, 50);
-            }
-    
+            
+            var connection_message = ["Searching for players", "Searching for players.", "Searching for players..", "Searching for players..."]
+            ctx.font = "30px Arial";
+            ctx.fillStyle = 'rgb(255, 255, 255)';
+            ctx.fillText(connection_message[timer % connection_message.length], baseline_x + 46, baseline_y + 33);
+            
             // black shadow remove
             ctx.shadowColor = "white";
             ctx.shadowBlur = 0;
             ctx.shadowOffsetX = 0;
             ctx.shadowOffsetY = 0;
-    
-            var connection_message = ["Searching for players", "Searching for players.", "Searching for players..", "Searching for players..."]
-            ctx.font = "30px Arial";
-            ctx.fillStyle = 'rgb(6, 6, 6)';
-            ctx.fillText(connection_message[timer % connection_message.length], baseline_x + 46, baseline_y + 33);
         }
 
         function people_online_display() {
     
-            const online_display_x_pos = 590;
-            const online_display_y_pos = 625;
+            const online_display_x_pos = 80;
+            const online_display_y_pos = 553;
             const online_rect_width = 260;
+            const online_rect_height = 25;
     
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.9)';
-            ctx.fillRect(online_display_x_pos - 2, online_display_y_pos - 2, online_rect_width + 4, 49);
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.9)';
-            ctx.fillRect(online_display_x_pos, online_display_y_pos, online_rect_width, 45);
+            // ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+            // ctx.fillRect(online_display_x_pos - 2, online_display_y_pos - 2, online_rect_width + 4, online_rect_height + 4);
+            // ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+            // ctx.fillRect(online_display_x_pos, online_display_y_pos, online_rect_width, online_rect_height);
     
-            ctx.font = "25px Arial";
-            ctx.fillStyle = 'rgb(255, 255, 255)';
-            ctx.fillText("People Online: " + online, online_display_x_pos + 10, online_display_y_pos + 27);
+            ctx.font = "18px Arial";
+            ctx.fillStyle = 'rgb(0, 0, 0)';
+            ctx.fillText("Online: " + online, online_display_x_pos + 10, online_display_y_pos + 17);
         }
 
         function header_competition_display () {
@@ -3450,8 +3461,8 @@ function connectPlayers () {
             }
             // this is for testing purposes just to text for bugs, it should be commented out
             // amount_of_players_to_show = 4;
-            const amount_display_x_pos = 100;
-            const amount_display_y_pos = 100; 
+            const amount_display_x_pos = 95;
+            const amount_display_y_pos = 110; 
             const amount_display_height_pos = 50;
 
             var gradient = ctx.createLinearGradient(0, amount_display_y_pos, 0, amount_display_y_pos + amount_display_height_pos);
@@ -3466,7 +3477,7 @@ function connectPlayers () {
             ctx.fillRect(amount_display_x_pos - 15, amount_display_y_pos, 240, amount_display_height_pos);
 
             ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
-            ctx.fillRect(80, 160, 300, 400);
+            ctx.fillRect(80, 160, 300, 420);
 
             ctx.font = "15px Arial";
             ctx.fillStyle = 'rgb(0, 0, 0)';
@@ -3557,10 +3568,10 @@ function connectPlayers () {
         
         }
         
-        people_online_display();
         searching_for_players_display();
         header_competition_display();
         show_amount_of_people_in_room();
+        people_online_display();
     }
 
     const end_of_world_right_side = 3300;
@@ -3955,6 +3966,14 @@ function start_timer() {
         if (home_page == 3) {
             if (my_game.num_of_people_in_room <= 1) {
                 robotPlayers(60);
+            }
+        }
+
+        if (home_page == 2) {
+            // searching beeping sound
+            if (timer % 2 == 0) {
+                // plays every 2 seconds
+                sound_search_mode.play();
             }
         }
 
@@ -6714,6 +6733,16 @@ function tell_players_to_get_ready () {
     ctx.strokeText(get_ready_message[timer + 3], get_ready_message_x, get_ready_message_y);
     ctx.fillStyle = 'rgb(251, 249, 249)';
     ctx.fillText(get_ready_message[timer + 3], get_ready_message_x, get_ready_message_y);
+
+    if (timer == 0) {
+        sound_on_your_marks.play();
+    }
+    if (timer == 1) {
+        sound_get_set.play();
+    }
+    if (timer == 2) {
+        sound_go.play();
+    }
     
     // black shadow remove
     ctx.shadowColor = "white";
