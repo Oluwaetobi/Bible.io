@@ -267,6 +267,9 @@ sound_get_set.src = "./sounds/get_set_sound.mp3";
 const sound_go = new Audio();
 sound_go.src = "./sounds/go_sound.mp3";
 
+const sound_race_finished_cheering = new Audio();
+sound_race_finished_cheering.src = "./sounds/cheering_race_finished.mp3";
+
 var img_world_map = new Image();
 img_world_map.src = "./images/world_map.svg"; // Set source URL
 img_world_map.alt = "world map image";
@@ -1179,6 +1182,7 @@ function prepare_the_game () {
 
 function startGame() {
     print_corrupted_image_alert = 0;
+    audience_already_claaped = false;
     delete_countries_and_bibletars();
     home_page = 3;
     
@@ -6271,6 +6275,7 @@ function kick_me_out_of_the_game () {
 }
 
 var add_you_got_nothing_wrong = true;
+var audience_already_claaped = false;
 
 function broadcast_game_is_over (time_alloted_for_each_game) {
     reset_spamming_online_to_false();
@@ -6318,6 +6323,11 @@ function broadcast_game_is_over (time_alloted_for_each_game) {
     if (game_time < -5) {
         // must happen after makeA_Patch_Request_check_whether_to_clean_room function call has been done
         home_page = 4;
+    }
+
+    if (audience_already_claaped == false) {
+        sound_race_finished_cheering.play();
+        audience_already_claaped = true;
     }
 
 
