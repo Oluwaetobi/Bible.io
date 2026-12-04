@@ -469,7 +469,7 @@ a:hover {
 
 .note-message {
     background-color: #000000;
-    max-width: 250px;
+    max-width: 200px;
     font-size: large;
     color: #fbf9f9;
     padding: 10px 10px;
@@ -487,7 +487,9 @@ a:hover {
 
 .note-message:hover {
     filter: brightness(150%);
-    padding: 20px 20px;
+    padding: 15px;
+    color:orange;
+    text-decoration: underline;
     cursor: pointer;
 }
 
