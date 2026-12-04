@@ -314,7 +314,6 @@ function save_Data_to_Local_or_Session_Storage() {
     localStorage.setItem('old_bibletar', JSON.stringify(old_bibletar));
     localStorage.setItem('acquired_stuff_closet', JSON.stringify(acquired_stuff_closet));
     localStorage.setItem('not_acquired_stuff_shop', JSON.stringify(not_acquired_stuff_shop));
-    localStorage.setItem('my_cash', JSON.stringify(my_cash));
 
 }
 

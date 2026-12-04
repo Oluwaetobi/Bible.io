@@ -6812,7 +6812,7 @@ function choose_Random_Question () {
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
     var amount_of_question_in_level_1 = 62;
-    var amount_of_question_in_level_2 = 108;
+    var amount_of_question_in_level_2 = 110;
     var amount_of_question_in_level_3 = 51;
 
 
@@ -8191,6 +8191,22 @@ function level_2_Questions () {
         answer3.innerText += `2 doves and sin offerings   `;
         answer4.innerText += `1 ram  `;
         correct_answer = 1;
+    }
+    if (randomQuestion == 109) {
+        question.innerText = `What promise did Hannah make to God concerning Samuel's hair?  `;
+        answer1.innerText += `Hannah never made a promise about Samuel's hair    `;
+        answer2.innerText += `his hair would be tied into 7 knots   `;
+        answer3.innerText += `some of his hair would be stored for a ritual   `;
+        answer4.innerText += `his hair would not be cut  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 110) {
+        question.innerText = `What happened to Hannah after she finished talking to Eli?  `;
+        answer1.innerText += `she offered a burn offering to the Lord    `;
+        answer2.innerText += `she was no longer sad   `;
+        answer3.innerText += `Peninnah provoked her again   `;
+        answer4.innerText += `Eli thought she was drunk  `;
+        correct_answer = 2;
     }
     
 }
