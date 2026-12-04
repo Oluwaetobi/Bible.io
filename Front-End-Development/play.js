@@ -3342,6 +3342,7 @@ function draw_Background () {
 
 }
 
+var loader_parts = [];
 function connectPlayers () {
     /** This will contain all the logic that is used to display images and whatever for connect players, whether
      * through world challenge or friend challenge
@@ -3453,6 +3454,48 @@ function connectPlayers () {
             ctx.shadowBlur = 0;
             ctx.shadowOffsetX = 0;
             ctx.shadowOffsetY = 0;
+        }
+
+        function search_loading_base_line (max_load_parts_allowed) {
+            
+            const loader_parts_width = 15;
+            const loader_parts_height = (loader_parts_width/1.7);
+            const Loader_parts_y_pos = 622;
+            const loader_parts_speed = 3;
+            const space_loading_parts_apart = (loader_parts_width*2);
+            
+            
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+            ctx.fillRect(0, Loader_parts_y_pos - 2, canvas.width, loader_parts_height + 4);
+
+
+            if (loader_parts.length < max_load_parts_allowed) {
+                for (let i = 0; i < max_load_parts_allowed; i++) {
+                    loader_parts.push(loader_parts.length * (space_loading_parts_apart));
+                }
+            }
+            for (let i = 0; i < max_load_parts_allowed; i++) {
+                const loading_parts_colors = ['rgba(55, 255, 0, 0.7)', 'rgba(255, 34, 0, 0.7)']
+                ctx.fillStyle = loading_parts_colors[i % loading_parts_colors.length];
+                ctx.fillRect(loader_parts[i], Loader_parts_y_pos, loader_parts_width, loader_parts_height);
+
+                loader_parts[i] -= loader_parts_speed;
+
+                // past the end of the screen
+                var farthest_loading_part = 0;
+                if (loader_parts[i] <= 0) {
+                    // push it to the end of loading part that is farthest to the right
+                    for (let j = 0; j < max_load_parts_allowed; j++) {
+                        if (loader_parts[j] > farthest_loading_part) {
+                            farthest_loading_part = loader_parts[j];
+                        }
+                    }
+                    // update the loading part
+                    loader_parts[i] = farthest_loading_part + (space_loading_parts_apart);
+
+                }
+            }
+
         }
 
         function show_amount_of_people_in_room () {
@@ -3572,6 +3615,7 @@ function connectPlayers () {
         
         }
         
+        search_loading_base_line(100);
         searching_for_players_display();
         header_competition_display();
         show_amount_of_people_in_room();
@@ -6783,7 +6827,7 @@ function spectatorMode() {
     
     
     var kicked_out_message_1 = "You got 5 question WRONG!";
-    var kicked_out_message_2 = "You have been kicked out of the game, you are now a SPECTATOR";
+    var kicked_out_message_2 = "You have been kicked out of the RACE, you are now a SPECTATOR";
     var kicked_out_message_x = 100;
     var kicked_out_message_y = 550;
 
