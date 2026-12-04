@@ -3458,14 +3458,14 @@ function connectPlayers () {
 
         function search_loading_base_line (max_load_parts_allowed) {
             
-            const loader_parts_width = 15;
-            const loader_parts_height = (loader_parts_width/1.7);
+            const loader_parts_width = 18;
+            const loader_parts_height = (loader_parts_width/2.4);
             const Loader_parts_y_pos = 622;
             const loader_parts_speed = 3;
-            const space_loading_parts_apart = (loader_parts_width*2);
+            const space_loading_parts_apart = (loader_parts_width * 1.5);
             
             
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+            ctx.fillStyle = 'rgba(124, 124, 124, 0.7)';
             ctx.fillRect(0, Loader_parts_y_pos - 2, canvas.width, loader_parts_height + 4);
 
 
@@ -3475,7 +3475,7 @@ function connectPlayers () {
                 }
             }
             for (let i = 0; i < max_load_parts_allowed; i++) {
-                const loading_parts_colors = ['rgba(55, 255, 0, 0.7)', 'rgba(255, 34, 0, 0.7)']
+                const loading_parts_colors = ['rgba(255, 255, 255, 0.7)', 'rgba(251, 3, 3, 0.7)']
                 ctx.fillStyle = loading_parts_colors[i % loading_parts_colors.length];
                 ctx.fillRect(loader_parts[i], Loader_parts_y_pos, loader_parts_width, loader_parts_height);
 
@@ -3483,7 +3483,7 @@ function connectPlayers () {
 
                 // past the end of the screen
                 var farthest_loading_part = 0;
-                if (loader_parts[i] <= 0) {
+                if (loader_parts[i] <= (0 - loader_parts_width)) {
                     // push it to the end of loading part that is farthest to the right
                     for (let j = 0; j < max_load_parts_allowed; j++) {
                         if (loader_parts[j] > farthest_loading_part) {
