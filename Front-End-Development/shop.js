@@ -259,6 +259,9 @@ var item_clicked = 1;
 
 var item_bought = 0;
 
+const sound_cash_kaching = new Audio();
+sound_cash_kaching.src = "./sounds/cash_ringer_by_universfield_pixabay.mp3";
+
 /* Unfortunately, when mobile switches from portrait mode to landscape mode and vice versa
 window.screen.width doesn't change so I have to calculate everything based off of 
 window.screen.height when landscape_mode = false and when it's in landscape mode then
@@ -931,6 +934,10 @@ function item_Purchased(item_bought_html) {
     } else {
         alert("Sorry, this item costs: $" + cost_of_item + " and you don't have enough cash to purchase it!! Please try again later");
     }
+
+    /* play cash kaching sound when user try to buy an item regardless of whether they have enough 
+    money or not */
+    sound_cash_kaching.play();
     
     /**Because the item no longer exists in the shop, and now exists in the closet, I have
      * to get it to display the last item that was bought from your closet, the one you bought
