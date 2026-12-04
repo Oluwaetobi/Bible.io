@@ -6728,19 +6728,31 @@ function tell_players_to_get_ready () {
     ctx.shadowOffsetX = 2;
     ctx.shadowOffsetY = 2;
 
+    // timer starts as -3 at the start so I add three to it here
+    const adjust_apparent_timer_time = (timer + 3);
+
     ctx.font = "90px Arial"
     ctx.strokeStyle = 'rgb(254, 253, 253)';
-    ctx.strokeText(get_ready_message[timer + 3], get_ready_message_x, get_ready_message_y);
+    ctx.strokeText(get_ready_message[adjust_apparent_timer_time], get_ready_message_x, get_ready_message_y);
     ctx.fillStyle = 'rgb(251, 249, 249)';
-    ctx.fillText(get_ready_message[timer + 3], get_ready_message_x, get_ready_message_y);
+    ctx.fillText(get_ready_message[adjust_apparent_timer_time], get_ready_message_x, get_ready_message_y);
 
-    if (timer == 0) {
+
+    function stop_searching_mode_sound () {
+        /* sometimes the searching mode sound plays the first second into the game, so I stop it before
+        I play the first sound for on your marks */
+        sound_search_mode.pause();
+        sound_search_mode.currentTime = 0;
+    }
+    if (adjust_apparent_timer_time == 0) {
+        stop_searching_mode_sound();
+
         sound_on_your_marks.play();
     }
-    if (timer == 1) {
+    if (adjust_apparent_timer_time == 1) {
         sound_get_set.play();
     }
-    if (timer == 2) {
+    if (adjust_apparent_timer_time == 2) {
         sound_go.play();
     }
     
