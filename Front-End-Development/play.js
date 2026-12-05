@@ -8305,6 +8305,62 @@ function level_3_Questions () {
         answer4.innerText += `42 `;
         correct_answer = 1;
     }
+    if (randomQuestion == 3) {
+        question.innerText = `How many verses are in Genesis Chapter 3? `;
+        answer1.innerText += `18 `;
+        answer2.innerText += `21 `;
+        answer3.innerText += `24 `;
+        answer4.innerText += `27 `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 4) {
+        question.innerText = `How many verses are in Genesis Chapter 4? `;
+        answer1.innerText += `20 `;
+        answer2.innerText += `22 `;
+        answer3.innerText += `24 `;
+        answer4.innerText += `26 `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 5) {
+        question.innerText = `How many verses are in Genesis Chapter 5? `;
+        answer1.innerText += `32 `;
+        answer2.innerText += `35 `;
+        answer3.innerText += `38 `;
+        answer4.innerText += `41 `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 6) {
+        question.innerText = `How many verses are in Genesis Chapter 6? `;
+        answer1.innerText += `18 `;
+        answer2.innerText += `22 `;
+        answer3.innerText += `26 `;
+        answer4.innerText += `30 `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 7) {
+        question.innerText = `How many verses are in Genesis Chapter 7? `;
+        answer1.innerText += `20 `;
+        answer2.innerText += `22 `;
+        answer3.innerText += `24 `;
+        answer4.innerText += `26 `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 8) {
+        question.innerText = `How many verses are in Genesis Chapter 8? `;
+        answer1.innerText += `20 `;
+        answer2.innerText += `22 `;
+        answer3.innerText += `24 `;
+        answer4.innerText += `26 `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 9) {
+        question.innerText = `How many verses are in Genesis Chapter 9? `;
+        answer1.innerText += `20 `;
+        answer2.innerText += `23 `;
+        answer3.innerText += `26 `;
+        answer4.innerText += `29 `;
+        correct_answer = 4;
+    }
 }
 
 function level_4_Questions () {
