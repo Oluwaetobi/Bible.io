@@ -200,7 +200,7 @@ let my_history = {
     todays_year: 0,
     // backups for points and highscores in case the site doesn't support cookies or blocks cookies
     my_points: 0,
-    my_highscores: [0, 0, 0],
+    my_highscores: [0, 0, 0, 0],
 };
 
 var box_x_pos = 1;
@@ -211,7 +211,7 @@ var play_front_page_text = [];
 
 var my_country = "America";
 var my_points = 0;
-var my_highscores = [0, 0, 0];
+var my_highscores = [0, 0, 0, 0];
 var my_cash = 0;
 var my_bibletar_svg = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
 

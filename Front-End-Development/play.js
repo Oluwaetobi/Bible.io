@@ -87,13 +87,13 @@ var play_front_page_text = [];
 var my_name = "Unknown Player";
 var my_country = "America";
 var my_points = 0;
-var my_highscores = [0, 0, 0];
+var my_highscores = [0, 0, 0, 0];
 var level = 1;
 var mouseX = 0;
 var mouseY = 0;
 
 var type_of_challenge = 1;
-var challenge_box_x = 740;
+var challenge_selector_x_pos = 740;
 var online = 0;
 
 // games played in player's lifetime, also known as "races"
@@ -119,7 +119,7 @@ let my_history = {
     todays_year: 0,
     // backups for points and highscores in case the site doesn't support cookies or blocks cookies
     my_points: 0,
-    my_highscores: [0, 0, 0],
+    my_highscores: [0, 0, 0, 0],
 };
 
 /** Home page is important, because it tells us whether, we are in the main page of play, or the searching for opponents
@@ -2856,21 +2856,26 @@ function displayLevels() {
     display_mode_type(1325, 310);
 }
 
-function challenge_box_display () {
+function challenge_selector_display () {
+
+    const challenge_selector_y_pos = 425;
+    const selector_cicle_size = 100;
 
     // yellow shadow add
-    ctx.shadowColor = 'rgb(246, 255, 0)';
-    ctx.shadowBlur = 20;
+    ctx.shadowColor = 'rgba(246, 255, 0, 0.9)';
+    ctx.shadowBlur = 40;
     ctx.shadowOffsetX = 0;
     ctx.shadowOffsetY = 0;
 
 
-    // ctx.fillStyle = 'rgb(15, 15, 15)';
-    // ctx.fillRect(challenge_box_x -1, 528, 72, 22);
     var bolden_text = 30;
     for (let i = 0; i < bolden_text; i++) {
-        ctx.fillStyle = 'rgba(255, 255, 0, 0.5)';
-        ctx.fillRect(challenge_box_x, 529, 70, 20);
+        ctx.beginPath();
+        // x, y, radius, start point circumference, end point circumference
+        ctx.arc(challenge_selector_x_pos, challenge_selector_y_pos, selector_cicle_size, 0, 2 * Math.PI);
+        ctx.fillStyle = 'rgba(242, 255, 2, 0.1)';
+        ctx.lineWidth = 1;                     // Set outline thickness
+        ctx.fill();  
     }
 
     // yellow shadow remove
@@ -2882,13 +2887,13 @@ function challenge_box_display () {
     var speed_x = 10;
 
     if (type_of_challenge == 1) {
-        if (challenge_box_x > 419) {
-            challenge_box_x -= speed_x;
+        if (challenge_selector_x_pos > 455) {
+            challenge_selector_x_pos -= speed_x;
         }
     }
     if (type_of_challenge == 2){
-        if (challenge_box_x < 940) {
-            challenge_box_x += speed_x;
+        if (challenge_selector_x_pos < 970) {
+            challenge_selector_x_pos += speed_x;
         }
     }
 }
@@ -3232,69 +3237,15 @@ function extra_info_and_images () {
     global_date_display = date_display;
 
     ctx.fillStyle = 'rgba(249, 248, 248, 0.8)';
-    ctx.fillRect(350, 550, 750, 130);
+    ctx.fillRect(350, 655, 750, 30);
 
     ctx.font = "18px Arial";
     ctx.fillStyle = "rgb(0,0,0)";
     // displays date as text
-    ctx.fillText(date_display, 580, 570);
+    ctx.fillText(date_display, 400, 675);
 
     ctx.fillStyle = "rgb(0,0,0)";
-    ctx.fillText("Jesus Loves You", 660, 675);
-
-    ctx.font = "30px Arial";
-    ctx.fillText("World's Bible Day Contest - July 1st to July 31st", 410, 610);
-
-    function live_text_display(x, y, messages) {
-        var amount_of_messages = messages.length;
-        const get_right_number = 60/amount_of_messages;
-        
-        const date = new Date();
-        const seconds = date.getSeconds();
-
-        // black background overlay
-        ctx.fillStyle = 'rgb(0, 0, 0)';
-        ctx.fillRect(x + 99, y - 23, 162, 32)
-        if (seconds % 3 == 0) {
-            ctx.fillStyle = 'rgb(255, 5, 5)';
-        } else if (seconds % 3 == 1) {
-            ctx.fillStyle = 'rgb(222, 222, 0)';
-        } else {
-            ctx.fillStyle = 'rgb(0, 209, 7)';
-        }
-        ctx.fillRect(x + 100, y - 22, 160, 30);
-        
-        
-        // black shadow add
-        ctx.shadowColor = "black";
-        ctx.shadowBlur = 1.5;
-        ctx.shadowOffsetX = 1.2;
-        ctx.shadowOffsetY = 1.2;
-        
-        ctx.font = "20px Arial";
-        ctx.fillStyle = 'rgb(255, 255, 255)';
-        // this algorithm proportinates my messages to automatically switch evenly space out in a 60 second interval
-        var message_to_choose = Math.floor((seconds/get_right_number)); 
-        var message_x = 0;
-        if (message_to_choose != 0) {
-            message_x += 10;
-        }
-        ctx.fillText(messages[message_to_choose], x + 115 + message_x, y);
-
-        // black shadow remove
-        ctx.shadowColor = "white";
-        ctx.shadowBlur = 0;
-        ctx.shadowOffsetX = 0;
-        ctx.shadowOffsetY = 0;
-        
-        // console.log(seconds)
-    }
-    
-    var fill_in_text_messages = ["A Global Race", "Match on!", "You ready?", "Game on!"];
-    if (online > 0) {
-        // if online is greater than zero that means you are connected to the Bible.io server and are online
-        live_text_display(545, 645, fill_in_text_messages);
-    }
+    ctx.fillText("Jesus Loves You", 740, 675);
 
 
 }
@@ -4306,7 +4257,7 @@ function draw_grid_background () {
     
 
     // moon or sun depending on time of day
-    var cirle_size = 50;
+    var circle_size = 50;
 
     function finish_sun_or_moon_drawing () {
         // ctx.strokeStyle = 'rgba(0, 0, 0, 0.9)';          // Set outline color
@@ -4319,7 +4270,7 @@ function draw_grid_background () {
     function draw_sun_or_moon () {
         ctx.beginPath();
         // x, y, radius, start point circumference, end point circumference
-        ctx.arc(1180, 20, cirle_size, 0, 2 * Math.PI);
+        ctx.arc(1180, 20, circle_size, 0, 2 * Math.PI);
         if (day_time == true) {
             // yellow shadow add
            ctx.shadowColor = 'rgb(242, 255, 2)';
@@ -8922,13 +8873,13 @@ function drawGame(time_alloted_for_each_game) {
     draw_Background();
     
     if (home_page == 1) {
+        challenge_selector_display();
         titleText();
         friendsBoard();
         onlineDisplay();
         myScoresDisplay();
         displayLevels();
         otherTextDisplay();
-        challenge_box_display();
         myBibletar();
         extra_info_and_images();
         rotate_world_and_friend_challenge();

@@ -110,7 +110,7 @@ let my_history = {
     todays_year: 0,
     // backups for points and highscores in case the site doesn't support cookies or blocks cookies
     my_points: 0,
-    my_highscores: [0, 0, 0],
+    my_highscores: [0, 0, 0, 0],
 };
 
 var my_points = 0;
@@ -118,7 +118,7 @@ var my_points = 0;
 just in case I accidentally forget to comment out declarations for it, to prevent the entire script
 from crashing, since sometimes I just directly copy and paste code from play.js that is the samething
 here in learn.js and account.js */
-var my_highscores = [0, 0, 0];
+var my_highscores = [0, 0, 0, 0];
 var my_cash = 0;
 var my_bibletar_svg = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
 var my_country = "America";
