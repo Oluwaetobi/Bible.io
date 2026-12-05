@@ -6885,7 +6885,7 @@ function choose_Random_Question () {
 
     const amount_of_question_in_level_1 = 62;
     const amount_of_question_in_level_2 = 110;
-    const amount_of_question_in_level_3 = 2;
+    const amount_of_question_in_level_3 = 50;
     const amount_of_question_in_level_4 = 51;
 
 
@@ -8528,6 +8528,166 @@ function level_3_Questions () {
         answer3.innerText += `40 `;
         answer4.innerText += `43 `;
         correct_answer = 4;
+    }
+    if (randomQuestion == 31) {
+        question.innerText = `How many verses are in Genesis Chapter 31? `;
+        answer1.innerText += `55 `;
+        answer2.innerText += `65 `;
+        answer3.innerText += `75 `;
+        answer4.innerText += `85 `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 32) {
+        question.innerText = `How many verses are in Genesis Chapter 32? `;
+        answer1.innerText += `29 `;
+        answer2.innerText += `32 `;
+        answer3.innerText += `35 `;
+        answer4.innerText += `38 `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 33) {
+        question.innerText = `How many verses are in Genesis Chapter 33? `;
+        answer1.innerText += `14 `;
+        answer2.innerText += `17 `;
+        answer3.innerText += `20 `;
+        answer4.innerText += `23 `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 34) {
+        question.innerText = `How many verses are in Genesis Chapter 34? `;
+        answer1.innerText += `22 `;
+        answer2.innerText += `25 `;
+        answer3.innerText += `28 `;
+        answer4.innerText += `31 `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 35) {
+        question.innerText = `How many verses are in Genesis Chapter 35? `;
+        answer1.innerText += `29 `;
+        answer2.innerText += `32 `;
+        answer3.innerText += `35 `;
+        answer4.innerText += `38 `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 36) {
+        question.innerText = `How many verses are in Genesis Chapter 36? `;
+        answer1.innerText += `40 `;
+        answer2.innerText += `43 `;
+        answer3.innerText += `46 `;
+        answer4.innerText += `49 `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 37) {
+        question.innerText = `How many verses are in Genesis Chapter 37? `;
+        answer1.innerText += `30 `;
+        answer2.innerText += `33 `;
+        answer3.innerText += `36 `;
+        answer4.innerText += `39 `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 38) {
+        question.innerText = `How many verses are in Genesis Chapter 38? `;
+        answer1.innerText += `21 `;
+        answer2.innerText += `24 `;
+        answer3.innerText += `27 `;
+        answer4.innerText += `30 `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 39) {
+        question.innerText = `How many verses are in Genesis Chapter 39? `;
+        answer1.innerText += `23 `;
+        answer2.innerText += `26 `;
+        answer3.innerText += `29 `;
+        answer4.innerText += `32 `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 40) {
+        question.innerText = `How many verses are in Genesis Chapter 40? `;
+        answer1.innerText += `23 `;
+        answer2.innerText += `26 `;
+        answer3.innerText += `29 `;
+        answer4.innerText += `32 `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 41) {
+        question.innerText = `How many verses are in Genesis Chapter 41? `;
+        answer1.innerText += `54 `;
+        answer2.innerText += `57 `;
+        answer3.innerText += `60 `;
+        answer4.innerText += `63 `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 42) {
+        question.innerText = `How many verses are in Genesis Chapter 42? `;
+        answer1.innerText += `32 `;
+        answer2.innerText += `35 `;
+        answer3.innerText += `38 `;
+        answer4.innerText += `41 `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 43) {
+        question.innerText = `How many verses are in Genesis Chapter 43? `;
+        answer1.innerText += `25 `;
+        answer2.innerText += `28 `;
+        answer3.innerText += `31 `;
+        answer4.innerText += `34 `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 44) {
+        question.innerText = `How many verses are in Genesis Chapter 44? `;
+        answer1.innerText += `25 `;
+        answer2.innerText += `28 `;
+        answer3.innerText += `31 `;
+        answer4.innerText += `34 `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 45) {
+        question.innerText = `How many verses are in Genesis Chapter 45? `;
+        answer1.innerText += `28 `;
+        answer2.innerText += `31 `;
+        answer3.innerText += `34 `;
+        answer4.innerText += `37 `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 46) {
+        question.innerText = `How many verses are in Genesis Chapter 46? `;
+        answer1.innerText += `31 `;
+        answer2.innerText += `34 `;
+        answer3.innerText += `37 `;
+        answer4.innerText += `40 `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 47) {
+        question.innerText = `How many verses are in Genesis Chapter 47? `;
+        answer1.innerText += `25 `;
+        answer2.innerText += `28 `;
+        answer3.innerText += `31 `;
+        answer4.innerText += `34 `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 48) {
+        question.innerText = `How many verses are in Genesis Chapter 48? `;
+        answer1.innerText += `13 `;
+        answer2.innerText += `16 `;
+        answer3.innerText += `19 `;
+        answer4.innerText += `22 `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 49) {
+        question.innerText = `How many verses are in Genesis Chapter 49? `;
+        answer1.innerText += `33 `;
+        answer2.innerText += `36 `;
+        answer3.innerText += `39 `;
+        answer4.innerText += `42 `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 50) {
+        question.innerText = `How many verses are in Genesis Chapter 50? `;
+        answer1.innerText += `23 `;
+        answer2.innerText += `26 `;
+        answer3.innerText += `29 `;
+        answer4.innerText += `32 `;
+        correct_answer = 2;
     }
 }
 
