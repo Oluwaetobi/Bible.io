@@ -4019,7 +4019,7 @@ function start_timer() {
 
         if (home_page == 2) {
             // searching beeping sound
-            if (timer % 2 == 0) {
+            if (timer % 1 == 0) {
                 // plays every 2 seconds
                 sound_search_mode.play();
             }
