@@ -8361,6 +8361,174 @@ function level_3_Questions () {
         answer4.innerText += `29 `;
         correct_answer = 4;
     }
+    if (randomQuestion == 10) {
+        question.innerText = `How many verses are in Genesis Chapter 10? `;
+        answer1.innerText += `32 `;
+        answer2.innerText += `35 `;
+        answer3.innerText += `38 `;
+        answer4.innerText += `41 `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 11) {
+        question.innerText = `How many verses are in Genesis Chapter 11? `;
+        answer1.innerText += `32 `;
+        answer2.innerText += `35 `;
+        answer3.innerText += `38 `;
+        answer4.innerText += `41 `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 12) {
+        question.innerText = `How many verses are in Genesis Chapter 12? `;
+        answer1.innerText += `18 `;
+        answer2.innerText += `20 `;
+        answer3.innerText += `22 `;
+        answer4.innerText += `24 `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 13) {
+        question.innerText = `How many verses are in Genesis Chapter 13? `;
+        answer1.innerText += `14 `;
+        answer2.innerText += `16 `;
+        answer3.innerText += `18 `;
+        answer4.innerText += `20 `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 14) {
+        question.innerText = `How many verses are in Genesis Chapter 14? `;
+        answer1.innerText += `15 `;
+        answer2.innerText += `18 `;
+        answer3.innerText += `21 `;
+        answer4.innerText += `24 `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 15) {
+        question.innerText = `How many verses are in Genesis Chapter 15? `;
+        answer1.innerText += `21 `;
+        answer2.innerText += `23 `;
+        answer3.innerText += `25 `;
+        answer4.innerText += `27 `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 16) {
+        question.innerText = `How many verses are in Genesis Chapter 16? `;
+        answer1.innerText += `14 `;
+        answer2.innerText += `16 `;
+        answer3.innerText += `18 `;
+        answer4.innerText += `20 `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 17) {
+        question.innerText = `How many verses are in Genesis Chapter 17? `;
+        answer1.innerText += `21 `;
+        answer2.innerText += `24 `;
+        answer3.innerText += `27 `;
+        answer4.innerText += `30 `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 18) {
+        question.innerText = `How many verses are in Genesis Chapter 18? `;
+        answer1.innerText += `24 `;
+        answer2.innerText += `27 `;
+        answer3.innerText += `30 `;
+        answer4.innerText += `33 `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 19) {
+        question.innerText = `How many verses are in Genesis Chapter 19? `;
+        answer1.innerText += `38 `;
+        answer2.innerText += `40 `;
+        answer3.innerText += `42 `;
+        answer4.innerText += `44 `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 20) {
+        question.innerText = `How many verses are in Genesis Chapter 20? `;
+        answer1.innerText += `16 `;
+        answer2.innerText += `18 `;
+        answer3.innerText += `20 `;
+        answer4.innerText += `22 `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 21) {
+        question.innerText = `How many verses are in Genesis Chapter 21? `;
+        answer1.innerText += `28 `;
+        answer2.innerText += `31 `;
+        answer3.innerText += `34 `;
+        answer4.innerText += `37 `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 22) {
+        question.innerText = `How many verses are in Genesis Chapter 22? `;
+        answer1.innerText += `15 `;
+        answer2.innerText += `18 `;
+        answer3.innerText += `21 `;
+        answer4.innerText += `24 `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 23) {
+        question.innerText = `How many verses are in Genesis Chapter 23? `;
+        answer1.innerText += `20 `;
+        answer2.innerText += `23 `;
+        answer3.innerText += `26 `;
+        answer4.innerText += `29 `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 24) {
+        question.innerText = `How many verses are in Genesis Chapter 24? `;
+        answer1.innerText += `64 `;
+        answer2.innerText += `67 `;
+        answer3.innerText += `70 `;
+        answer4.innerText += `73 `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 25) {
+        question.innerText = `How many verses are in Genesis Chapter 25? `;
+        answer1.innerText += `14 `;
+        answer2.innerText += `24 `;
+        answer3.innerText += `34 `;
+        answer4.innerText += `44 `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 26) {
+        question.innerText = `How many verses are in Genesis Chapter 26? `;
+        answer1.innerText += `26 `;
+        answer2.innerText += `29 `;
+        answer3.innerText += `32 `;
+        answer4.innerText += `35 `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 27) {
+        question.innerText = `How many verses are in Genesis Chapter 27? `;
+        answer1.innerText += `46 `;
+        answer2.innerText += `51 `;
+        answer3.innerText += `56 `;
+        answer4.innerText += `61 `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 28) {
+        question.innerText = `How many verses are in Genesis Chapter 28? `;
+        answer1.innerText += `19 `;
+        answer2.innerText += `22 `;
+        answer3.innerText += `25 `;
+        answer4.innerText += `28 `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 29) {
+        question.innerText = `How many verses are in Genesis Chapter 29? `;
+        answer1.innerText += `29 `;
+        answer2.innerText += `32 `;
+        answer3.innerText += `35 `;
+        answer4.innerText += `38 `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 30) {
+        question.innerText = `How many verses are in Genesis Chapter 30? `;
+        answer1.innerText += `34 `;
+        answer2.innerText += `37 `;
+        answer3.innerText += `40 `;
+        answer4.innerText += `43 `;
+        correct_answer = 4;
+    }
 }
 
 function level_4_Questions () {
