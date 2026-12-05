@@ -446,11 +446,16 @@ portraitQuery.addEventListener("change", handle_device_rotation_change_mode);
 var automatic_mobile_keyboard_pop_up = true;
 
 window.addEventListener('click', (event) => {
-    if (mouseX > 1278 && mouseX < 1458) {
-        for (let i = 0; i < 3; i++) {
-            var spacing_between_level_boxes = 59.5
-            if (mouseY > (116 + (i * spacing_between_level_boxes)) && mouseY < (159 + (i*spacing_between_level_boxes))) {
-                level = (i+1);
+    if (home_page == 1) {
+        if (mouseY > 574 && mouseY < 635) {
+            if (mouseX > 275 && mouseX < 890) {
+                for (let i = 0; i < my_highscores.length; i++) {
+                    const spacing_between_level_boxes = 150;
+                    var levels_width = 110;
+                    if (mouseX > (300 + (i * spacing_between_level_boxes)) && mouseX < (300 + levels_width + (i*spacing_between_level_boxes))) {
+                        level = (i+1);
+                    }
+                }
             }
         }
     }
@@ -2769,26 +2774,27 @@ function displayLevels() {
         } else {
             ctx.fillStyle = 'rgb(254, 253, 253)';
         }
-        if (mouseX > 1278 && mouseX < 1458) {
-            var spacing_between_level_boxes = 59.5
-            if (mouseY > (116 + (i * spacing_between_level_boxes)) && mouseY < (159 + (i*spacing_between_level_boxes))) {
-                // mouse is on level buttons then change color
-                if ((level - 1) == i) {
-                    // if your mouse is hovering over a selected level button, the color will barely change
-                    ctx.fillStyle = 'rgb(102, 255, 0)';
-                } else {
-                    ctx.fillStyle = 'rgb(251, 255, 0)';
-                }
-            }
-        }
-
         const levels_x_pos = 300;
         const levels_y_pos = 585;
         const levels_width = 110;
         const levels_height = 40;
-        const spacing_x = 150;
+        const spacing_between_level_boxes = 150;
+        if (mouseY > 574 && mouseY < 635) {
+            if (mouseX > 275 && mouseX < 890) {
+                if (mouseX > (levels_x_pos + (i * spacing_between_level_boxes)) && mouseX < (levels_x_pos + levels_width + (i*spacing_between_level_boxes))) {
+                    // mouse is on level buttons then change color
+                    if ((level - 1) == i) {
+                        // if your mouse is hovering over a selected level button, the color will barely change
+                        ctx.fillStyle = 'rgb(102, 255, 0)';
+                    } else {
+                        ctx.fillStyle = 'rgb(251, 255, 0)';
+                    }
+                }
+            }
+        }
+
         
-        ctx.fillRect(levels_x_pos + (i * spacing_x), levels_y_pos, levels_width, levels_height);
+        ctx.fillRect(levels_x_pos + (i * spacing_between_level_boxes), levels_y_pos, levels_width, levels_height);
 
         // black shadow remove
         ctx.shadowColor = "white";
@@ -2799,12 +2805,12 @@ function displayLevels() {
         // Levels text display
         ctx.font = "20px Arial";
         ctx.fillStyle = 'rgb(6, 6, 6)';
-        ctx.fillText("Level " + (i + 1), levels_x_pos + 20 + (i * spacing_x), levels_y_pos + 25);
+        ctx.fillText("Level " + (i + 1), levels_x_pos + 20 + (i * spacing_between_level_boxes), levels_y_pos + 25);
     }
 
     // level type display
     function display_mode_type(x, y) {
-        var mode_difficulty_text_display = ["Easy", "Medium", "Hard"];
+        var mode_difficulty_text_display = ["Easy", "Medium", "Hard", "Extreme"];
 
         // black shadow add
         ctx.shadowColor = "black";
@@ -2816,8 +2822,10 @@ function displayLevels() {
             ctx.fillStyle = 'rgba(18, 184, 6, 0.9)';
         } else if (level == 2) {
             ctx.fillStyle = 'rgba(250, 250, 0, 0.9)';
-        } else {
+        } else if (level == 3) {
             ctx.fillStyle = 'rgba(223, 5, 5, 0.9)';
+        } else if (level == 4) {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.9)';
         }
         // ctx.fillStyle = 'rgba(177, 175, 175, 0.9)';
         ctx.fillRect(x - 30, y - 20, 150, 30);
@@ -2836,7 +2844,7 @@ function displayLevels() {
         ctx.shadowOffsetY = 1;
         
         var mode_shift_x = 1.5;
-        if (level == 2) {
+        if (level == 2 || level == 4) {
             mode_shift_x -= 11;
         }
 
