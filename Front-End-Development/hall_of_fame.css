@@ -613,6 +613,9 @@ because they are not theh same thing, at least the parameters aren't */
     display: flex;
     gap: 10px;
     margin-bottom: 10px;
+    max-width: 100%;
+    overflow-x: auto;
+    flex-shrink: 0;
 }
 
 .world-records-box {
