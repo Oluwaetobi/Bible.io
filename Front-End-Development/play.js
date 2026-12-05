@@ -2745,7 +2745,7 @@ function displayLevels() {
 
     // background box for levels
     ctx.fillStyle = 'rgb(124, 116, 119)';
-    ctx.fillRect(1250, 100, 240, 240);
+    ctx.fillRect(280, 575, 800, 60);
 
     // black shadow remove
     ctx.shadowColor = "white";
@@ -2755,7 +2755,7 @@ function displayLevels() {
 
     // levels display
     
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < my_highscores.length; i++) {
         // black shadow add
         ctx.shadowColor = "black";
         ctx.shadowBlur = 3;
@@ -2763,7 +2763,6 @@ function displayLevels() {
         ctx.shadowOffsetY = 2;
 
 
-        var spacing_x = 60;
         ctx.font = "20px Arial";
         if ((i+1) == level) {
             ctx.fillStyle = 'rgb(22, 245, 14)';
@@ -2782,7 +2781,14 @@ function displayLevels() {
                 }
             }
         }
-        ctx.fillRect(1280, 120 + (i * spacing_x), 180, 40);
+
+        const levels_x_pos = 300;
+        const levels_y_pos = 585;
+        const levels_width = 110;
+        const levels_height = 40;
+        const spacing_x = 150;
+        
+        ctx.fillRect(levels_x_pos + (i * spacing_x), levels_y_pos, levels_width, levels_height);
 
         // black shadow remove
         ctx.shadowColor = "white";
@@ -2793,7 +2799,7 @@ function displayLevels() {
         // Levels text display
         ctx.font = "20px Arial";
         ctx.fillStyle = 'rgb(6, 6, 6)';
-        ctx.fillText("Level " + (i + 1), 1330, 145 + (i * spacing_x));
+        ctx.fillText("Level " + (i + 1), levels_x_pos + 20 + (i * spacing_x), levels_y_pos + 25);
     }
 
     // level type display
@@ -2853,7 +2859,7 @@ function displayLevels() {
         ctx.shadowOffsetY = 0;
     }
 
-    display_mode_type(1325, 310);
+    display_mode_type(920, 610);
 }
 
 function challenge_selector_display () {
