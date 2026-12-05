@@ -766,6 +766,18 @@ form input::placeholder {
     filter: brightness(150%);
 }
 
+.game-tv-display {
+    position: fixed;
+    z-index: 2;
+    top: 200px;
+    left: 1200px;
+}
+
+.game-tv-display:hover {
+    filter: brightness(130%);
+    cursor: pointer;
+}
+
 .building-faith {
     position: fixed;
     left: 1250px;

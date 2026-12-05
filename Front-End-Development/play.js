@@ -3022,6 +3022,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('play-info').style.display = "block";
         document.getElementById('history-info').style.display = "block";
         document.getElementById('bible-day-contest-info').style.display = "block";
+        document.getElementById('game-tv-display').style.display = "block";
         
         form.style.display = "none";
         question.style.display = "none";
@@ -3043,6 +3044,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('play-info').style.display = "none";
         document.getElementById('history-info').style.display = "none";
         document.getElementById('bible-day-contest-info').style.display = "none";
+        document.getElementById('game-tv-display').style.display = "none";
         
         form.style.display = "none";
         question.style.display = "none";
@@ -3084,6 +3086,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('play-info').style.display = "none";
         document.getElementById('history-info').style.display = "none";
         document.getElementById('bible-day-contest-info').style.display = "none";
+        document.getElementById('game-tv-display').style.display = "none";
         
         document.getElementById('questions-i-got-wrong').style.display = "none";
         document.getElementById('continue-button').style.display = "none";
@@ -3095,6 +3098,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('play-info').style.display = "none";
         document.getElementById('history-info').style.display = "none";
         document.getElementById('bible-day-contest-info').style.display = "none";
+        document.getElementById('game-tv-display').style.display = "none";
         
         form.style.display = "none";
         question.style.display = "none";
