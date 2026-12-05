@@ -6866,6 +6866,8 @@ function questions_Display() {
         level_2_Questions();
     } else if (level == 3) {
         level_3_Questions();
+    } else if (level == 4) {
+        level_4_Questions();
     }
 
 }
@@ -6875,9 +6877,10 @@ function choose_Random_Question () {
 
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
-    var amount_of_question_in_level_1 = 62;
-    var amount_of_question_in_level_2 = 110;
-    var amount_of_question_in_level_3 = 51;
+    const amount_of_question_in_level_1 = 62;
+    const amount_of_question_in_level_2 = 110;
+    const amount_of_question_in_level_3 = 2;
+    const amount_of_question_in_level_4 = 51;
 
 
     if (level == 1) {
@@ -6886,6 +6889,8 @@ function choose_Random_Question () {
         randomQuestion = Math.floor(Math.random() * amount_of_question_in_level_2) + 1;
     } else if (level == 3) {
         randomQuestion = Math.floor(Math.random() * amount_of_question_in_level_3) + 1;
+    } else if (level == 4) {
+        randomQuestion = Math.floor(Math.random() * amount_of_question_in_level_4) + 1;
     }
 }
 
@@ -8276,7 +8281,28 @@ function level_2_Questions () {
 }
 
 function level_3_Questions () {
-    /** The reason why level 3 is hard, is because it will just be verses from the Bible, and the player will have
+    /* Level 3 is hard because you have to tell Bible.io how many verses are in a specific 
+    chapter from the Bible */
+    if (randomQuestion == 1) {
+        question.innerText = `How many verses are in Genesis Chapter 1? `;
+        answer1.innerText += `25 `;
+        answer2.innerText += `31 `;
+        answer3.innerText += `36 `;
+        answer4.innerText += `42 `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 2) {
+        question.innerText = `How many verses are in Genesis Chapter 2? `;
+        answer1.innerText += `25 `;
+        answer2.innerText += `31 `;
+        answer3.innerText += `36 `;
+        answer4.innerText += `42 `;
+        correct_answer = 1;
+    }
+}
+
+function level_4_Questions () {
+    /** The reason why level 4 is EXTREME, is because it will just be verses from the Bible, and the player will have
      * to answer exactly where it is located in the Bible
      */
     if (randomQuestion == 1) {
