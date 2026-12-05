@@ -89,6 +89,18 @@ const around_the_world = {
       ["Unknown Player", "Unknown Player", "Unknown Player", "Unknown Player"],
       ["Unknown Player", "Unknown Player", "Unknown Player", "Unknown Player"],
       ["Unknown Player", "Unknown Player", "Unknown Player", "Unknown Player"],
+
+      // names of players in all rooms for level 4
+      ["Unknown Player", "Unknown Player", "Unknown Player", "Unknown Player"],
+      ["Unknown Player", "Unknown Player", "Unknown Player", "Unknown Player"],
+      ["Unknown Player", "Unknown Player", "Unknown Player", "Unknown Player"],
+      ["Unknown Player", "Unknown Player", "Unknown Player", "Unknown Player"],
+      ["Unknown Player", "Unknown Player", "Unknown Player", "Unknown Player"],
+      ["Unknown Player", "Unknown Player", "Unknown Player", "Unknown Player"],
+      ["Unknown Player", "Unknown Player", "Unknown Player", "Unknown Player"],
+      ["Unknown Player", "Unknown Player", "Unknown Player", "Unknown Player"],
+      ["Unknown Player", "Unknown Player", "Unknown Player", "Unknown Player"],
+      ["Unknown Player", "Unknown Player", "Unknown Player", "Unknown Player"],
     ],
     points: [
       // points of all players in all rooms for level 1
@@ -116,6 +128,18 @@ const around_the_world = {
       [0, 0, 0, 0],
 
       // points of all players in all rooms for level 3
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+
+      // points of all players in all rooms for level 4
       [0, 0, 0, 0],
       [0, 0, 0, 0],
       [0, 0, 0, 0],
@@ -164,6 +188,18 @@ const around_the_world = {
       [0, 0, 0, 0],
       [0, 0, 0, 0],
       [0, 0, 0, 0],
+
+      // amounts of questions wrong of all players in all rooms for level 4
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
     ],
 
     countries: [
@@ -192,6 +228,18 @@ const around_the_world = {
       ["America", "America", "America", "America",],
 
       // countries of all players in each room for level 3
+      ["America", "America", "America", "America",],
+      ["America", "America", "America", "America",],
+      ["America", "America", "America", "America",],
+      ["America", "America", "America", "America",],
+      ["America", "America", "America", "America",],
+      ["America", "America", "America", "America",],
+      ["America", "America", "America", "America",],
+      ["America", "America", "America", "America",],
+      ["America", "America", "America", "America",],
+      ["America", "America", "America", "America",],
+
+      // countries of all players in each room for level 4
       ["America", "America", "America", "America",],
       ["America", "America", "America", "America",],
       ["America", "America", "America", "America",],
@@ -239,11 +287,29 @@ const around_the_world = {
       [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
       [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
       [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
+
+      // bibletars of all players for each room in level 4
+      [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
+      [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
+      [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
+      [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
+      [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
+      [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
+      [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
+      [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
+      [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
+      [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
     ],
     // tells me which rooms are closed or open, 1 represents true meaning it's closed, 0 represent false which means it's open
-    closed_rooms: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,],
+    closed_rooms: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 
+                   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 
+                   0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                   0, 0, 0, 0, 0, 0, 0, 0, 0, 0,],
     // tells me how many people are in each room
-    amount_of_people_in_room: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,],
+    amount_of_people_in_room: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 
+                               0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                               0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                               0, 0, 0, 0, 0, 0, 0, 0, 0, 0,],
     /* represents worldwide room for each level that is currently open, and has less than 4 players, 
     rooms close when their game starts */
     room_level1: 1,
@@ -254,7 +320,10 @@ const around_the_world = {
     players_room: 1,
 
     // max wait time before game starts, once the room closes, that means the game will start, DEFAULT, might set it to 20 idk
-    new_game_wait_time: [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, ],
+    new_game_wait_time: [10, 10, 10, 10, 10, 10, 10, 10, 10, 10,
+                         10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 
+                         10, 10, 10, 10, 10, 10, 10, 10, 10, 10,
+                         10, 10, 10, 10, 10, 10, 10, 10, 10, 10,],
 
 
 
@@ -516,7 +585,7 @@ const server = http.createServer((req, res) => {
               /** IMPORTANT NOTE: This function is called twice, once before data is edited and once after
                * it has been edited
               */
-             const levels_in_bibleio = 3;
+             const levels_in_bibleio = 4;
              const amount_of_rooms = around_the_world.bibleio_server_rooms_count_for_each_level;
              
              // updates closed_rooms, helps server know which rooms are full and which ones are not
@@ -561,7 +630,7 @@ const server = http.createServer((req, res) => {
                 }
 
                 // level 2 iteration
-                for (let i = amount_of_rooms; i < (around_the_world.bibleio_server_rooms_count_for_each_level * 2); i++) {
+                for (let i = (amount_of_rooms * 1); i < (around_the_world.bibleio_server_rooms_count_for_each_level * 2); i++) {
                   if (around_the_world.closed_rooms[i] == 0) {
                     // if the room is open, set the worldwide room that is currently open to i, then break;
                     //  this helps users who are joining to join to an open room
@@ -572,6 +641,16 @@ const server = http.createServer((req, res) => {
 
                 // level 3 iteration
                 for (let i = (amount_of_rooms * 2); i < (around_the_world.bibleio_server_rooms_count_for_each_level  * 3); i++) {
+                  if (around_the_world.closed_rooms[i] == 0) {
+                    // if the room is open, set the worldwide room that is currently open to i, then break;
+                    //  this helps users who are joining to join to an open room
+                    around_the_world.room_level3 = (i + 1);
+                    break;
+                  }
+                }
+
+                // level 4 iteration
+                for (let i = (amount_of_rooms * 3); i < (around_the_world.bibleio_server_rooms_count_for_each_level  * 4); i++) {
                   if (around_the_world.closed_rooms[i] == 0) {
                     // if the room is open, set the worldwide room that is currently open to i, then break;
                     //  this helps users who are joining to join to an open room
