@@ -247,7 +247,8 @@ var i_got_first_place = true;
 var x_bar_divider = 1;
 var bar_graph_rendered_loop = 0;
 
-var robot_modes = [0, 0, 0]
+// there are 3 robot players, for each room
+var robot_modes = [0, 0, 0];
 
 const sound = new Audio();
 sound.src = "./sounds/sound_incorrect.mp3";
@@ -887,6 +888,7 @@ function randomRobotModes() {
      * controls their difficulty level, I think 13 is the sweet spot
      */
     const play_easier = 13;
+    // each level, robot players get slower
     const robot_game_mode = play_easier * level;
     if (level == 1) {
         // robot_modes[0] = ((Math.floor(Math.random() * 5) + 1)/10);
@@ -896,16 +898,14 @@ function randomRobotModes() {
         robot_modes[1] = (((Math.random() * 5) + 1)/robot_game_mode);
         robot_modes[2] = (((Math.random() * 5) + 1)/robot_game_mode);
     } else if (level == 2) {
-        // robot_modes[0] = ((Math.floor(Math.random() * 5) + 1)/20);
-        // robot_modes[1] = ((Math.floor(Math.random() * 5) + 1)/20);
-        // robot_modes[2] = ((Math.floor(Math.random() * 5) + 1)/20);
         robot_modes[0] = (((Math.random() * 5) + 1)/robot_game_mode);
         robot_modes[1] = (((Math.random() * 5) + 1)/robot_game_mode);
         robot_modes[2] = (((Math.random() * 5) + 1)/robot_game_mode);
     } else if (level == 3) {
-        // robot_modes[0] = ((Math.floor(Math.random() * 5) + 1)/30);
-        // robot_modes[1] = ((Math.floor(Math.random() * 5) + 1)/30);
-        // robot_modes[2] = ((Math.floor(Math.random() * 5) + 1)/30);
+        robot_modes[0] = (((Math.random() * 5) + 1)/robot_game_mode);
+        robot_modes[1] = (((Math.random() * 5) + 1)/robot_game_mode);
+        robot_modes[2] = (((Math.random() * 5) + 1)/robot_game_mode);
+    } else if (level == 4) {
         robot_modes[0] = (((Math.random() * 5) + 1)/robot_game_mode);
         robot_modes[1] = (((Math.random() * 5) + 1)/robot_game_mode);
         robot_modes[2] = (((Math.random() * 5) + 1)/robot_game_mode);
