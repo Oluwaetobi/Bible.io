@@ -6749,6 +6749,10 @@ function check_if_answer_is_correct(my_answer_html) {
             sound_game_over.play();
 
         } else {
+            /* pause sound and reset it to the start (sometimes a previous one is still in session),
+            so I have to pause it in order for sound.play to play it again */
+            sound.pause();
+            sound.currentTime = 0;
             // play incorrect sound
             sound.play();
         }
