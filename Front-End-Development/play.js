@@ -1046,6 +1046,8 @@ async function makeA_Patch_Request_entered_waiting_room_data() {
         my_game.my_room = data.room_level2;
     } else if (level == 3) {
         my_game.my_room = data.room_level3;
+    } else if (level == 4) {
+        my_game.my_room = data.room_level4;
     }
     var my_room = (my_game.my_room - 1);
     my_game.my_spot = (data.amount_of_people_in_room[my_room] + 1);
@@ -3256,7 +3258,7 @@ function extra_info_and_images () {
     ctx.font = "18px Arial";
     ctx.fillStyle = "rgb(0,0,0)";
     // displays date as text
-    ctx.fillText(date_display, 400, 675);
+    ctx.fillText(date_display, 380, 675);
 
     ctx.fillStyle = "rgb(0,0,0)";
     ctx.fillText("Jesus Loves You", 740, 675);

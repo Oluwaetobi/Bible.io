@@ -315,6 +315,7 @@ const around_the_world = {
     room_level1: 1,
     room_level2: 1,
     room_level3: 1,
+    room_level4: 1,
 
     // room number of player who sent the request, not really useful here, maybe if I need to audit the server
     players_room: 1,
@@ -654,7 +655,7 @@ const server = http.createServer((req, res) => {
                   if (around_the_world.closed_rooms[i] == 0) {
                     // if the room is open, set the worldwide room that is currently open to i, then break;
                     //  this helps users who are joining to join to an open room
-                    around_the_world.room_level3 = (i + 1);
+                    around_the_world.room_level4 = (i + 1);
                     break;
                   }
                 }
@@ -819,6 +820,7 @@ const server = http.createServer((req, res) => {
                 room_level1: around_the_world.room_level1,
                 room_level2: around_the_world.room_level2,
                 room_level3: around_the_world.room_level3,
+                room_level4: around_the_world.room_level4,
                 
             };
 
@@ -851,6 +853,7 @@ const server = http.createServer((req, res) => {
                 room_level1: around_the_world.room_level1,
                 room_level2: around_the_world.room_level2,
                 room_level3: around_the_world.room_level3,
+                room_level4: around_the_world.room_level4,
                 
                 new_game_wait_time: around_the_world.new_game_wait_time[players_room],
                 
