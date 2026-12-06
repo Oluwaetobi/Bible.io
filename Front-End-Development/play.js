@@ -887,7 +887,7 @@ function randomRobotModes() {
     /** The higher the variable play_easier, the easier it is to beat the robot players, this variable
      * controls their difficulty level, I think 13 is the sweet spot
      */
-    const play_easier = 13;
+    const play_easier = 2;
     // each level, robot players get slower
     const robot_game_mode = play_easier * level;
     if (level == 1) {
@@ -1172,6 +1172,8 @@ function prepare_the_game () {
     home_page = 2;
     
     x_bar_divider = 1;
+    already_sent_back = false;
+    sent_back_times = 0;
     bar_graph_rendered_loop = 0;
     play_front_page_text[0] = 0;
 
@@ -1189,7 +1191,7 @@ function prepare_the_game () {
 
 function startGame() {
     print_corrupted_image_alert = 0;
-    audience_already_claaped = false;
+    audience_already_clapped = false;
     delete_countries_and_bibletars();
     home_page = 3;
     
@@ -4153,11 +4155,9 @@ function display_Game_Time (time_alloted_for_each_game) {
     // clock background also edge of the game screen
     var gradient = ctx.createLinearGradient(x_baseline - 50, 0, canvas.width, 0);
     gradient.addColorStop(0, 'rgb(10, 132, 250)');     // Start color (0%)
-    // gradient.addColorStop(0.5, 'rgb(45, 244, 244)');
     gradient.addColorStop(1, 'rgb(10, 122, 144)');    // End color (100%)
     ctx.fillStyle = gradient;
-    // ctx.fillStyle = 'rgb(10, 122, 144)';
-    ctx.fillRect(x_baseline - 50, 0, canvas.width, height_of_grid_background);
+    ctx.fillRect(x_baseline - 50, 0, canvas.width, canvas.height);
     
     var x_over = 0;
     if (game_time < 10) {
@@ -4352,7 +4352,7 @@ function draw_game_grid () {
    var grid_size = 2.5;
    for (let i = 0; i < amount_of_ticks; i++) {
        var x_baseline = 341;
-       ctx.fillStyle = 'rgb(253, 252, 252)';
+       ctx.fillStyle = 'rgba(253, 252, 252, 0.3)';
        ctx.fillRect(x_baseline + ((i * 500)/x_bar_divider), 0, grid_size, height_of_grid_background);
     }
     
@@ -4388,6 +4388,8 @@ function draw_beat_highscore_bar (start_x, move_x) {
     ctx.shadowOffsetY = 0;
 }
 
+var sent_back_times = 0;
+var already_sent_back = false;
 function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
     my_game.everyones_points[0] = this_game_points;
     var bar_speed_x = 200;
@@ -4407,7 +4409,9 @@ function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
         var each_players_points = Math.round(my_game.everyones_points[i]);
         var animate_each_point = my_game.everyone_animate_bar_x[i];
 
-        /** 0.035, is the ORIGINAL and sweet spot for the animate_bar_x_speed variable */
+        /** 0.035, is the ORIGINAL and sweet spot for the animate_bar_x_speed variable, but now
+         * our new sweet spot is 0.100
+         */
         var animate_bar_x_speed = 0.100;
 
         /** This deals with the bar number animation stuff */
@@ -4530,31 +4534,29 @@ function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
         var size_of_bar = ((animate_each_point * bar_speed_x) / x_bar_divider);
         const end_of_game_screen_bar_mark = 857;
         if (size_of_bar > end_of_game_screen_bar_mark) {
-            /* send bar graph back to half it's size when it passes the end of game screen land mark 
-            it's 0.01 divided by amount of people in the game, to make it as close to 0.01 after the for
-            loop since there is a for loop*/
-
-            // faster was originally 1;
-            const faster = 1;
-            x_bar_divider += (((0.01)/amount_of_players_to_show) * faster);
+            /* send bar graph back to it passes the end of game screen land mark */
+            if (already_sent_back == false) {
+                /* might happen more than one time because x_bar_divider takes time to get 
+                it back enough before the outer if statement is no longer true */
+                sent_back_times += 1;
+                already_sent_back = true;
+            }
         }
 
-        // makes smooth camera bar graph go back
     }
-    /* IMPORTANT NOTE:
-     should be outside the for loop, and loop_bar_graph_back must be a multiple of 100, was ORIGINALLY 200 */
-    var loop_bar_graph_back = 100; 
 
-    if (Number.isInteger(x_bar_divider) == false) {
-        /** the decimal things isn't working so I have to add an extra protocol called bar_graph_rendered_loop */
-        // real faster was originally 1
-        const real_faster = 3;
-        x_bar_divider += (0.01 * real_faster);
-        bar_graph_rendered_loop += 1;
-        // console.log(x_bar_divider);
-        if (bar_graph_rendered_loop % loop_bar_graph_back === 0) {
-            x_bar_divider = Math.round(x_bar_divider);
-        }
+    // makes smooth camera bar graph go back
+    const divide_bar_speed = 0.03;
+    // x_bar_divider starts at 1, but sent_back_times starts at 0, that's why I did + 1
+    const exponential_growth_bar_num = 2;
+    const exponential_sent_back_times = ((sent_back_times + 1) **exponential_growth_bar_num);
+    if (x_bar_divider < (exponential_sent_back_times)) {
+        x_bar_divider += divide_bar_speed;
+        // console.log("x_bar_diver:" + x_bar_divider);
+        // console.log("Sent back times: " + (sent_back_times + 1));
+    } else {
+        // once we're finished
+        already_sent_back = false;
     }
 }
 
@@ -6290,7 +6292,7 @@ function kick_me_out_of_the_game () {
 }
 
 var add_you_got_nothing_wrong = true;
-var audience_already_claaped = false;
+var audience_already_clapped = false;
 
 function broadcast_game_is_over (time_alloted_for_each_game) {
     reset_spamming_online_to_false();
@@ -6340,9 +6342,9 @@ function broadcast_game_is_over (time_alloted_for_each_game) {
         home_page = 4;
     }
 
-    if (audience_already_claaped == false) {
+    if (audience_already_clapped == false) {
         sound_race_finished_cheering.play();
-        audience_already_claaped = true;
+        audience_already_clapped = true;
     }
 
 
@@ -9322,6 +9324,7 @@ function drawGame(time_alloted_for_each_game) {
        myBibletar();
     } else if (home_page == 3) {
         draw_All_Players();
+        display_Game_Time(60);
         questions_background();
         if (kicked_out == true && game_finished == false) {
             spectatorMode();
@@ -9333,7 +9336,6 @@ function drawGame(time_alloted_for_each_game) {
         if (game_finished == true) {
             broadcast_game_is_over(60);
         }
-        display_Game_Time(60);
         if ((time_alloted_for_each_game - timer) > 60) {
             tell_players_to_get_ready();
         }
