@@ -936,7 +936,11 @@ function item_Purchased(item_bought_html) {
     }
 
     /* play cash kaching sound when user try to buy an item regardless of whether they have enough 
-    money or not */
+    money or not, pause the sound, reset current time to 0 so that people can spam the ringer, it's
+    nice, fun, and pleasing to the ears, LOL, I like allowing kids to do weird stuff, it brings
+    memories!! */
+    sound_cash_kaching.pause();
+    sound_cash_kaching.currentTime = 0;
     sound_cash_kaching.play();
     
     /**Because the item no longer exists in the shop, and now exists in the closet, I have
