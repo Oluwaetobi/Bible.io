@@ -6932,8 +6932,8 @@ function choose_Random_Question () {
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
     const amount_of_question_in_level_1 = 62;
-    const amount_of_question_in_level_2 = 111;
-    const amount_of_question_in_level_3 = 53;
+    const amount_of_question_in_level_2 = 115;
+    const amount_of_question_in_level_3 = 55;
     const amount_of_question_in_level_4 = 52;
 
 
@@ -8339,6 +8339,38 @@ function level_2_Questions () {
         answer4.innerText += `Jesus and the Holy Spirit  `;
         correct_answer = 3;
     }
+    if (randomQuestion == 112) {
+        question.innerText = `How many pairs of clean animals did Noah take into the ark?  `;
+        answer1.innerText += `1 pair    `;
+        answer2.innerText += `2 pairs   `;
+        answer3.innerText += `6 pairs   `;
+        answer4.innerText += `7 pairs  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 113) {
+        question.innerText = `During the flood, for how many days did it rain upon the Earth?  `;
+        answer1.innerText += `40 days    `;
+        answer2.innerText += `100 days   `;
+        answer3.innerText += `about 1 year   `;
+        answer4.innerText += `about 2 years  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 114) {
+        question.innerText = `How many pairs of unclean animals did Noah take into the ark?  `;
+        answer1.innerText += `1 pair    `;
+        answer2.innerText += `2 pairs   `;
+        answer3.innerText += `6 pairs   `;
+        answer4.innerText += `7 pairs  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 115) {
+        question.innerText = `How old was Noah when the flood started?  `;
+        answer1.innerText += `500    `;
+        answer2.innerText += `599   `;
+        answer3.innerText += `600   `;
+        answer4.innerText += `601  `;
+        correct_answer = 3;
+    }
     
 }
 
@@ -8768,6 +8800,22 @@ function level_3_Questions () {
         answer3.innerText += `29 `;
         answer4.innerText += `31 `;
         correct_answer = 1;
+    }
+    if (randomQuestion == 54) {
+        question.innerText = `How many verses are in Exodus 3? `;
+        answer1.innerText += `20 `;
+        answer2.innerText += `22 `;
+        answer3.innerText += `24 `;
+        answer4.innerText += `26 `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 55) {
+        question.innerText = `How many verses are in Exodus 4? `;
+        answer1.innerText += `25 `;
+        answer2.innerText += `28 `;
+        answer3.innerText += `31 `;
+        answer4.innerText += `34 `;
+        correct_answer = 3;
     }
 }
 
