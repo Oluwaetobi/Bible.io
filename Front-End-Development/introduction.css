@@ -145,14 +145,17 @@ a:hover {
     cursor: pointer;
     color: orange;
     text-shadow: black 0.3px 0.3px 1px;
+    border: 1px solid black;
+    box-shadow: inset black 0px 0px 2px;
 }
 
 .welcoming h1 {
     color: white;
     text-shadow: black 1px 1px 2px;
-    background-color: rgb(114, 114, 114);
-    padding: 5px 10px;
-    border-radius: 20px;
+    /* background-color: rgba(114, 114, 114, 0.8); */
+    background: linear-gradient(rgba(19, 255, 255, 0.7), rgba(255, 255, 255, 0.7));
+    padding: 5px 20px;
+    border-radius: 100px;
     box-shadow: black 0px 0px 20px;
 }
 

@@ -294,7 +294,7 @@ to the parent assuming the parent is position relative */
 
 #guest-redirect button:hover {
     cursor: pointer;
-    box-shadow: black 0px 0px 2px;
+    box-shadow: inset black 0px 0px 2px;
     border: 2px solid black;
     color: orange;
     text-shadow: black 0.2px 0.2px 1px;
