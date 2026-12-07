@@ -384,7 +384,7 @@ form.addEventListener('submit', async (e) => {
     check_if_answer_is_correct(my_answer_input);
     choose_Random_Question();
 
-})
+});
 
 function form_input_answer_by_clicking (answer_entered_html) {
     /** Another way to enter answers instead of using the keyboard but by clicking */

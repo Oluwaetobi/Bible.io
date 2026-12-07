@@ -43,10 +43,11 @@ Reminder: Money is earned through the GAME, not real money from real life. </p>
 
 <h2>Levels</h2>
 <p>
-There are 3 levels on Bible.io, level 1, level 2, and level 3, which goes in ranges of easy, medium, and hard.
+There are 4 levels on Bible.io, level 1, level 2, level 3, and level 4, which goes in ranges of easy, medium, hard, and extreme mode.
 Level 1 is supposed to be nice and easy, especially for kids who are new to the Bible, and want some cheap practice, level 2
 is fair game, which also includes some very hard to remember questions, you might want to bring a Bible with you, that's if you
-can read it fast enough, LOL. Level 3 is game mode cranked up to the MAX. It's more of a memory verse game, if you know the verse
+can read it fast enough, LOL. Level 3 is definitely a challenge as you have to know how many verses are
+in any chapter from the Bible. And how many chapters are in every book in the Bible. And lastly level 4 is game mode cranked up to the MAX. It's more of a memory verse game, if you know the verse
 and you're spot on, you could WIN BIG!!
 </p>
 
