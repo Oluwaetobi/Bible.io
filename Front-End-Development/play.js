@@ -6189,6 +6189,9 @@ function draw_All_Players () {
     var y_baseline = 20;
     draw_game_grid();
     draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline + 7);
+    
+    results_shift_x = 0;
+    results_shift_y = 0;
 
     var amount_of_players_to_show;
     if (my_game.num_of_people_in_room <= 1) {
