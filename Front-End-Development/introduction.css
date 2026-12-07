@@ -1,0 +1,177 @@
+/* Game Best Played Via PC */
+:root {
+    --accent-color: #0e004042;
+    /* I want it to be transparent for now */
+    --base-color: black;
+    --text-color: #2E2B41;
+    --input-color: #F3F0FF;
+    --icon-color: white;
+    --login-color: rgb(72, 9, 72);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: white;
+    background-size:cover;
+    background-size: 80rem;
+    background-position-y: 5rem;
+    scroll-behavior: smooth;
+    /* align-items: center; */
+    overflow-x: hidden;
+}
+
+.container {
+    font-family: Arial, Helvetica, sans-serif; 
+    color: black;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.container div p {
+    gap: 15px;
+}
+
+header {
+    position: static;
+    width: 100%;
+    display: flex;
+    /* flex-wrap: wrap allows flex items to break onto multiple lines
+    where there is not enough space to fit them all on one line */
+    /* gap: 1rem; */
+    justify-content: center;
+    flex-wrap: wrap;
+    /* justify-content: space-between; */
+    z-index: 10;
+    /* originally 10px 40px */
+    padding: 10px 30px;
+    /* background-color: rgb(46, 46, 80); */
+    background: linear-gradient(180deg, #0a1899, #023a7f);
+    backdrop-filter: blur(10px);
+    box-shadow: inset 1px 1px 13px #060606;
+}
+
+.head-left{
+    display: flex;
+    align-items: center;
+    color:#ffffff;
+    /* color: hsl(63, 100%, 50%); */
+    min-width:fit-content;
+    font-weight: bolder;
+    font-size: 30px;
+    /* background-color: rgba(254, 254, 255, 0.1); */
+    background: linear-gradient(180deg, #0b0b0b, #b6b7b7);
+    padding: 0px 10px;
+    box-sizing: border-box;
+    border-radius: 20px;
+    border: 5px groove black;
+    /* right or left, down or up, blur radius, color, you can also add more than one shadow */
+    box-shadow: inset 1px 1px 20px #060606;
+    text-shadow: 2px 2px 3px rgb(8, 8, 8);
+    /* place-items: center; */
+    place-self: center;
+    overflow:hidden;
+}
+
+
+.head-left:hover {
+    filter: brightness(150%);
+    cursor: pointer;
+}
+
+.head-left img{
+    width: 69px;
+    /* height: 53px; */
+    margin-right: 10px;
+}
+
+.head-left img:hover {
+    filter: brightness(120%);
+}
+
+.head-right {
+    display: flex;
+}
+
+.head-right a{
+    text-decoration: none;
+    /* padding-left was originally 25px but I want to increase it to space out the text more */
+    padding: 10px 40px 10px 40px;
+    color: white;
+    /* font-size was originally 15px but I might increase it */
+    font-size: 30px;
+    text-shadow: 2px 2px 1px rgb(8, 8, 8);
+
+}
+
+.head-right a:hover {
+    /* Make the rounded box appear behind */
+    box-sizing: border-box;
+    border-radius: 30px 30px 30px 30px;
+    border-inline-width: 60px;
+    border-color: #776fac;
+    width: max(60%, 20px);
+    /* background-color: #776fac; */
+    background-color: rgba(255, 254, 254, 0.3);
+    box-shadow: inset 1px 1px 10px #060606;
+    background-position-x: 50px;
+}
+
+a {
+    text-decoration: none;
+    /* color: var(--login-color); */
+}
+a:hover {
+    text-decoration: underline;
+    color: #ffb700;
+}
+
+
+
+
+/* I hate default scroll bars, they look ugly and are to skinny, so I made my own custom scroll bars */
+::-webkit-scrollbar {
+    /* This way the scrollbar never becomes too small unlike all those new stupid modern scrollbars that are a single
+    pixel wide and tall */
+    min-width: 22px;
+    min-height: 22px;
+}
+
+::-webkit-scrollbar-track {
+    background: #807f7f;
+    /* border-radius: 6px; */
+    border: 2px solid black;
+}
+::-webkit-scrollbar-track:hover {
+    background: #414141;
+    cursor: pointer;
+    /* border-radius: 6px; */
+}
+
+::-webkit-scrollbar-thumb {
+    background: #5d5c5c;
+    border: 3px solid #f8f9f9;
+    border-radius: 15px;
+
+    /* sets a minimum height and width for the thumb of the scrollbar, this prevents the scrollbar from becoming
+    so thin like all those stupid modern default scrollbars used on computers these days */
+    min-width: 42px;
+    min-height: 42px;
+    
+    /* I created to inner shadow, inset means inside, by default it's set to the outside */
+    box-shadow: inset 1.5px 1.5px 1px #282828, inset -1.5px -1.5px 1px #222222;
+    
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #efefee;
+    border: 3px solid #060606;
+    cursor: grabbing;
+}
+
+::-webkit-scrollbar-corner {
+    background-color: #1a1a1a; 
+    border: 1px solid #3f3f3f;
+    border-radius: 0px 0px;
+}

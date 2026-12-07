@@ -170,8 +170,7 @@ header {
 
 form {
     width: min(400px, 100%);
-    margin-top: 20px;
-    margin-bottom: 50px;
+    margin: 15px;
     display:flex;
     flex-direction: column;
     align-items: center;
@@ -283,6 +282,23 @@ form div.incorrect input {
 
 /* It is important to note how to you position relative and absolute, absolute sets the child element relative
 to the parent assuming the parent is position relative */
+.guest-redirect {
+    place-items: center;
+}
+
+#guest-redirect button {
+    border-radius: 10px;
+}
+
+#guest-redirect button:hover {
+    cursor: pointer;
+}
+
+.guest-redirect:hover {
+    /* for some reason cursor:pointer doesn't work here, so I use it in the one above */
+    cursor: pointer;
+    filter: brightness(150%);
+}
 
 
 /* SLIDING LOGOS */
