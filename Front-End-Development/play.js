@@ -420,15 +420,35 @@ window.addEventListener('wheel', (event) => {
      */
 });
 
-/* Unfortunately, when mobile switches from portrait mode to landscape mode and vice versa
-window.screen.width doesn't change so I have to calculate everything based off of 
-window.screen.height when landscape_mode = false and when it's in landscape mode then
-I calculate it based off of window.screen.width, the reason being is because on most
-mobile devices, window.screen.width reports the physical/default screen width rather 
-than the rotated width, this means they don't update which is unfortunate */
-var landscape_mode = true;
+/* On most mobile devices, window.screen.width reports the physical/default screen width
+rather than the rotated width, this means sometimes window.screen.width doesn't change
+when the user rotates their mobile device into portrait or landscape mode, and it always
+reports the width of the phone in landscape mode regardless of whether the phone
+is in landscape mode or portrait mode. So instead of betting on the fact that most of the time
+ it will report it in landscape mode, I check to see when it does and when it doesn't that 
+way our automatic scaling and zoom is always accurate. Regardless of the way mobile
+developers decide to program their devices */
+var landscape_mode;
+var previous_screen_width = window.screen.width;
+var previous_screen_height = window.screen.height;
+var device_automatically_updates_width_and_height;
+var device_rotated_times = 0;
+if (window.screen.width > window.screen.height) {
+    landscape_mode = true;
+} else {
+    landscape_mode = false;
+}
 const portraitQuery = window.matchMedia("(orientation: portrait)");
 function handle_device_rotation_change_mode (event) {
+    // checks whether the mobile device updates window.screen.width when the user rotates their device
+    if (window.screen.width == previous_screen_width) {
+        device_automatically_updates_width_and_height = false;
+        console.log("Your mobile device does NOT update window.screen.width when the user rotates their mobile device");
+    } else {
+        device_automatically_updates_width_and_height = true;
+        console.log("Your mobile device updates window.screen.width when the user rotates their mobile device");
+    }
+    // checks whether the device is in landscape mode or portrait mode
     if (event.matches) {
         console.log("You switched your mobile/device into Portrait Mode");
         landscape_mode = false;
@@ -438,6 +458,9 @@ function handle_device_rotation_change_mode (event) {
     }
     // the user changed his or her device into portrait or landscape mode
     reset_zoom_data_because_user_switched_mobile_or_device_into_portrait_or_landscape_mode();
+    previous_screen_width = window.screen.width;
+    previous_screen_height = window.screen.height;
+    device_rotated_times += 1;
 }
 // does it upon the initial loading of the screen
 window.addEventListener('load', ()=> handle_device_rotation_change_mode(portraitQuery));
@@ -9439,10 +9462,16 @@ function reset_zoom_data_because_user_switched_mobile_or_device_into_portrait_or
     /* IMPORTANT!!!!
     only set it to window.innerWidth, if you need to run tests, otherwise it should equal window.screen.width
     */
-   if (landscape_mode == true) {
-       width_of_screen_size = window.screen.width;
+   if (device_automatically_updates_width_and_height == true) {
+        // it updates width to the correct width so I just have to set it to the screen's width
+        width_of_screen_size = window.screen.width;
    } else {
-        width_of_screen_size = window.screen.height;
+        // it doesn't update so I have to update it to width or height when the user rotates their device
+       if (landscape_mode == true) {
+           width_of_screen_size = window.screen.width;
+       } else {
+            width_of_screen_size = window.screen.height;
+       }
    }
     /* checks at the start, otherwise will jitter when user tries to zoom in or out, and makes 
 zooming in or out impossible */
@@ -9466,11 +9495,17 @@ function scale_web_size_based_on_users_pc_or_mobile_width () {
     /* IMPORTANT!!!!
     only set it to window.innerWidth, if you need to run tests, otherwise it should equal window.screen.width
     */
-    if (landscape_mode == true) {
-       width_of_screen_size = window.screen.width;
-   } else {
-        width_of_screen_size = window.screen.height;
-   }
+    if (device_automatically_updates_width_and_height == true) {
+        // it updates width to the correct width so I just have to set it to the screen's width
+        width_of_screen_size = window.screen.width;
+    } else {
+        // it doesn't update so I have to update it to width or height when the user rotates their device
+        if (landscape_mode == true) {
+           width_of_screen_size = window.screen.width;
+        } else {
+            width_of_screen_size = window.screen.height;
+        }
+    }
    
     // console.log((window.innerWidth - 2)/(window.innerHeight - 90));  
    

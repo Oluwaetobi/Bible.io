@@ -287,7 +287,6 @@ to the parent assuming the parent is position relative */
 }
 
 #guest-redirect button {
-    /* border-radius: 10px; */
     transition: 0.3s ease;
     background-color: white;
     font-size: 20px;
