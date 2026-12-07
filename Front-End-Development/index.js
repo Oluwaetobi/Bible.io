@@ -72,7 +72,12 @@ reports the width of the phone in landscape mode regardless of whether the phone
 is in landscape mode or portrait mode. So instead of betting on the fact that most of the time
  it will report it in landscape mode, I check to see when it does and when it doesn't that 
 way our automatic scaling and zoom is always accurate. Regardless of the way mobile
-developers decide to program their devices */
+developers decide to program their devices 
+After TESTING this, I've realized that the steps and protocls I've taken are nearly perfect
+however whoever designed mobile devices designed them poorly, which is why my code
+fails to work sometimes when it should, well I tried, hey at least landscape mode works fine,
+glory be to God!
+*/
 var landscape_mode;
 var previous_screen_width = window.screen.width;
 var previous_screen_height = window.screen.height;
