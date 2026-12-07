@@ -887,7 +887,7 @@ function randomRobotModes() {
     /** The higher the variable play_easier, the easier it is to beat the robot players, this variable
      * controls their difficulty level, I think 13 is the sweet spot
      */
-    const play_easier = 2;
+    const play_easier = 1;
     // each level, robot players get slower
     const robot_game_mode = play_easier * level;
     if (level == 1) {
@@ -6233,6 +6233,8 @@ function draw_All_Players () {
         players_name = my_game.everyones_names[i];
 
         ctx.fillText(players_name, 173 + 5, y_baseline + 20 + (i * y_bibletars_box_spacing));
+        ctx.font = "15px Arial";
+        ctx.fillText("Points: " + Math.round(my_game.everyones_points[i]), 173 + 3 + results_shift_x, y_baseline + 36 + (i * y_bibletars_box_spacing) + results_shift_y);
 
        function loadCountryData() {
             img_countries = new Image();
@@ -6251,7 +6253,7 @@ function draw_All_Players () {
         ctx.shadowOffsetY = 0;
 
         // draws countries
-        ctx.drawImage(img_countries_sources_game[i], 175 + 5, y_baseline + 60 + (i * y_bibletars_box_spacing) + 5, 60, 30);
+        ctx.drawImage(img_countries_sources_game[i], 175 + 5, y_baseline + 60 + 3 + (i * y_bibletars_box_spacing) + 5, 60, 30);
 
         // black shadow remove
         ctx.shadowColor = "white";
@@ -6267,7 +6269,7 @@ function draw_All_Players () {
         ctx.shadowOffsetY = 2;
         var wrong_x_spacing = 25;
         for (let j = 0; j < my_game.questions_wrong[i]; j++) {
-            ctx.drawImage(img_wrong, 175 + (j * wrong_x_spacing), y_baseline + 35 + (i * y_bibletars_box_spacing), 20, 20);
+            ctx.drawImage(img_wrong, 175 + (j * wrong_x_spacing), y_baseline + 40 + 2 + (i * y_bibletars_box_spacing), 17, 17);
         }
         // black shadow remove
         ctx.shadowColor = "white";
@@ -6563,7 +6565,7 @@ function show_results() {
         ctx.shadowOffsetX = 0;
         ctx.shadowOffsetY = 0;
 
-        ctx.drawImage(img_countries_sources_game[players_places_organized[i]], 175 + 5 + results_shift_x, y_baseline + 60 + 8 + (i * y_bibletars_box_spacing) + results_shift_y, 60, 30);
+        ctx.drawImage(img_countries_sources_game[players_places_organized[i]], 175 + 5 + results_shift_x, y_baseline + 60 + 6 + (i * y_bibletars_box_spacing) + results_shift_y, 60, 30);
 
         // black shadow remove
         ctx.shadowColor = "white";
@@ -6578,7 +6580,7 @@ function show_results() {
         ctx.shadowOffsetY = 2;
         var wrong_x_spacing = 25;
         for (let j = 0; j < my_game.questions_wrong[players_places_organized[i]]; j++) {
-            ctx.drawImage(img_wrong, 175 + (j * wrong_x_spacing) + results_shift_x, y_baseline + 40 + 2 + (i * y_bibletars_box_spacing) + results_shift_y, 20, 20);
+            ctx.drawImage(img_wrong, 175 + (j * wrong_x_spacing) + results_shift_x, y_baseline + 40 + 2 + (i * y_bibletars_box_spacing) + results_shift_y, 17, 17);
         }
         // black shadow remove
         ctx.shadowColor = "white";
