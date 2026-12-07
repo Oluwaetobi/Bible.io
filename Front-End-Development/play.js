@@ -887,7 +887,7 @@ function randomRobotModes() {
     /** The higher the variable play_easier, the easier it is to beat the robot players, this variable
      * controls their difficulty level, I think 13 is the sweet spot
      */
-    const play_easier = 1;
+    const play_easier = 13;
     // each level, robot players get slower
     const robot_game_mode = play_easier * level;
     if (level == 1) {
@@ -6207,7 +6207,7 @@ function draw_All_Players () {
         ctx.shadowOffsetY = 0;
 
         ctx.fillStyle = 'rgb(0,0,0)';
-        ctx.fillRect(44, y_baseline - 2 + (i * y_bibletars_box_spacing), 302, 106);
+        ctx.fillRect(44, y_baseline - 3 + (i * y_bibletars_box_spacing), 302, 106);
         // back box
         var gradient = ctx.createLinearGradient(0, y_baseline - 2 + (i * y_bibletars_box_spacing), 0, y_baseline - 2 + (i * y_bibletars_box_spacing) + 104);
         gradient.addColorStop(0, 'rgb(223, 226, 228)');     // Start color (0%)
