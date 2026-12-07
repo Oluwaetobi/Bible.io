@@ -177,10 +177,16 @@ function reset_zoom_data_because_user_switched_mobile_or_device_into_portrait_or
     /* IMPORTANT!!!!
     only set it to window.innerWidth, if you need to run tests, otherwise it should equal window.screen.width
     */
-   if (landscape_mode == true) {
-       width_of_screen_size = window.screen.width;
+   if (device_automatically_updates_width_and_height == true) {
+        // it updates width to the correct width so I just have to set it to the screen's width
+        width_of_screen_size = window.screen.width;
    } else {
-        width_of_screen_size = window.screen.height;
+        // it doesn't update so I have to update it to width or height when the user rotates their device
+       if (landscape_mode == true) {
+           width_of_screen_size = window.screen.width;
+       } else {
+            width_of_screen_size = window.screen.height;
+       }
    }
     /* checks at the start, otherwise will jitter when user tries to zoom in or out, and makes 
 zooming in or out impossible */
@@ -204,11 +210,17 @@ function scale_web_size_based_on_users_pc_or_mobile_width () {
     /* IMPORTANT!!!!
     only set it to window.innerWidth, if you need to run tests, otherwise it should equal window.screen.width
     */
-    if (landscape_mode == true) {
-       width_of_screen_size = window.screen.width;
-   } else {
-        width_of_screen_size = window.screen.height;
-   }
+    if (device_automatically_updates_width_and_height == true) {
+        // it updates width to the correct width so I just have to set it to the screen's width
+        width_of_screen_size = window.screen.width;
+    } else {
+        // it doesn't update so I have to update it to width or height when the user rotates their device
+        if (landscape_mode == true) {
+           width_of_screen_size = window.screen.width;
+        } else {
+            width_of_screen_size = window.screen.height;
+        }
+    }
    
     // console.log((window.innerWidth - 2)/(window.innerHeight - 90));  
    
@@ -231,8 +243,8 @@ function scale_web_size_based_on_users_pc_or_mobile_width () {
                 // console.log(width_of_screen_size);
             }
         }
-        // canvas.width = (width_of_screen_size*(1/scale));
-        // canvas.height = (canvas.width / convert_height_based_off_width);
+        canvas.width = (width_of_screen_size*(1/scale));
+        canvas.height = (canvas.width / convert_height_based_off_width);
         // console.log(scale)
     }
     
@@ -296,5 +308,7 @@ function scale_web_size_based_on_users_pc_or_mobile_width () {
      and I know that it works, I can change window.innerWidth to window.screen.width
     */
 }
-
+/* canvas size must be set (canvas.width = something a dn canvas.width = something) before 
+    anything is drawn on the screen, which happens in the 
+    scale_web_size function, I'm calling this function below */
 scale_web_size_based_on_users_pc_or_mobile_width();

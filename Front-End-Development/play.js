@@ -9601,7 +9601,9 @@ function resizeCanvas() {
     // canvas.width = window.innerWidth -2;
     // canvas.height = window.innerHeight -90;
 
-    // canvas size must be set before anything is drawn on the screen
+    /* canvas size must be set (canvas.width = something a dn canvas.width = something) before 
+    anything is drawn on the screen, which happens in the 
+    scale_web_size function, I'm calling this function below */
     scale_web_size_based_on_users_pc_or_mobile_width();
     
     /* Note: Changing the canvas size clears the context state. 
