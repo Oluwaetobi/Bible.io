@@ -151,7 +151,8 @@ const friends = {
     ],
     scroll_y: 0,
     online: ["Offline", "Offline", "Offline", "Offline", "Offline", "Offline", "Offline", "Offline", "Offline", "Offline", "Offline"],
-    countries: ["America", "America", "America", "America", "America", "America", "America", "America", "America", "America", "America", "America", "America"]
+    countries: ["America", "America", "America", "America", "America", "America", "America", "America", "America", "America", "America", "America", "America"],
+    points: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 };
 
 
@@ -1609,12 +1610,17 @@ function friendsBoard() {
         } else {
             ctx.fillStyle = 'rgb(244, 68, 68)'
         }
-        ctx.fillRect(120 + friends_info_x_alignment, (i*friends_y_spacing) + 115 + friends.scroll_y + online_y_baseline, 100, 50)
+        ctx.fillRect(120 + friends_info_x_alignment, (i*friends_y_spacing) + 115 + friends.scroll_y + online_y_baseline, 100, 25);
         
         // online or offline text display
         ctx.font = "18px Arial";
         ctx.fillStyle = 'rgb(0, 0, 0)';
-        ctx.fillText(friends.online[i], 140 + friends_info_x_alignment, (i*friends_y_spacing) + 145 + friends.scroll_y + online_y_baseline);
+        ctx.fillText(friends.online[i], 140 + friends_info_x_alignment, (i*friends_y_spacing) + 145 + friends.scroll_y + online_y_baseline - 10);
+
+        // points text display
+        ctx.font = "18px Arial";
+        ctx.fillStyle = 'rgb(0, 0, 0)';
+        ctx.fillText("Points: " + friends.points[i], 120 + friends_info_x_alignment, (i * friends_y_spacing) + 163 + friends.scroll_y + online_y_baseline);
 
         // friends countries display
         function loadCountryData() {
@@ -6754,9 +6760,10 @@ function questions_background() {
 }
 
 function tell_players_to_get_ready () {
-    var get_ready_message = ["On your marks", "Get set", "GO!!"];
-    var get_ready_message_x = 100;
-    var get_ready_message_y = 590;
+    const get_ready_message = ["On your marks", "Get set", "GO!!"];
+    const get_ready_message_x = 100;
+    const get_ready_message_y = 590;
+    const get_ready_message_color = 'rgb(255, 255, 255)';
 
     // black shadow add
     ctx.shadowColor = "black";
@@ -6768,9 +6775,9 @@ function tell_players_to_get_ready () {
     const adjust_apparent_timer_time = (timer + 3);
 
     ctx.font = "90px Arial"
-    ctx.strokeStyle = 'rgb(254, 253, 253)';
+    ctx.strokeStyle = get_ready_message_color;
     ctx.strokeText(get_ready_message[adjust_apparent_timer_time], get_ready_message_x, get_ready_message_y);
-    ctx.fillStyle = 'rgb(251, 249, 249)';
+    ctx.fillStyle = get_ready_message_color;
     ctx.fillText(get_ready_message[adjust_apparent_timer_time], get_ready_message_x, get_ready_message_y);
 
 
