@@ -137,6 +137,16 @@ a:hover {
     padding: 20px 0px;
 }
 
+.welcoming button {
+    font-size: 20px;
+}
+
+.welcoming button:hover {
+    cursor: pointer;
+    color: orange;
+    text-shadow: black 0.3px 0.3px 1px;
+}
+
 .welcoming h1 {
     color: white;
     text-shadow: black 1px 1px 2px;
@@ -153,9 +163,10 @@ a:hover {
     border: 2px solid black;
     overflow-y: auto;
     width: 1000px;
+    height: 450px;
     z-index: 1;
-    height: 500px;
-    background-color: rgb(244, 244, 244);
+    /* background-color: rgb(244, 244, 244); */
+    background-color: rgba(255, 255, 255, 0.9);
     margin: 10px;
     white-space: pre-line;
     font-size: 20px;

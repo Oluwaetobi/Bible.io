@@ -2957,10 +2957,10 @@ function show_or_hide_play_info () {
     }
 
     if (show_play_info == true) {
-        how_it_works_text.textContent = "Close - How it works";
+        how_it_works_text.textContent = "How it works";
         how_it_works_text.style.backgroundColor = 'rgb(225, 0, 0)'
     } else {
-        how_it_works_text.textContent = "Open - How it works";
+        how_it_works_text.textContent = "How it works";
         how_it_works_text.style.backgroundColor = 'rgb(0, 225, 23)'
     }
 
