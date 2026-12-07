@@ -4106,7 +4106,7 @@ function display_other_game_information () {
     ctx.fillText("Online: " + online, 1225, 180 + y_space_over);
     /** remember arrays start at zero so minus 1 for level */
     ctx.fillText("Highscore: " + my_highscores[level - 1], 1225, 210 + y_space_over);
-    ctx.fillText("Total Points: " + my_points, 1225, 240 + y_space_over);
+    ctx.fillText("Points: " + my_points, 1225, 240 + y_space_over);
 
     // black shadow remove
     ctx.shadowColor = "white";
@@ -6675,13 +6675,19 @@ function show_results() {
         ctx.font = "40px Arial";
         ctx.fillStyle = 'rgb(0, 0, 0)';
         ctx.fillText("Level: " + level, 400, 50);
-        ctx.fillText("|  Highscore: " + my_highscores[level - 1], 550, 50)
+        ctx.fillText("|  Highscore: " + my_highscores[level - 1], 550, 50);
         
     }
     
     
-    
-
+    // bottom horizontal border for show results
+    ctx.fillStyle = 'rgb(255, 255, 255)';
+    ctx.fillRect(0, 686, canvas.width, 4);
+    var gradient3 = ctx.createLinearGradient(0, 690, 0, canvas.height);
+    gradient3.addColorStop(0, 'rgba(255, 255, 255, 0.3)');     // Start color (0%)
+    gradient3.addColorStop(1, 'rgba(113, 220, 255, 0.3)');    // End color (100%)
+    ctx.fillStyle = gradient3;
+    ctx.fillRect(0, 690, canvas.width, canvas.height);
 
     /** Accomplishment display */
     ctx.font = "20px Arial";
@@ -6898,9 +6904,9 @@ function choose_Random_Question () {
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
     const amount_of_question_in_level_1 = 62;
-    const amount_of_question_in_level_2 = 110;
-    const amount_of_question_in_level_3 = 50;
-    const amount_of_question_in_level_4 = 51;
+    const amount_of_question_in_level_2 = 111;
+    const amount_of_question_in_level_3 = 53;
+    const amount_of_question_in_level_4 = 52;
 
 
     if (level == 1) {
@@ -8297,6 +8303,14 @@ function level_2_Questions () {
         answer4.innerText += `Eli thought she was drunk  `;
         correct_answer = 2;
     }
+    if (randomQuestion == 111) {
+        question.innerText = `What did God place on the east of the garden of Eden?  `;
+        answer1.innerText += `a fiery spirit and a bronze gate    `;
+        answer2.innerText += `archangels and cherubim   `;
+        answer3.innerText += `Cherubims and a flaming sword   `;
+        answer4.innerText += `Jesus and the Holy Spirit  `;
+        correct_answer = 3;
+    }
     
 }
 
@@ -8702,6 +8716,30 @@ function level_3_Questions () {
         answer3.innerText += `29 `;
         answer4.innerText += `32 `;
         correct_answer = 2;
+    }
+    if (randomQuestion == 51) {
+        question.innerText = `How many chapters are there in the book of Genesis? `;
+        answer1.innerText += `48 `;
+        answer2.innerText += `49 `;
+        answer3.innerText += `50 `;
+        answer4.innerText += `51 `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 52) {
+        question.innerText = `How many verses are in Exodus 1? `;
+        answer1.innerText += `13 `;
+        answer2.innerText += `16 `;
+        answer3.innerText += `19 `;
+        answer4.innerText += `22 `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 53) {
+        question.innerText = `How many verses are in Exodus 2? `;
+        answer1.innerText += `25 `;
+        answer2.innerText += `27 `;
+        answer3.innerText += `29 `;
+        answer4.innerText += `31 `;
+        correct_answer = 1;
     }
 }
 
@@ -9116,6 +9154,14 @@ function level_4_Questions () {
         answer3.innerText += `Matthew 10:35  `;
         answer4.innerText += `Matthew 10:40  `;
         correct_answer = 2;
+    }
+    if (randomQuestion == 52) {
+        question.innerText = `And GOD saw that the wickedness of man was great in the earth, and that every imagination of the thoughts of his heart was only evil continually.   `;
+        answer1.innerText += `Genesis 8:3 `;
+        answer2.innerText += `Genesis 8:6  `;
+        answer3.innerText += `Genesis 6:5  `;
+        answer4.innerText += `Genesis 6:7  `;
+        correct_answer = 3;
     }
     
 }
