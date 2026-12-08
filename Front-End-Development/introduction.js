@@ -82,14 +82,6 @@ if (window.screen.width > window.screen.height) {
 }
 const portraitQuery = window.matchMedia("(orientation: portrait)");
 function handle_device_rotation_change_mode (event) {
-    // checks whether the mobile device updates window.screen.width when the user rotates their device
-    if (window.screen.width == previous_screen_width) {
-        device_automatically_updates_width_and_height = false;
-        console.log("Your mobile device does NOT update window.screen.width when the user rotates their mobile device");
-    } else {
-        device_automatically_updates_width_and_height = true;
-        console.log("Your mobile device updates window.screen.width when the user rotates their mobile device");
-    }
     // checks whether the device is in landscape mode or portrait mode
     if (event.matches) {
         console.log("You switched your mobile/device into Portrait Mode");
@@ -99,6 +91,34 @@ function handle_device_rotation_change_mode (event) {
         landscape_mode = true;
     }
     // the user changed his or her device into portrait or landscape mode
+    /* asynchronously calls function after 0.5 seconds, remember that the delay frequently falls between 
+    150ms and 300ms, and can occasionally spike to 500ms if the main thread is busy rendering a 
+    complex layout 
+    
+    Notes:
+    orientationchange event often fires the moment the device hardware registers a rotation, before the 
+    browser's layout engine has finished recalculating the new viewport dimensions. Because the event 
+    fires early, querying window.innerWidth or window.screen.width inside that listener frequently returns
+     the old (pre-rotation) dimensions on Android and other mobile devices.*/
+    const automatic_zoom_timerId = setTimeout(account_for_delay_in_bad_firing_and_low_rotation_data_info_update_latency, 500);
+    /* cancels the scheduled call if I want to
+    clearTimeout(automatic_zoom_timerId);
+    */
+}
+function check_if_phone_automatically_updates_screen_width () {
+    // checks whether the mobile device updates window.screen.width when the user rotates their device
+    if (window.screen.width == previous_screen_width) {
+        device_automatically_updates_width_and_height = false;
+        console.log("Your mobile device does NOT update window.screen.width when the user rotates their mobile device");
+    } else {
+        device_automatically_updates_width_and_height = true;
+        console.log("Your mobile device updates window.screen.width when the user rotates their mobile device");
+    }
+}
+function account_for_delay_in_bad_firing_and_low_rotation_data_info_update_latency () {
+    /* Whoever designed mobile devices tried, but did not do a very good job, it sometimes takes
+    time for the info to update, so I am waiting 0.2 seconds before I do my calculations  */
+    check_if_phone_automatically_updates_screen_width();
     reset_zoom_data_because_user_switched_mobile_or_device_into_portrait_or_landscape_mode();
     previous_screen_width = window.screen.width;
     previous_screen_height = window.screen.height;
