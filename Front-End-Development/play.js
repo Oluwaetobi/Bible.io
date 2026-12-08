@@ -3599,7 +3599,7 @@ function connectPlayers () {
                 ctx.shadowOffsetX = 0;
                 ctx.shadowOffsetY = 0;
 
-                var bolden_text = 10;
+                var bolden_text = 4;
                 for (let j = 0; j < bolden_text; j++) {
                     ctx.fillText(players_name, x_baseline + 5, y_baseline + 20 + (i * y_bibletars_spacing));
                 }
@@ -3627,7 +3627,7 @@ function connectPlayers () {
                 ctx.shadowOffsetY = 0;
 
                 // draws countries
-                var bolden_text = 6;
+                var bolden_text = 2;
                 for (let j = 0; j < bolden_text; j++) {
                     ctx.drawImage(img_countries_sources_game[i], x_baseline + 5, y_baseline + 60 + (i * y_bibletars_spacing) + 5, 60, 30);
                 }
@@ -3949,7 +3949,8 @@ async function makeA_Patch_Request_to_see_waiting_room_data_frequently() {
     var counter = 1;
     const standard_bibletar_length = 11;
     if (my_game.num_of_people_in_room > 1) {
-        // only do this if there's more than one person in my room
+        /* only do this if there's more than one person in my room, otherwise robot information will
+        get over written */
         /* This pulls in everyone's data from the server and writes it into our room */
         for (let i = 0; i < 4; i++) {
             if (i != my_spot) {
@@ -4075,9 +4076,9 @@ function start_timer() {
             /* make a PATCH request every second in the waiting room to check whether the room is closed and check 
             how many people are in your room and set other game start up data accordingly into our game object */
             if (home_page == 2) {
+                makeA_Patch_Request_to_see_waiting_room_data_frequently();
                 // I delete it everyone second to ensure that the countries and bibletars display are always accurate
                 delete_countries_and_bibletars();
-                makeA_Patch_Request_to_see_waiting_room_data_frequently();
             }
         }
 
@@ -4088,6 +4089,8 @@ function start_timer() {
                     data such as bibletars, names, and countries, that's why I have to receive their
                     data again around the very start of the game */
                     makeA_Patch_Request_to_see_waiting_room_data_frequently();
+                    // ensures data is accurate for last minute joins
+                    delete_countries_and_bibletars();
                 }
             }
         }
