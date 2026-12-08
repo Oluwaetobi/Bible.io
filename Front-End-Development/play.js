@@ -4083,7 +4083,8 @@ function start_timer() {
         }
 
         if (timer % 1 == 0) {
-            if ((time_alloted_for_each_game - timer) > 57) {
+            if ((time_alloted_for_each_game - timer) > 60) {
+                // 63 seconds, remember, there is a 3 second delay before game actually starts
                 if (home_page == 3) {
                     /* Sometimes people join last minute and I don't have enough time to receive their
                     data such as bibletars, names, and countries, that's why I have to receive their
@@ -4105,21 +4106,13 @@ function start_timer() {
     }
 
     if (home_page == 2) {
-        /* YES I wrote 2 on purpose, because the timer += 1 happens at the 
-        very top, so it's kind of like the timer is already just set to 1 at the start */
-        if (timer >= 2) {
-            /* at least one second must pass before the game can start, the reason being is because
-            important data needs to be processed first, because of the way code works, it could be as
-            soon as I press the go button, next stuff to be executed would be this stuff, and that
-            would be problematic for the game, be my_game.room still needs to be updated
-            as well as my_game.new_game_wait_time and it could already be holding incorrect data */
-            if (timer >= my_game.new_game_wait_time || my_game.room_closed == 1 && game_is_prepared == true) {
-                choose_Random_Question();
-                startGame();
-                timer = -3;
-                // set your room to closed
-                makePost_or_Patch_Request_set_room_to_closed();
-            }
+        /* the game can only start once the game is prepared */
+        if (timer >= my_game.new_game_wait_time || my_game.room_closed == 1 && game_is_prepared == true) {
+            choose_Random_Question();
+            startGame();
+            timer = -3;
+            // set your room to closed
+            makePost_or_Patch_Request_set_room_to_closed();
         }
     }
 }
@@ -9685,7 +9678,6 @@ function resizeCanvas() {
     /* Note: Changing the canvas size clears the context state. 
     Redraw or call your render function*/
 }
-var my_timer = 0;
 function gameLoop() {
     /**Wiping the entire screen clear is important before drawing your next batch */
     resizeCanvas();
