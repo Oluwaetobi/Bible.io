@@ -6948,8 +6948,8 @@ function choose_Random_Question () {
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
     const amount_of_question_in_level_1 = 62;
-    const amount_of_question_in_level_2 = 115;
-    const amount_of_question_in_level_3 = 55;
+    const amount_of_question_in_level_2 = 117;
+    const amount_of_question_in_level_3 = 57;
     const amount_of_question_in_level_4 = 52;
 
 
@@ -8387,6 +8387,22 @@ function level_2_Questions () {
         answer4.innerText += `601  `;
         correct_answer = 3;
     }
+    if (randomQuestion == 116) {
+        question.innerText = `How many humans entered Noah's ark?  `;
+        answer1.innerText += `1 human    `;
+        answer2.innerText += `2 humans  `;
+        answer3.innerText += `8 humans   `;
+        answer4.innerText += `16 humans  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 117) {
+        question.innerText = `What type of material did Noah make the ark out of?  `;
+        answer1.innerText += `cedar    `;
+        answer2.innerText += `sycamore wood  `;
+        answer3.innerText += `fir   `;
+        answer4.innerText += `gopher wood  `;
+        correct_answer = 4;
+    }
     
 }
 
@@ -8832,6 +8848,22 @@ function level_3_Questions () {
         answer3.innerText += `31 `;
         answer4.innerText += `34 `;
         correct_answer = 3;
+    }
+    if (randomQuestion == 56) {
+        question.innerText = `How many verses are in Exodus 5? `;
+        answer1.innerText += `17 `;
+        answer2.innerText += `19 `;
+        answer3.innerText += `21 `;
+        answer4.innerText += `23 `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 57) {
+        question.innerText = `How many verses are in Exodus 6? `;
+        answer1.innerText += `30 `;
+        answer2.innerText += `33 `;
+        answer3.innerText += `36 `;
+        answer4.innerText += `39 `;
+        correct_answer = 1;
     }
 }
 
