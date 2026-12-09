@@ -768,7 +768,7 @@ form input::placeholder {
 
 .game-tv-display {
     position: fixed;
-    z-index: 2;
+    z-index: 1;
     top: 200px;
     left: 1200px;
 }
