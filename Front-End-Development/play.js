@@ -6947,10 +6947,10 @@ function choose_Random_Question () {
 
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
-    const amount_of_question_in_level_1 = 62;
-    const amount_of_question_in_level_2 = 118;
-    const amount_of_question_in_level_3 = 57;
-    const amount_of_question_in_level_4 = 52;
+    const amount_of_question_in_level_1 = 63;
+    const amount_of_question_in_level_2 = 121;
+    const amount_of_question_in_level_3 = 59;
+    const amount_of_question_in_level_4 = 54;
 
 
     if (level == 1) {
@@ -7461,6 +7461,14 @@ function level_1_Questions () {
         answer3.innerText += `Moses  `;
         answer4.innerText += `Jesus `;
         correct_answer = 4;
+    }
+    if (randomQuestion == 63) {
+        question.innerText = `Which man led the Israelites out of Egypt?   `;
+        answer1.innerText += `Joshua `;
+        answer2.innerText += `Aaron `;
+        answer3.innerText += `Moses  `;
+        answer4.innerText += `Samson `;
+        correct_answer = 3;
     }
     
 }
@@ -8411,6 +8419,30 @@ function level_2_Questions () {
         answer4.innerText += `300 cubits  `;
         correct_answer = 4;
     }
+    if (randomQuestion == 119) {
+        question.innerText = `What was the width of Noah's ark?  `;
+        answer1.innerText += `50 cubits   `;
+        answer2.innerText += `100 cubits  `;
+        answer3.innerText += `150 cubits   `;
+        answer4.innerText += `200 cubits  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 120) {
+        question.innerText = `What was the height of Noah's ark?  `;
+        answer1.innerText += `30 cubits   `;
+        answer2.innerText += `60 cubits  `;
+        answer3.innerText += `90 cubits   `;
+        answer4.innerText += `120 cubits  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 121) {
+        question.innerText = `What is the shortest verse in the Bible?  `;
+        answer1.innerText += `Exodus 20:15   `;
+        answer2.innerText += `John 11:35  `;
+        answer3.innerText += `Luke 17:32   `;
+        answer4.innerText += `1 Thessalonians 5:17  `;
+        correct_answer = 2;
+    }
     
 }
 
@@ -8873,6 +8905,22 @@ function level_3_Questions () {
         answer4.innerText += `39 `;
         correct_answer = 1;
     }
+    if (randomQuestion == 58) {
+        question.innerText = `How many verses are in Exodus 7? `;
+        answer1.innerText += `22 `;
+        answer2.innerText += `25 `;
+        answer3.innerText += `28 `;
+        answer4.innerText += `31 `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 59) {
+        question.innerText = `How many verses are in Exodus 8? `;
+        answer1.innerText += `26 `;
+        answer2.innerText += `29 `;
+        answer3.innerText += `32 `;
+        answer4.innerText += `35 `;
+        correct_answer = 3;
+    }
 }
 
 function level_4_Questions () {
@@ -9294,6 +9342,22 @@ function level_4_Questions () {
         answer3.innerText += `Genesis 6:5  `;
         answer4.innerText += `Genesis 6:7  `;
         correct_answer = 3;
+    }
+    if (randomQuestion == 53) {
+        question.innerText = `He that walketh with wise men shall be wise: but a companion of fools shall be destroyed.   `;
+        answer1.innerText += `Proverbs 10:20 `;
+        answer2.innerText += `Proverbs 11:20  `;
+        answer3.innerText += `Proverbs 12:20  `;
+        answer4.innerText += `Proverbs 13:20  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 54) {
+        question.innerText = `Though I speak with the tongues of men and of angels, but have not love, I have become sounding brass or a clanging cymbal.   `;
+        answer1.innerText += `1 Corinthians 13:1  `;
+        answer2.innerText += `1 Corinthians 13:3  `;
+        answer3.innerText += `1 Corinthians 13:10  `;
+        answer4.innerText += `1 Corinthians 13:13  `;
+        correct_answer = 1;
     }
     
 }
