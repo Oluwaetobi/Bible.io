@@ -6948,7 +6948,7 @@ function choose_Random_Question () {
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
     const amount_of_question_in_level_1 = 62;
-    const amount_of_question_in_level_2 = 117;
+    const amount_of_question_in_level_2 = 118;
     const amount_of_question_in_level_3 = 57;
     const amount_of_question_in_level_4 = 52;
 
@@ -8401,6 +8401,14 @@ function level_2_Questions () {
         answer2.innerText += `sycamore wood  `;
         answer3.innerText += `fir   `;
         answer4.innerText += `gopher wood  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 118) {
+        question.innerText = `What was the length of Noah's ark?  `;
+        answer1.innerText += `150 cubits    `;
+        answer2.innerText += `200 cubits  `;
+        answer3.innerText += `250 cubits   `;
+        answer4.innerText += `300 cubits  `;
         correct_answer = 4;
     }
     
