@@ -2212,6 +2212,7 @@ const why_God_hates_divorce_articles = JSON.parse(sessionStorage.getItem('articl
 const heaven_and_hell_articles = JSON.parse(sessionStorage.getItem('articles_heaven_and_hell'));
 const the_most_important_thing_articles = JSON.parse(sessionStorage.getItem('articles_the_most_important_thing'));
 const the_abomination_of_desolation_articles = JSON.parse(sessionStorage.getItem('articles_the_abomination_of_desolation'));
+const the_perils_of_super_intelligence = JSON.parse(sessionStorage.getItem('articles_the_perils_of_super_intelligence'));
 
 function Christian_Articles_DataBase () {
     if (book_clicked == 1) {
@@ -2234,6 +2235,10 @@ function Christian_Articles_DataBase () {
     if (book_clicked == 5) {
         // The Abomination of Desolation
         text_to_read.innerText = the_abomination_of_desolation_articles;
+    }
+    if (book_clicked == 6) {
+        // The Perils of Super Intelligence 
+        text_to_read.textContent = the_perils_of_super_intelligence;
     }
 
 }
