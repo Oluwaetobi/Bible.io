@@ -4059,14 +4059,19 @@ function start_timer() {
         }
         // IMPORTANT NOTE: only server requests should be under this if statement with the return
 
-        if (timer % 3 == 0) {
-            // every three seconds during the game, edit data on the server
+        if (timer % 1 == 0) {
+            /* it was originally every three seconds, but now I changed it to every second because
+            I want the display in the room to be as accurate every second as possible, every
+            3 seconds kind of ruins that accuracy, yes I know that I'm consuming more server
+            energy, but it's going to be smoother and look nicer, and I'm willing to user more
+            server energy for that */
             if ((time_alloted_for_each_game - timer) >= -3) {
                 if (home_page == 3) {
                     if (my_game.num_of_people_in_room > 1) {
-                        /* only if there's more than one person online my room, should I actually verse 
+                        /* only if there's more than one person online in my room, should I actually verse 
                         real people, push my data and get there's, otherwise I'll be versing robots and
-                         this function will always reset the robot's scores */
+                         this function will always reset the robot's scores and consume unnecessary
+                         server energy */
                         makePost_or_Patch_Request_in_game_data_edits();
                     }
                 }
