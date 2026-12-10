@@ -513,7 +513,7 @@ window.addEventListener('click', (event) => {
         const time_alloted_for_each_game = 60;
         if ((time_alloted_for_each_game - timer) <= 60 && (time_alloted_for_each_game - timer) >= 1) {
             // if inside the input is pressed, set it to true or else false
-            if (mouseX >= 1100 && mouseX <= 1300 && mouseY >= 510 && mouseY <= 630) {
+            if (mouseX >= 1246 && mouseX <= 1449 && mouseY >= 510 && mouseY <= 634) {
                 // turns on mobile keyboard
                 automatic_mobile_keyboard_pop_up = true;
             } else {
@@ -3125,11 +3125,14 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
             answer4.style.display = "none";
         } else {
             form.style.display = "block";
+            const form_input = document.getElementById('my-answer');
             /** makes the form typable without the user having to click on it first */
             if (automatic_mobile_keyboard_pop_up == true) {
                 document.getElementById('my-answer').focus();
+                form_input.style.backgroundColor = 'rgb(255, 255, 255)';
             } else {
                 document.getElementById('my-answer').blur();
+                form_input.style.backgroundColor = 'rgb(255, 255, 255)';
             }
             question.style.display = "block";
             answer1.style.display = "block";
@@ -6707,7 +6710,7 @@ function show_results() {
         ctx.fillRect(10, 10, 900, 60);
 
         // white back overlay
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.fillStyle = 'rgb(255, 255, 255)';
         ctx.fillRect(380, 15, 500, 50);
 
         ctx.font = "50px Arial";
@@ -6724,7 +6727,7 @@ function show_results() {
         ctx.font = "40px Arial";
         ctx.fillStyle = 'rgb(0, 0, 0)';
         ctx.fillText("Level: " + level, 400, 50);
-        ctx.fillText("|  Highscore: " + my_highscores[level - 1], 550, 50);
+        ctx.fillText("|  Highscore: " + my_highscores[level - 1], 550, 52);
         
     }
     
@@ -6817,7 +6820,7 @@ function questions_background() {
 function tell_players_to_get_ready () {
     const get_ready_message = ["On your marks", "Get set", "GO!!"];
     const get_ready_message_x = 100;
-    const get_ready_message_y = 590;
+    const get_ready_message_y = 600;
     const get_ready_message_color = 'rgb(255, 255, 255)';
 
     // black shadow add
@@ -6829,7 +6832,7 @@ function tell_players_to_get_ready () {
     // timer starts as -3 at the start so I add three to it here
     const adjust_apparent_timer_time = (timer + 3);
 
-    ctx.font = "90px Arial"
+    ctx.font = "130px Arial"
     ctx.strokeStyle = get_ready_message_color;
     ctx.strokeText(get_ready_message[adjust_apparent_timer_time], get_ready_message_x, get_ready_message_y);
     ctx.fillStyle = get_ready_message_color;
@@ -6909,7 +6912,7 @@ function questions_Display() {
 
     ctx.font = "20px Arial";
     ctx.fillStyle = 'rgb(255, 255, 255)';
-    ctx.fillText("Your Points: " + this_game_points, 1123, 663);
+    ctx.fillText("Your Points: " + this_game_points, 1273, 663);
 
     ctx.font = "18px Arial";
     ctx.fillStyle = 'rgb(255, 255, 255)';
@@ -6919,13 +6922,50 @@ function questions_Display() {
     } else {
         click_or_type_message_y_pos = (canvas.height - 20);
     }
-    ctx.fillText("Click the answer/Enter via keyboard", 1100, click_or_type_message_y_pos);
+    ctx.fillText("Click or Enter via keyboard", 1220, click_or_type_message_y_pos);
 
     // black shadow remove
     ctx.shadowColor = "white";
     ctx.shadowBlur = 0;
     ctx.shadowOffsetX = 0;
     ctx.shadowOffsetY = 0;
+
+    function write_text_vertically(x, y) {
+        // save the current state of the canvas context
+        ctx.save();
+        // moves the origin (0,0) to the (x,y)
+        ctx.translate(x, y);
+        // rotates text -90 degrees
+        ctx.rotate((-90 * Math.PI) / 180);
+        ctx.font = "16px Arial";
+        ctx.fillStyle = 'rgb(0, 0, 0)';
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.3)';
+        const live_message = "Fullscreen mode recommended";
+        
+        // black shadow add
+        ctx.shadowColor = "white";
+        ctx.shadowBlur = 4;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+        
+        var bolden_text = 6;
+        for (let i = 0; i < bolden_text; i++) {
+            // draws the rectangle centered on the new (0,0) origin
+            ctx.fillText(live_message, 0, 0);
+            ctx.strokeText(live_message, 0, 0);
+        }
+        // 5. Restore the context to its original state so future drawings aren't rotated
+        ctx.restore();
+
+        // black shadow remove
+        ctx.shadowColor = "white";
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+    }
+    write_text_vertically(1523, 710);
+    
+
 
 
     // Default, DON'T TOUCH!!!

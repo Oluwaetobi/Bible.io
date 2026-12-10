@@ -535,9 +535,9 @@ because they are not theh same thing, at least the parameters aren't */
     position: absolute;
     /* top was originally 530 px, but when I added the background color had to move it further down */
     top: 550px;
-    left: 50px;
+    left: 30px;
     /* max-width: 1000px; */
-    width: 1000px;
+    width: 1150px;
     color:#f8f8f8;
     font-size: large;
     
@@ -548,6 +548,13 @@ because they are not theh same thing, at least the parameters aren't */
     box-shadow: inset 0px 0px 15px rgba(0, 0, 1, 0.3);
     /* top, right, bottom, left */
     padding: 0px 20px 0px 20px;
+}
+
+.questions h1 {
+    /* gets rid of default space assigned to headings */
+    padding-top: 10px;
+    margin: 0;
+    font-size: 27px;
 }
 
 .questions pre:hover {
@@ -570,7 +577,7 @@ because they are not theh same thing, at least the parameters aren't */
 form {
     display: none;
     /* width: min(400px, 100%); */
-    left: 1100px;
+    left: 1250px;
     top: 600px;
     /* margin-bottom: 50px; */
     position: absolute;
@@ -587,9 +594,10 @@ form input {
     border-radius: 0px;
     border: 2px solid var(  --input-color);
     border-left:none;
-    background-color: var(--input-color);
     transition: 150ms ease;
     font-size: 60px;
+    box-shadow: inset black 0px 0px 3px;
+    /* background color is controlled with JavaScript with form_input.style.backgroundColor */
 }
 form input:hover {
     border-color: var(--accent-color);
