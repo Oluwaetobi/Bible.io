@@ -4206,16 +4206,16 @@ function display_Game_Time (time_alloted_for_each_game) {
     var x_baseline = 1250;
     var y_baseline = 100;
 
-    // dark black background back layer
-    ctx.fillStyle = 'rgb(0,0,0)';
-    ctx.fillRect(x_baseline - 53, 0, 400, height_of_grid_background);
+    // dark black border next to back layer for clock back layer
+    ctx.fillStyle = 'rgb(255, 255, 255)';
+    ctx.fillRect(x_baseline - 53, 0, 5, height_of_grid_background);
 
     // clock background also edge of the game screen
     var gradient = ctx.createLinearGradient(x_baseline - 50, 0, canvas.width, 0);
-    gradient.addColorStop(0, 'rgb(10, 132, 250)');     // Start color (0%)
-    gradient.addColorStop(1, 'rgb(10, 122, 144)');    // End color (100%)
+    gradient.addColorStop(0, 'rgb(10, 132, 250, 0.5)');     // Start color (0%)
+    gradient.addColorStop(1, 'rgb(10, 122, 144, 0.5)');    // End color (100%)
     ctx.fillStyle = gradient;
-    ctx.fillRect(x_baseline - 50, 0, canvas.width, canvas.height);
+    ctx.fillRect(x_baseline - 50, 0, canvas.width, height_of_grid_background);
     
     var x_over = 0;
     if (game_time < 10) {
@@ -4315,8 +4315,8 @@ var height_of_grid_background = 460;
  *  */ 
 var wedge_height = 3;
 
-function draw_grid_background () {
-    // grid background
+function draw_grid_background (x_baseline) {
+    // sky background
     var gradient = ctx.createLinearGradient(0, 0, 0, height_of_grid_background);
 
     if (day_time == true) {
@@ -4331,8 +4331,8 @@ function draw_grid_background () {
     }
     ctx.fillStyle = gradient;
     // ctx.fillStyle = 'rgb(10, 132, 193)';
-    ctx.fillRect(0, 0, canvas.width, height_of_grid_background);
-    
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
 
     // moon or sun depending on time of day
     var circle_size = 50;
@@ -4394,11 +4394,17 @@ function draw_grid_background () {
 
     let_it_snow();
 
+    // grid background
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+    ctx.fillRect(x_baseline, 0, 920, height_of_grid_background);
+
 
 }
 function draw_game_grid () {
 
-    draw_grid_background();
+    var x_baseline = 341;
+
+    draw_grid_background(x_baseline);
     
     
     /**Let's not pretend that hackers don't exist, if they somehow do manage to hack the game
@@ -4408,16 +4414,20 @@ function draw_game_grid () {
    
    // grid line ticks
    var grid_size = 2.5;
+   const end_of_grid_background = 1198;
    for (let i = 0; i < amount_of_ticks; i++) {
-       var x_baseline = 341;
        ctx.fillStyle = 'rgba(253, 252, 252, 0.3)';
-       ctx.fillRect(x_baseline + ((i * 500)/x_bar_divider), 0, grid_size, height_of_grid_background);
+       const each_ticks_position = x_baseline + ((i * 500)/x_bar_divider); 
+       if (each_ticks_position < end_of_grid_background) {
+           // only draw the tick if it is less then the end of the grid background position
+           ctx.fillRect(each_ticks_position, 0, grid_size, height_of_grid_background);
+       }
     }
     
     // white wedge between end of grid and questions background
     wedge_height = 3;
-    ctx.fillStyle = 'rgb(1, 1, 1)';
-    ctx.fillRect(0, height_of_grid_background - wedge_height, canvas.width, wedge_height);
+    ctx.fillStyle = 'rgb(255, 255, 255)';
+    ctx.fillRect(0, height_of_grid_background - wedge_height, end_of_grid_background, wedge_height);
 
 }
 
@@ -4425,7 +4435,7 @@ function draw_beat_highscore_bar (start_x, move_x) {
     var size_of_bar = 6;
 
      // black shadow add
-    ctx.shadowColor = "black";
+    ctx.shadowColor = "white";
     ctx.shadowBlur = 3;
     ctx.shadowOffsetX = 0;
     ctx.shadowOffsetY = 0;
@@ -6817,12 +6827,15 @@ function check_if_answer_is_correct(my_answer_html) {
 function questions_background() {
     var gradient = ctx.createLinearGradient(0, height_of_grid_background, 0, canvas.height);
     if (kicked_out == true && game_finished == false) {
-        gradient.addColorStop(0, 'rgb(255, 5, 5)');     // Start color (0%)
-        gradient.addColorStop(1, 'rgb(151, 4, 4)');    // End color (100%)
+        // gradient.addColorStop(0, 'rgba(255, 5, 5, 0.99)');     // Start color (0%)
+        // gradient.addColorStop(1, 'rgba(151, 4, 4, 0.99)');    // End color (100%)
     }  else {
-        gradient.addColorStop(0, 'rgb(5, 193, 255)');     // Start color (0%)
-        gradient.addColorStop(1, 'rgb(4, 90, 151)');    // End color (100%)
+        // gradient.addColorStop(0, 'rgba(5, 193, 255, 0.5)');     // Start color (0%)
+        // gradient.addColorStop(1, 'rgba(4, 90, 151, 0.5)');    // End color (100%)
     }
+    // slightly transparent
+    gradient.addColorStop(0, 'rgba(5, 193, 255, 0.5)');     // Start color (0%)
+    gradient.addColorStop(1, 'rgba(4, 90, 151, 0.5)');    // End color (100%)
     ctx.fillStyle = gradient;
     // ctx.fillStyle = 'rgb(72, 99, 108)';
     ctx.fillRect(0, height_of_grid_background, canvas.width, canvas.height)
@@ -6882,12 +6895,13 @@ function spectatorMode() {
     answer2.innerText = ``;
     answer3.innerText = ``;
     answer4.innerText = ``;
-    
-    
-    var kicked_out_message_1 = "You got 5 question WRONG!";
-    var kicked_out_message_2 = "You have been kicked out of the RACE, you are now a SPECTATOR";
-    var kicked_out_message_x = 100;
-    var kicked_out_message_y = 550;
+
+    const kicked_out_messages = ['5 questions WRONG.', '5 questions WRONG..', '5 questions WRONG...', 'Spectating.', 'Spectating..', 'Spectating...']
+    var kicked_out_message_1 = kicked_out_messages[(Math.abs(timer)) % kicked_out_messages.length];
+    // var kicked_out_message_2 = "You have been kicked out of the RACE, you are now a SPECTATOR";
+    const kicked_out_message_x = 100;
+    const kicked_out_message_y = 580;
+    const kicked_out_message_color = 'rgb(255, 0, 0)';
 
     // black shadow add
     ctx.shadowColor = "black";
@@ -6895,14 +6909,14 @@ function spectatorMode() {
     ctx.shadowOffsetX = 2;
     ctx.shadowOffsetY = 2;
 
-    ctx.font = "30px Arial"
-    ctx.strokeStyle = 'rgb(254, 253, 253)';
+    ctx.font = "110px Arial"
+    ctx.strokeStyle = kicked_out_message_color;
     ctx.strokeText(kicked_out_message_1, kicked_out_message_x, kicked_out_message_y);
-    ctx.fillStyle = 'rgb(251, 249, 249)';
+    ctx.fillStyle = kicked_out_message_color;
     ctx.fillText(kicked_out_message_1, kicked_out_message_x, kicked_out_message_y);
-    ctx.strokeStyle = 'rgb(254, 253, 253)';
-    ctx.strokeText(kicked_out_message_2, kicked_out_message_x, kicked_out_message_y + 50);
-    ctx.fillText(kicked_out_message_2, kicked_out_message_x, kicked_out_message_y + 50);
+    ctx.strokeStyle = kicked_out_message_color;
+    // ctx.strokeText(kicked_out_message_2, kicked_out_message_x, kicked_out_message_y + 50);
+    // ctx.fillText(kicked_out_message_2, kicked_out_message_x, kicked_out_message_y + 50);
     
     // black shadow remove
     ctx.shadowColor = "white";
