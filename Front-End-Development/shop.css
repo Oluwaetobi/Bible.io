@@ -544,8 +544,8 @@ JAVASCRIPT FILE*/
 
 .scrollable-table-shop {
     /* height was originally 190px */
-    height: 190px;
-    width: 1145px;
+    height: 195px;
+    width: 1140px;
     aspect-ratio: 1 / 1;  
     /* overflow-y makes only the y coordinates scrollable */
     overflow-x: auto;
@@ -555,7 +555,7 @@ JAVASCRIPT FILE*/
     left: 200px;
     /* translate: -50%; */
     z-index: 2;
-    top: 590px;
+    top: 585px;
     background-color: #fbfbfb;
     display: grid;
     grid-template-columns: 30% 70%;
@@ -668,8 +668,11 @@ table takes up the full width of it's parent the scrollable table */
     font-weight: 700;
     cursor: pointer;
     transition: 0.3s;
-    background-color:#a3a3a3;
-    color: #000000;
+    background-color:#ffbf00;
+    color: #ffffff;
+    text-shadow: black 1px 1px 2px;
+    box-shadow: black 0px 0px 5px;
+    border: 4px solid rgba(0, 0, 0, 0.4);
 }
 
 
@@ -681,7 +684,10 @@ table takes up the full width of it's parent the scrollable table */
     cursor: pointer;
     transition: 0.3s;
     background-color:#09c736;
-    color: #000000;
+    color: #ffffff;
+    text-shadow: black 1px 1px 2px;
+    box-shadow: black 0px 0px 5px;
+    border: 4px solid rgba(0, 0, 0, 0.4);
 }
 
 #choose_shop_stuff button:hover {

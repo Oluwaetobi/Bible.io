@@ -378,12 +378,12 @@ function format_countries_according_to_bibleio_protocols (name_of_variable) {
     if (name_of_variable == "New Zealand") {
         name_of_variable = "New_Zealand";
     }
-    // return the variable at the end
+    // return the variable at the end   
     return name_of_variable;
 }
 
-update_corrupted_country_name();
-function update_corrupted_country_name() {
+decorrupt_country_name();
+function decorrupt_country_name() {
     /* on December 10, 2026, Bible.io released a patch because some of the old country names had
     extra spaces, or were sometimes not saved properly according to the Bible.io protocols, and
     even in the future, we might make slight mistakes, this is our best attempt to fix it without

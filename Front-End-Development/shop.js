@@ -2197,9 +2197,10 @@ function bibletarShopPage () {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
 
-    // back layer background for engine chooser
-    ctx.fillStyle = 'rgb(1, 1, 1)';
-    ctx.fillRect(195, 45, 1160, 660);
+    bibletarInnerMakerBorder();
+
+
+
     ctx.fillStyle = 'rgb(238, 255, 194)';
     ctx.fillRect(200, 50, 1150, 650);
     if (i_am_a_boy == true ) {
@@ -2289,6 +2290,32 @@ function bibletarShopPage () {
     drawUsersBibletar();
 }
 
+function bibletarInnerMakerBorder () {
+    // back layer background for engine chooser
+    
+    // black shadow add
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.4)';
+    ctx.shadowBlur = 15;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+
+    var gradient2 = ctx.createLinearGradient(0, 45, 0, 45 + 660);
+    gradient2.addColorStop(0, 'rgb(118, 118, 118)');     // Start color (0%)
+    gradient2.addColorStop(1, 'rgb(222, 222, 222)');    // End color (100%)
+    // ctx.fillStyle = 'rgb(1, 1, 1)';
+    ctx.fillStyle = gradient2;
+    var bolden_text = 6;
+    for (let i = 0; i < bolden_text; i++) {
+        ctx.fillRect(195, 45, 1160, 660);
+    }
+
+    // black shadow remove
+    ctx.shadowColor = "white";
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+}
+
 function bibletarMakerHome() {
 
     // bibletar maker gradient background
@@ -2328,11 +2355,9 @@ function bibletarMakerHome() {
     document.getElementById('choose_bibletar_stuff').querySelector('caption').style.backgroundColor = color_to_use;
     document.getElementById('title-extra').style.backgroundColor = color_to_use;
     // document.getElementById('choose_bibletar_extra').querySelector('caption').style.backgroundColor = color_to_use;
+    
+    bibletarInnerMakerBorder();
 
-
-    // back layer background for engine chooser
-    ctx.fillStyle = 'rgb(1, 1, 1)';
-    ctx.fillRect(195, 45, 1160, 660);
     ctx.fillStyle = 'rgb(238, 255, 194)';
     ctx.fillRect(200, 50, 1150, 650);
     if (i_am_a_boy == true ) {
@@ -2444,15 +2469,34 @@ function bibletarMakerHome() {
 
     drawUsersBibletar();
 
+    const shop_button_round_edges = 20;
+    const shop_button_x_pos = 1084;
+    const shop_button_y_pos = 500;
+    const shop_button_width = 150;
+    const shop_button_height = 65;
 
 
     // SHOP
-    ctx.fillStyle = 'rgb(51, 5, 3)';
-    ctx.fillRect(1081, 497, 156, 71);
+    // ctx.fillStyle = 'rgb(51, 5, 3)';
+    ctx.fillStyle = 'rgb(3, 40, 51)';
+    ctx.beginPath();
+    ctx.roundRect(shop_button_x_pos - 3, shop_button_y_pos - 3, shop_button_width + 6, shop_button_height + 6, shop_button_round_edges);
+    ctx.fill();
+
+    var gradient2 = ctx.createLinearGradient(0, shop_button_y_pos, 0, shop_button_y_pos + shop_button_height);
+    
     if (mouseX < 1236 && mouseX > 1080 && mouseY < 565 && mouseY > 495) {
-        ctx.fillStyle = 'rgb(254, 29, 17)';
+        // mouse HOVER
+        // ctx.fillStyle = 'rgb(254, 29, 17)';
+        gradient2.addColorStop(0, 'rgb(164, 220, 255)');
+        gradient2.addColorStop(1, 'rgb(39, 176, 255)');
+        ctx.fillStyle = gradient2;
     } else {
-        ctx.fillStyle = 'rgb(157, 16, 8)';
+        // mouse OFF
+        // ctx.fillStyle = 'rgb(157, 16, 8)';
+        gradient2.addColorStop(0, 'rgb(0, 157, 255)');
+        gradient2.addColorStop(1, 'rgb(0, 81, 128)');
+        ctx.fillStyle = gradient2;
     }
 
     // black shadow add
@@ -2461,7 +2505,10 @@ function bibletarMakerHome() {
     ctx.shadowOffsetX = -1;
     ctx.shadowOffsetY = 1;
     
-    ctx.fillRect(1084, 500, 150, 65);
+    ctx.beginPath();
+    ctx.roundRect(shop_button_x_pos, shop_button_y_pos, shop_button_width, shop_button_height, shop_button_round_edges);
+    ctx.fill();
+
     ctx.font = "40px Arial";
     ctx.strokeStyle = 'rgb(250, 249, 249)';
     ctx.strokeText("SHOP", 1100, 545);
