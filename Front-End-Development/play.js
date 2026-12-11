@@ -4477,13 +4477,21 @@ function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
             my_game.everyone_animate_bar_x[i] += animate_bar_x_speed;
         }
 
+        /* makes the end of the rectangle rounded instead of flat */
+        const round_bar_graph_ends = [0, 60, 60, 0];
+
         // bar graph black color back layer
         ctx.fillStyle = 'rgb(0,0,0)';
-        ctx.fillRect(bar_x_starting_point , y_baseline + 10 + (i * y_bibletars_box_spacing) -1, ((animate_each_point * bar_speed_x) / x_bar_divider) + 1 , 60 + 2);
-
+        ctx.beginPath();
+        ctx.roundRect(bar_x_starting_point , y_baseline + 10 + (i * y_bibletars_box_spacing) -1, ((animate_each_point * bar_speed_x) / x_bar_divider) + 1 , 60 + 2, round_bar_graph_ends);
+        ctx.fill();
 
         // black shadow add
-        ctx.shadowColor = 'rgba(8, 8, 8, 0.5)';
+        if (day_time == true) {
+            ctx.shadowColor = 'rgba(8, 8, 8, 0.5)';
+        } else {
+            ctx.shadowColor = 'rgba(255, 255, 255, 0.5)';
+        }
         ctx.shadowBlur = 5;
         ctx.shadowOffsetX = 1;
         ctx.shadowOffsetY = 2;
@@ -4551,8 +4559,9 @@ function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
             // ctx.fillStyle = 'rgb(11, 197, 36)';
         }
         // Displays bar graph
-        ctx.fillRect(bar_x_starting_point , y_starting_point, ((animate_each_point * bar_speed_x) / x_bar_divider) , height_of_bar);
-        
+        ctx.beginPath();
+        ctx.roundRect(bar_x_starting_point , y_starting_point, ((animate_each_point * bar_speed_x) / x_bar_divider) , height_of_bar, round_bar_graph_ends);
+        ctx.fill();
 
         // black shadow remove
         ctx.shadowColor = "white";
@@ -4563,23 +4572,25 @@ function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
         // Display Numbers
         ctx.font = "50px Arial";
         ctx.fillStyle = 'rgb(8, 8, 8)';
-        // Math.abs ensure the negative signs are ignored
-        var lengthOfPointsNum = Math.abs(each_players_points).toString().length;
-        /* moving the numbers back based off of it's length, or else, the end of the
-         number will slide off the bar graph (lengthOfPointsNum) */
+        /* Note: Math.abs ensure the negative signs are ignored
+        moving the numbers back based off of it's length, or else, the end of the
+        number will slide off the bar graph (lengthOfPointsNum) once it gets to higher digits */
+        const lengthOfPointsNum = Math.abs(each_players_points).toString().length;
          // black shadow add
         ctx.shadowColor = "black";
         ctx.shadowBlur = 3;
         ctx.shadowOffsetX = 0;
         ctx.shadowOffsetY = 0;
 
-        ctx.fillText(each_players_points, (bar_x_starting_point -10) + (-1 * (lengthOfPointsNum * 30)) + ((animate_each_point * bar_speed_x) / x_bar_divider), y_baseline + 55 + (i * y_bibletars_box_spacing));
+        const num_display_p_back = 20;
+
+        ctx.fillText(each_players_points, (bar_x_starting_point - num_display_p_back) + (-1 * (lengthOfPointsNum * 30)) + ((animate_each_point * bar_speed_x) / x_bar_divider), y_baseline + 55 + (i * y_bibletars_box_spacing));
         if (my_game.questions_wrong[i] < 5) {
             ctx.fillStyle = 'rgb(255, 255, 255)';
         } else {
             ctx.fillStyle = 'rgb(251, 5, 5)';
         }
-        ctx.fillText(each_players_points, (bar_x_starting_point -10) + (-1 * (lengthOfPointsNum * 30)) + ((animate_each_point * bar_speed_x) / x_bar_divider) + 3, y_baseline + 55 + (i * y_bibletars_box_spacing) -1);
+        ctx.fillText(each_players_points, (bar_x_starting_point - num_display_p_back) + (-1 * (lengthOfPointsNum * 30)) + ((animate_each_point * bar_speed_x) / x_bar_divider) + 3, y_baseline + 55 + (i * y_bibletars_box_spacing) -1);
         
         // black shadow remove
         ctx.shadowColor = "white";
