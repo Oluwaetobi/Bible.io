@@ -541,11 +541,18 @@ because they are not theh same thing, at least the parameters aren't */
     color:#f8f8f8;
     font-size: large;
     
-    /* right or left, down or up, blur radius, color, - shadow */
-    text-shadow: 1px 1px 2px rgb(6, 6, 6);
+    /* right or left, down or up, blur radius, color, - shadow,
+    stacking the shadow on top of itself makes the shadow look darker */
+    text-shadow: 0.5px 0.5px 2px rgba(6, 6, 6, 0.6), 
+                 0.5px 0.5px 2px rgba(6, 6, 6, 0.6),
+                 0.5px 0.5px 2px rgba(6, 6, 6, 0.6),
+                 /* always remember to add the comma at the end */
+                 /* this last one has a wider range, sort of helps with conflicting colors */
+                 0.5px 0.5px 10px rgba(6, 6, 6, 0.3);
+
     border-radius: 20px;
-    background: linear-gradient(180deg, rgba(249, 250, 250, 0.2), rgba(0, 5, 9, 0.2));
-    box-shadow: inset 0px 0px 15px rgba(0, 0, 1, 0.3);
+    background: linear-gradient(180deg, rgba(249, 250, 250, 0.3), rgba(0, 5, 9, 0.15));
+    box-shadow: inset 0px 0px 15px rgba(0, 0, 1, 0.2);
     /* top, right, bottom, left */
     padding: 0px 20px 0px 20px;
 }
