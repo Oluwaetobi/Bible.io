@@ -4598,28 +4598,30 @@ function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
 
         // Display Numbers
         ctx.font = "50px Arial";
-        ctx.fillStyle = 'rgb(8, 8, 8)';
         /* Note: Math.abs ensure the negative signs are ignored
         moving the numbers back based off of it's length, or else, the end of the
         number will slide off the bar graph (lengthOfPointsNum) once it gets to higher digits */
         const lengthOfPointsNum = Math.abs(each_players_points).toString().length;
-         // black shadow add
+        // black shadow add
         ctx.shadowColor = "black";
         ctx.shadowBlur = 3;
         ctx.shadowOffsetX = 0;
         ctx.shadowOffsetY = 0;
 
         const num_display_p_back = 20;
-
-        if (each_players_points > 0) {
+        const final_placement_x_pos_for_numbers_on_bar = (bar_x_starting_point - num_display_p_back) + (-1 * (lengthOfPointsNum * 30)) + ((animate_each_point * bar_speed_x) / x_bar_divider);
+        
+        // points must be greater than 0 and past the starting track for ticks to be shown
+        if (each_players_points > 0 && final_placement_x_pos_for_numbers_on_bar > 313) {
             // only write down the player's points if it is greater than 0
-            ctx.fillText(each_players_points, (bar_x_starting_point - num_display_p_back) + (-1 * (lengthOfPointsNum * 30)) + ((animate_each_point * bar_speed_x) / x_bar_divider), y_baseline + 55 + (i * y_bibletars_box_spacing));
+            ctx.fillStyle = 'rgb(8, 8, 8)';
+            ctx.fillText(each_players_points, final_placement_x_pos_for_numbers_on_bar, y_baseline + 55 + (i * y_bibletars_box_spacing));
             if (my_game.questions_wrong[i] < 5) {
                 ctx.fillStyle = 'rgb(255, 255, 255)';
             } else {
                 ctx.fillStyle = 'rgb(251, 5, 5)';
             }
-            ctx.fillText(each_players_points, (bar_x_starting_point - num_display_p_back) + (-1 * (lengthOfPointsNum * 30)) + ((animate_each_point * bar_speed_x) / x_bar_divider) + 3, y_baseline + 55 + (i * y_bibletars_box_spacing) -1);
+            ctx.fillText(each_players_points, final_placement_x_pos_for_numbers_on_bar + 3, y_baseline + 55 + (i * y_bibletars_box_spacing) -1);
         }
         
         // black shadow remove
@@ -6336,11 +6338,12 @@ function draw_All_Players () {
         var bolden_text = 6;
         for (let j = 0; j < bolden_text; j++) {
             ctx.font = "20px Arial";
-            ctx.fillStyle = 'rgb(255, 255, 255)';
             var players_name = my_name;
             players_name = my_game.everyones_names[i];
+            ctx.fillStyle = 'rgb(255, 230, 0)';
             ctx.fillText(players_name, 173 + 5, y_baseline + 20 + (i * y_bibletars_box_spacing));
             ctx.font = "15px Arial";
+            ctx.fillStyle = 'rgb(255, 255, 255)';
             ctx.fillText("Points: " + Math.round(my_game.everyones_points[i]), 173 + 3 + results_shift_x, y_baseline + 36 + (i * y_bibletars_box_spacing) + results_shift_y);
         }
 
