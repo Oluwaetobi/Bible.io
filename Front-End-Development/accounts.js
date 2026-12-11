@@ -388,11 +388,13 @@ function decorrupt_country_name() {
     extra spaces, or were sometimes not saved properly according to the Bible.io protocols, and
     even in the future, we might make slight mistakes, this is our best attempt to fix it without
     the user having to resave their country */
-    var potential_corrupted_country_name = localStorage.getItem('my_country').trim();
+    var potential_corrupted_country_name = localStorage.getItem('my_country');
     if (potential_corrupted_country_name == undefined) {
         // it doesn't exist, then return
         return;
     }
+    // you can only trim it if it exists, otherwise JavaScript will throw an error
+    potential_corrupted_country_name = potential_corrupted_country_name.trim();
     potential_corrupted_country_name = format_countries_according_to_bibleio_protocols(potential_corrupted_country_name);
     localStorage.setItem('my_country', potential_corrupted_country_name);
 
