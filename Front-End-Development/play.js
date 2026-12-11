@@ -1230,6 +1230,7 @@ function prepare_the_game () {
     that variable is updated is in that entered_waiting_room_data function */
     game_is_prepared = false;
     print_corrupted_image_alert = 0;
+    submitting_empty_input = false;
     // default set to 1
     my_game.num_of_people_in_room = 1;
     var img_country_svg = "./images/country_" + my_country + ".svg";
