@@ -86,7 +86,7 @@ form.addEventListener('submit', (e) => {
     
     if (errors.length > 0) {
         // If there are any errors, prevent the form from being submitted
-        error_message.innerText = errors.join(". ")
+        error_message.innerText = errors.join(". ");
     } else {
         saveName();
         form.reset();
@@ -362,30 +362,50 @@ function wipeOutEntireScreen() {
     }
 }
 
+function format_countries_according_to_bibleio_protocols (name_of_variable) {
+    if (name_of_variable == "South Africa") {
+        name_of_variable = "South_Africa";
+    }
+    if (name_of_variable == "United Arab Emirates") {
+        name_of_variable = "United_Arab_Emirates";
+    }
+    if (name_of_variable == "South Korea") {
+        name_of_variable = "South_Korea";
+    }
+    if (name_of_variable == "United Kingdom") {
+        name_of_variable = "United_Kingdom";
+    }
+    if (name_of_variable == "New Zealand") {
+        name_of_variable = "New_Zealand";
+    }
+    // return the variable at the end
+    return name_of_variable;
+}
+
+update_corrupted_country_name();
+function update_corrupted_country_name() {
+    /* on December 10, 2026, Bible.io released a patch because some of the old country names had
+    extra spaces, or were sometimes not saved properly according to the Bible.io protocols, and
+    even in the future, we might make slight mistakes, this is our best attempt to fix it without
+    the user having to resave their country */
+    var potential_corrupted_country_name = localStorage.getItem('my_country').trim();
+    if (potential_corrupted_country_name == undefined) {
+        // it doesn't exist, then return
+        return;
+    }
+    potential_corrupted_country_name = format_countries_according_to_bibleio_protocols(potential_corrupted_country_name);
+    localStorage.setItem('my_country', potential_corrupted_country_name);
+
+}
+
+
 function saveCountry() {
     var countryInputValue = document.getElementById('country-input').value.trim();
-
     /**Since country is a string I don't need to edit it, unless the name
      * of the country has two words such as South Korea, I will have to set it
      * from "South Korea" to "South_Korea" that way I can access the correct file name for the image
      */
-
-    if (countryInputValue == "South Africa") {
-        countryInputValue = "South_Africa";
-    }
-    if (countryInputValue == "United Arab Emirates") {
-        countryInputValue = "United_Arab_Emirates";
-    }
-    if (countryInputValue == "South Korea") {
-        countryInputValue = "South_Korea";
-    }
-    if (countryInputValue == "United Kingdom") {
-        countryInputValue = "United_Kingdom";
-    }
-    if (countryInputValue == "New Zealand") {
-        countryInputValue = "New_Zealand";
-    }
-
+    countryInputValue = format_countries_according_to_bibleio_protocols(countryInputValue);
     console.log(countryInputValue);
     localStorage.setItem('my_country', countryInputValue);
 }
