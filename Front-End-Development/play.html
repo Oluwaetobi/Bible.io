@@ -137,7 +137,15 @@
                     <!-- autofocus makes the input for the form typable without the user having to click on it first
                      but that only happens when the page initially loads, after that it has know effect. So I have
                      use JavaScript for it as well .focus(); -->
-                    <input required type="text" name="questions" id="my-answer" placeholder="Enter a number (here)" autofocus>
+
+                     <!-- I also removed required from before type, so if you accidentally press the enter
+                      button without having put anything inside the input, it won't be your fault because
+                      I'm preventing it with JavaScript, but if I wasn't preventing it with JavaScript
+                      then it would allow you to submit without you entering anything, that's what required
+                       does, I'm doing it with JavaScript instead because the pop up that tells you
+                       to put something in looks sort of ugly and also it keeps popping up even after
+                        I've entered a value -->
+                    <input type="text" name="questions" id="my-answer" placeholder="Enter a number (here)" autofocus>
                 </form>
             </div>
         </div>

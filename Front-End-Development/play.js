@@ -378,11 +378,17 @@ img_prevent_bug.alt = "prevent bug image";
 form.addEventListener('submit', async (e) => {
     // don't let the form submit otherwise the page will reload
     e.preventDefault();
-    const my_answer_input = document.getElementById('my-answer').value; 
+    var my_answer_input = document.getElementById('my-answer').value; 
+    if (my_answer_input.toString().length <= 0) {
+        // you need to enter something in order to submit an answer
+        submitting_empty_input = true;
+        return;
+    }
     my_answer = my_answer_input;
     form.reset(); 
     check_if_answer_is_correct(my_answer_input);
     choose_Random_Question();
+    submitting_empty_input = false;
 
 });
 
@@ -392,6 +398,38 @@ function form_input_answer_by_clicking (answer_entered_html) {
     form.reset(); 
     check_if_answer_is_correct(answer_entered_html);
     choose_Random_Question();
+    submitting_empty_input = false;
+}
+
+var submitting_empty_input = false;
+function you_did_not_enter_a_value () {
+    if (submitting_empty_input == false) {
+        // don't run the statements below
+        return;
+    }
+     // black shadow add
+    ctx.shadowColor = "black";
+    ctx.shadowBlur = 2;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+
+    const submission_color = 'rgb(255, 0, 0)';
+    const submission_message = "ENTER A VALUE!";
+
+    ctx.font = "30px Arial";
+    var bolden_text = 2;
+    for (let i = 0; i < bolden_text; i++) {
+        ctx.strokeStyle = submission_color;
+        ctx.strokeText(submission_message, 1230, 500);
+        ctx.fillStyle = submission_color;
+        ctx.fillText(submission_message, 1230, 500);
+    }
+    
+    // black shadow remove
+    ctx.shadowColor = "white";
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
 }
 
 window.addEventListener('mousemove', (event) => {
@@ -9690,6 +9728,7 @@ function drawGame(time_alloted_for_each_game) {
         } else {
             if ((time_alloted_for_each_game - timer) <= 60 && ((time_alloted_for_each_game - timer) > 0)) {
                 questions_Display();
+                you_did_not_enter_a_value();
             }
         }
         if (game_finished == true) {
