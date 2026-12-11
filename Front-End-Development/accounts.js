@@ -363,7 +363,7 @@ function wipeOutEntireScreen() {
 }
 
 function saveCountry() {
-    var countryInputValue = document.getElementById('country-input').value;
+    var countryInputValue = document.getElementById('country-input').value.trim();
 
     /**Since country is a string I don't need to edit it, unless the name
      * of the country has two words such as South Korea, I will have to set it
@@ -371,19 +371,19 @@ function saveCountry() {
      */
 
     if (countryInputValue == "South Africa") {
-        countryInputValue == "South_Africa"
+        countryInputValue = "South_Africa";
     }
     if (countryInputValue == "United Arab Emirates") {
-        countryInputValue == "United_Arab_Emirates"
+        countryInputValue = "United_Arab_Emirates";
     }
     if (countryInputValue == "South Korea") {
-        countryInputValue == "South_Korea"
+        countryInputValue = "South_Korea";
     }
     if (countryInputValue == "United Kingdom") {
-        countryInputValue == "United_Kingdom"
+        countryInputValue = "United_Kingdom";
     }
     if (countryInputValue == "New Zealand") {
-        countryInputValue == "New_Zealand"
+        countryInputValue = "New_Zealand";
     }
 
     console.log(countryInputValue);
