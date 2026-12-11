@@ -4319,7 +4319,6 @@ function draw_grid_background (x_baseline) {
     // sky background
     var gradient = ctx.createLinearGradient(0, 0, 0, height_of_grid_background);
 
-    // day_time = false;
     if (day_time == true) {
         gradient.addColorStop(0, 'rgb(1, 136, 255)');     // Start color (0%)
         gradient.addColorStop(0.6, 'rgb(0, 224, 254)')
