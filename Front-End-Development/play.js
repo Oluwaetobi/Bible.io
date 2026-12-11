@@ -4488,7 +4488,7 @@ function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
 
         // black shadow add
         if (day_time == true) {
-            ctx.shadowColor = 'rgba(8, 8, 8, 0.5)';
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
         } else {
             ctx.shadowColor = 'rgba(255, 255, 255, 0.5)';
         }
