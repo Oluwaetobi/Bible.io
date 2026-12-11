@@ -4404,9 +4404,13 @@ function draw_grid_background (x_baseline) {
 function draw_game_grid () {
 
     var x_baseline = 341;
+    var grid_size = 2.5;
 
     draw_grid_background(x_baseline);
     
+    // first tick, start of the race track
+    ctx.fillStyle = 'rgb(255, 255, 255)';
+    ctx.fillRect(x_baseline - 3, 0, grid_size * 3, height_of_grid_background);
     
     /**Let's not pretend that hackers don't exist, if they somehow do manage to hack the game
      * I still want it to look pretty, right? That's why I set amount_of_ticks to 1000!
@@ -4414,7 +4418,6 @@ function draw_game_grid () {
    var amount_of_ticks = 1000;
    
    // grid line ticks
-   var grid_size = 2.5;
    const end_of_grid_background = 1198;
    for (let i = 0; i < amount_of_ticks; i++) {
        ctx.fillStyle = 'rgba(253, 252, 252, 0.3)';
@@ -6309,8 +6312,8 @@ function draw_All_Players () {
         // ctx.fillRect(44, y_baseline - 3 + (i * y_bibletars_box_spacing), 302, 106);
         // back box
         var gradient = ctx.createLinearGradient(0, y_baseline - 2 + (i * y_bibletars_box_spacing), 0, y_baseline - 2 + (i * y_bibletars_box_spacing) + 104);
-        gradient.addColorStop(0, 'rgba(223, 226, 228, 0.2)');     // Start color (0%)
-        gradient.addColorStop(1, 'rgba(157, 147, 124, 0.2)');    // End color (100%)
+        gradient.addColorStop(0, 'rgba(223, 226, 228, 0.3)');     // Start color (0%)
+        gradient.addColorStop(1, 'rgba(157, 147, 124, 0.3)');    // End color (100%)
         ctx.fillStyle = gradient;
         ctx.fillRect(45, y_baseline - 2 + (i * y_bibletars_box_spacing), 300, 104);
         
@@ -6320,16 +6323,32 @@ function draw_All_Players () {
         ctx.shadowOffsetX = 0;
         ctx.shadowOffsetY = 0;
 
-        ctx.font = "20px Arial";
-        ctx.fillStyle = 'rgb(8, 8, 8)';
+        
+        
+        // black shadow add
+        ctx.shadowColor = "black";
+        ctx.shadowBlur = 3;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+        
+        
+        // set player's name & points
+        var bolden_text = 6;
+        for (let j = 0; j < bolden_text; j++) {
+            ctx.font = "20px Arial";
+            ctx.fillStyle = 'rgb(255, 255, 255)';
+            var players_name = my_name;
+            players_name = my_game.everyones_names[i];
+            ctx.fillText(players_name, 173 + 5, y_baseline + 20 + (i * y_bibletars_box_spacing));
+            ctx.font = "15px Arial";
+            ctx.fillText("Points: " + Math.round(my_game.everyones_points[i]), 173 + 3 + results_shift_x, y_baseline + 36 + (i * y_bibletars_box_spacing) + results_shift_y);
+        }
 
-        // set player's name
-        var players_name = my_name;
-        players_name = my_game.everyones_names[i];
-
-        ctx.fillText(players_name, 173 + 5, y_baseline + 20 + (i * y_bibletars_box_spacing));
-        ctx.font = "15px Arial";
-        ctx.fillText("Points: " + Math.round(my_game.everyones_points[i]), 173 + 3 + results_shift_x, y_baseline + 36 + (i * y_bibletars_box_spacing) + results_shift_y);
+        // black shadow remove
+        ctx.shadowColor = "white";
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
 
        function loadCountryData() {
             img_countries = new Image();
