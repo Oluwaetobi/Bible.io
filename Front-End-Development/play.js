@@ -4610,9 +4610,10 @@ function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
 
         const num_display_p_back = 20;
         const final_placement_x_pos_for_numbers_on_bar = (bar_x_starting_point - num_display_p_back) + (-1 * (lengthOfPointsNum * 30)) + ((animate_each_point * bar_speed_x) / x_bar_divider);
-        
+        const final_placement_ignoring_digits_push_back = (bar_x_starting_point - num_display_p_back) -30 + ((animate_each_point * bar_speed_x) / x_bar_divider);
+
         // points must be greater than 0 and past the starting track for ticks to be shown
-        if (each_players_points > 0 && final_placement_x_pos_for_numbers_on_bar > 313) {
+        if (each_players_points > 0 && (final_placement_ignoring_digits_push_back) > 320) {
             // only write down the player's points if it is greater than 0
             ctx.fillStyle = 'rgb(8, 8, 8)';
             ctx.fillText(each_players_points, final_placement_x_pos_for_numbers_on_bar, y_baseline + 55 + (i * y_bibletars_box_spacing));
