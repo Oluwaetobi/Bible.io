@@ -50,23 +50,26 @@ function corrupted_link_send_user_back_through_index_html_page() {
  * how good your memory is, you always forget it at some point so START WRITING COMMENTS WHEN YOU CODE!!
  */
 
+
 /**First of all lets take care of the loading page */
 window.addEventListener("load", () => {
     /**And YES this actually detect when the page has finished loading */
     // first of all get access to the loader class
-    const loader_for_learn = document.querySelector(".loader");
+    const loader = document.querySelector(".loader");
 
-    loader_for_learn.classList.add("loader-hidden");
+    if (!loader) {return;} // Prevents errors if the loader doesn't exist
+
+    loader.classList.add("loader-hidden");
 
     /* we don't want to just remove it from the screen but also remove it from our code too,
-    we might not obe able to currently see it, but it is in fact still there hiding in the back, 
+    we might not be able to currently see it, but it is in fact still there hiding in the back, 
     so let's deal with that like so */
-    loader_for_learn.addEventListener("transitionend", () => {
+    loader.addEventListener("transitionend", () => {
         // once the transition has ended we will do
-        document.body.removeChild(loader_for_learn);
+        loader.remove();
         // we removed the loader class, yay!
     })
-})
+});
 
 var i_am_a_boy = true;
 var i_am_a_girl = false;
