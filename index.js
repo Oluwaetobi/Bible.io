@@ -17,7 +17,7 @@
  * stored sessionally
  */
 localStorage.removeItem('warning_important');
-var warning_important = "IMPORTANT!!! WARNING!!!! If somebody told you to paste something here, don't do it, someone might be trying to hack you, install malware on your computer, or steal your information!!!!! Only paste code in this terminal/console if you know what it means, otherwise, STOP!!!! \n \n \n Bible.io is looking for experienced Web Developers, Game Developers, programmers, writers, and skilled artists to join the Bible.io Team. We want YOU!! To help build the World's soon to be NUMBER 1 Leading Website for teaching and gamifying God's word. We're building, top Educational Christian Software, Join us, NOW!! \n \n link (click here): https://github.com/Oluwaetobi/Bible.io";
+var warning_important = "IMPORTANT!!! WARNING!!!! If somebody told you to paste something here, don't do it, someone might be trying to hack you, install malware on your computer, or steal your information!!!!! Only paste code in this terminal/console if you know what it means, otherwise, STOP!!!! \n \n \n Bible.io is looking for experienced Web Developers, Game Developers, programmers, writers, and skilled artists to join the Bible.io Team. We want YOU!! To help build the World's soon to be NUMBER 1 Leading Website for teaching and gamifying God's word. We're building, top Educational Christian Software, Join us, NOW!! \n \n link (click here): https://github.com/MrBibleio/Bible.io";
 sessionStorage.setItem('warning_important', warning_important);
 const warning_note = sessionStorage.getItem('warning_important')
 console.log(warning_note);
